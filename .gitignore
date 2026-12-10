@@ -22,5 +22,6 @@ temp/
 npm-debug.log*
 .googlize-backup/
 .googlize-cache/
+local-dev-preview/
 test-results/
 *.test-out/

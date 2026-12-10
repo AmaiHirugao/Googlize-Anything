@@ -513,6 +513,7 @@ export function applyGradientToSvg(svgContent, palette, options = {}) {
   );
 
   // SVG 内に有彩色のブランド塗りが存在する場合、白・黒・極端な背景抜き色（カットアウト）は保持してシルエットを守る
+  // ただし currentColor や var(...) はロゴ本体の単色指定としてグラデーション置換対象とする
   const fillMatches = Array.from(
     updated.matchAll(/\bfill\s*=\s*["'](?!none\b|transparent\b|url\()([^"']+)["']/gi),
   );
@@ -526,8 +527,9 @@ export function applyGradientToSvg(svgContent, palette, options = {}) {
   updated = updated.replace(
     /\bfill\s*=\s*["'](?!none\b|transparent\b|url\()([^"']+)["']/gi,
     (full, colorVal) => {
-      if (hasChromaticFill) {
-        const norm = normalizeHex(colorVal);
+      const trimmed = colorVal.trim();
+      if (hasChromaticFill && !/^currentColor$/i.test(trimmed) && !/^var\(/i.test(trimmed)) {
+        const norm = normalizeHex(trimmed);
         if (norm && classifyHueFamily(norm) === 'neutral') {
           return full;
         }
