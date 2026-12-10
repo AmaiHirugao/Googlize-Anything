@@ -1,6 +1,8 @@
 # Dependencies & Build
 node_modules/
 dist/
+!tests/fixtures/**/dist/
+!tests/fixtures/**/dist/**
 build/
 coverage/
 
