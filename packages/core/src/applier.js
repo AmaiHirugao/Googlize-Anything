@@ -222,6 +222,7 @@ export function revertProject(rootDir, options = {}) {
     cleaned = cleaned.replace(/<energy-orb\b[^>]*data-googlize-managed="true"[^>]*><\/energy-orb>/gi, '');
     cleaned = cleaned.replace(/<defs\b[^>]*data-googlize-managed="true"[^>]*>[\s\S]*?<\/defs>\n?/gi, '');
     cleaned = cleaned.replace(/\s*data-googlize-managed="true"/gi, '');
+    cleaned = cleaned.replace(/\s*data-googlize-theme="true"/gi, '');
     cleaned = cleaned.replace(/\s*data-googlize-key-color="[^"]*"/gi, '');
     cleaned = cleaned.replace(/^import\s+['"][^'"]+['"];\s*\/\*\s*data-googlize-managed="true"\s*\*\/\n?/gim, '');
 

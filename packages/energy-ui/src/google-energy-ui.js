@@ -394,17 +394,19 @@ export class EnergyBar extends BaseHTMLElement {
           --e-shift: #78A6FF;
           --e-glow: #B5B8FF;
           --e-spark: #7B61FF;
-          --e-surface: #14171f;
+          --e-surface: #1e1f20;
           --e-border: rgba(255, 255, 255, 0.12);
-          --e-radius: 22px;
+          --e-radius: 9999px;
+          --e-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
         }
         .wrap {
           position: relative;
           border-radius: var(--e-radius);
-          padding: 2px;
+          padding: 1.5px;
           background: var(--e-border);
+          box-shadow: var(--e-shadow);
           transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+                      background 0.45s cubic-bezier(0.22, 1, 0.36, 1);
           isolation: isolate;
         }
         .energy-ring {
@@ -412,39 +414,37 @@ export class EnergyBar extends BaseHTMLElement {
           inset: 0;
           border-radius: inherit;
           background: linear-gradient(
-            135deg,
+            120deg,
             var(--e-primary),
             var(--e-shift),
             var(--e-glow),
-            var(--e-spark),
             var(--e-primary)
           );
-          background-size: 300% 300%;
+          background-size: 260% 260%;
           opacity: 0;
-          transition: opacity 0.45s ease;
+          transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
           z-index: -1;
         }
         .energy-halo {
           position: absolute;
-          inset: -6px;
-          border-radius: calc(var(--e-radius) + 6px);
+          inset: -3px;
+          border-radius: calc(var(--e-radius) + 3px);
           background: linear-gradient(
-            135deg,
+            120deg,
             var(--e-primary),
             var(--e-shift),
-            var(--e-glow),
-            var(--e-spark)
+            var(--e-glow)
           );
-          background-size: 300% 300%;
-          filter: blur(18px);
+          background-size: 260% 260%;
+          filter: blur(12px);
           opacity: 0;
-          transition: opacity 0.55s ease;
+          transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
           z-index: -2;
           pointer-events: none;
         }
         .inner {
           position: relative;
-          border-radius: calc(var(--e-radius) - 2px);
+          border-radius: calc(var(--e-radius) - 1.5px);
           background: var(--e-surface);
           overflow: hidden;
         }
@@ -455,7 +455,8 @@ export class EnergyBar extends BaseHTMLElement {
           background: linear-gradient(
             90deg,
             transparent 0%,
-            color-mix(in srgb, var(--e-glow) 14%, transparent) 50%,
+            color-mix(in srgb, var(--e-glow) 18%, transparent) 48%,
+            color-mix(in srgb, var(--e-shift) 12%, transparent) 60%,
             transparent 100%
           );
           transform: translateX(-100%);
@@ -463,26 +464,27 @@ export class EnergyBar extends BaseHTMLElement {
           pointer-events: none;
         }
 
-        /* Idle */
-        :host([mode="dialogue"]) .energy-ring { opacity: 0.32; animation: flow 8s ease infinite; }
-        :host([mode="dialogue"]) .energy-halo { opacity: 0.14; animation: flow 8s ease infinite; }
-        :host([mode="utility"]) .energy-ring  { opacity: 0.08; }
+        /* Idle: Content is always king — 待機時は静かで落ち着いたピル面のみ（常時ネオン発光しない） */
+        :host([mode="dialogue"]) .energy-ring { opacity: 0; }
+        :host([mode="dialogue"]) .energy-halo { opacity: 0; }
+        :host([mode="utility"]) .energy-ring  { opacity: 0; }
         :host([mode="utility"]) .energy-halo  { opacity: 0; }
 
-        /* Listening */
-        :host([state="listening"]) .energy-ring { opacity: 0.92; animation: flow 3.6s ease infinite; }
-        :host([state="listening"]) .energy-halo { opacity: 0.36; animation: flow 3.6s ease infinite, breathe 1.8s ease-in-out infinite; }
-        :host([mode="utility"][state="listening"]) .energy-halo { opacity: 0.22; }
+        /* Listening: ユーザー入力・発話に呼応する「ほのかな輝き」 */
+        :host([state="listening"]) .energy-ring { opacity: 0.62; animation: flow 5.2s ease infinite; }
+        :host([state="listening"]) .energy-halo { opacity: 0.14; animation: flow 5.2s ease infinite; }
+        :host([mode="utility"][state="listening"]) .energy-ring { opacity: 0.48; }
+        :host([mode="utility"][state="listening"]) .energy-halo { opacity: 0.09; }
 
-        /* Thinking */
-        :host([state="thinking"]) .energy-ring { opacity: 1; animation: flow 1.9s linear infinite; }
-        :host([state="thinking"]) .energy-halo { opacity: 0.48; animation: flow 1.9s linear infinite; }
-        :host([mode="utility"][state="thinking"]) .energy-halo { opacity: 0.26; }
-        :host([state="thinking"]) .inner::after { opacity: 1; animation: sweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        /* Thinking: AI が思考中であることを明瞭かつ上品に伝える内部シマー＋穏やかな輪郭光 */
+        :host([state="thinking"]) .energy-ring { opacity: 0.85; animation: flow 2.8s ease-in-out infinite; }
+        :host([state="thinking"]) .energy-halo { opacity: 0.22; animation: flow 2.8s ease-in-out infinite; }
+        :host([mode="utility"][state="thinking"]) .energy-halo { opacity: 0.13; }
+        :host([state="thinking"]) .inner::after { opacity: 1; animation: sweep 1.85s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
-        /* Responding (recedes cleanly out of the way) */
-        :host([state="responding"]) .energy-ring { opacity: 0.24; transition: opacity 0.9s ease; }
-        :host([state="responding"]) .energy-halo { opacity: 0.06; transition: opacity 0.9s ease; }
+        /* Responding: 回答の準備ができた瞬間にスッと静かに後退（recede） */
+        :host([state="responding"]) .energy-ring { opacity: 0.14; transition: opacity 0.8s ease; }
+        :host([state="responding"]) .energy-halo { opacity: 0.02; transition: opacity 0.8s ease; }
 
         @keyframes flow {
           0%   { background-position: 0% 50%; }

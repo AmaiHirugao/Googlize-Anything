@@ -508,7 +508,7 @@
       </div>
       <h1>どんなサイトも、壊さずに <span class="grad-text">Google AI-Era UI</span> へ。</h1>
       <p class="hero-sub">
-        音楽制作 DAW・コーヒー焙煎所 EC・フィンテック SaaS・宇宙開拓ゲームの 4 サイトを、実際の <code>@googlize/core</code> パイプラインで自動変換。ゲームループや Canvas は完全保護しつつ、ブランド固有色のヒューシフトと有界エネルギー UI がどう適用されるかをスライダーと実機操作で体験できます。
+        音楽制作 DAW・コーヒー焙煎所 EC・フィンテック SaaS・宇宙開拓ゲームの 4 サイトを、実際の <code>@googlize/core</code> パイプラインで自動変換。<strong>普段（Idle）はギラつかず、画面全体のサーフェス階層・有機的な角丸・ピル形状・タイポグラフィ・ブランド単色ヒューシフト</strong>がどう Google Design System へ生まれ変わるか、そして <strong>AI が介入する瞬間だけほのかに光り回答完了で後退する</strong>リズムを体験できます。
       </p>
     </div>
     <div class="hero-badges">
@@ -682,15 +682,10 @@
         frameBefore.src = site.beforeSrc;
         frameAfter.src = site.afterSrc;
 
-        // ロード完了時に現在の X-Ray 状態を同期し、プロモーション見栄えのため軽くパルス演出
+        // ロード完了時に現在の X-Ray 状態を同期（待機時は idle のまま静かに保ち、常時発光させない）
         frameBefore.onload = () => postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
         frameAfter.onload = () => {
           postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
-          setTimeout(() => {
-            if (frameAfter.contentWindow) {
-              frameAfter.contentWindow.postMessage({ type: 'googlize:set-state', state: 'listening' }, '*');
-            }
-          }, 250);
         };
 
         // 解説サマリ

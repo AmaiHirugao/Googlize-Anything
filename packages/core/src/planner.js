@@ -229,8 +229,12 @@ function transformHtmlContent(filePath, html, context) {
     },
   );
 
-  // 5. サーフェストークン <style> と 有界ライフサイクル <script> を 1 度だけ挿入
+  // 5. サーフェストークン <style>・<html> テーマ属性・有界ライフサイクル <script> を 1 度だけ挿入
   if (appliedActions.length > 0) {
+    if (/<html\b/i.test(out) && !/<html\b[^>]*data-googlize-theme\s*=/i.test(out)) {
+      out = out.replace(/<html\b([^>]*)>/i, '<html$1 data-googlize-theme="true">');
+    }
+
     if (!/<style\b[^>]*data-googlize-managed\s*=\s*["']true["'][^>]*>/i.test(out)) {
       const styleTag = `<style data-googlize-managed="true">\n${renderSurfaceTokensCss(surfaceTokens)}\n</style>`;
       if (/<\/head>/i.test(out)) {

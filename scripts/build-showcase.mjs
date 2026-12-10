@@ -128,11 +128,11 @@ const SITES = [
     mode: 'dialogue',
     colorScheme: 'dark',
     summary:
-      '60fps で連続描画されるオシロスコープ <canvas> と 8 ステップシーケンサーを完全保護（Excluded）したまま、ブランドロゴの緑→ミントシアン・ヒューシフトと AI サウンド生成バー（<energy-bar> / <energy-pulse>）だけを安全に Googlize。',
+      '硬質なラック枠線と旧来の角張り UI を、Google AI 時代のミュートなニュートラルスレート面・26px 角丸・ピル型 CTA・ヒューシフト配色へ全面刷新。60fps オシロスコープ <canvas> は完全保護し、AI 音色生成バーは普段静かに佇み、生成時のみほのかに輝いて収束します。',
     highlights: [
-      '元色 #0FBC5F（エメラルド）を 70% 維持しミントシアンへヒューシフト',
-      'engine.js と <canvas#oscilloscope-canvas> を除外保護し常時発動バグ 0 件',
-      'AI 音色パッチ入力欄に有界ライフサイクル付き <energy-bar> を適用',
+      '画面全体を Material 3 トーナル面＋26px 角丸＋ピル型ボタンへ統一刷新',
+      '元色 #0FBC5F を 70% 維持しロゴ・CTA・ノブ・ステップを隣接色相へシフト',
+      'engine.js と <canvas> は変更 0 件、AI 入力欄は待機時無発光・介入時のみほのかに点灯',
     ],
     extraFiles: ['engine.js'],
   },
@@ -143,11 +143,11 @@ const SITES = [
     mode: 'dialogue',
     colorScheme: 'light',
     summary:
-      '清澄白河のコーヒー焙煎所 EC（明朝体＋生成り紙のライトテーマ）を壊さず、クリムゾンレッド #E52E38 をコーラルマゼンタへヒューシフト。AI バリスタ豆診断プロンプトと待機インジケータに穏やかな発光エネルギーを統合。',
+      '明朝体・生成り紙・細線枠のクラシックな焙煎所 EC を、Google Workspace 調の清潔な白＆アイスグレー（#F0F4F9）の面階層・Google Sans 系サンセリフ・ピル型ナビ＆CTA へ一新。クリムゾン #E52E38 はコーラルマゼンタへシフトし、AI バリスタ診断は操作時のみ穏やかに反応します。',
     highlights: [
-      'ライトテーマ専用サーフェストークン（WCAG 2.1 AA 4.5:1 以上）を自動適用',
-      '元色 #E52E38 をアンカー固定し、白混色でないコーラルマゼンタへシフト',
-      '注文カタログ（Content is King）を邪魔せず AI 診断時のみ発光・収束',
+      '白＋#F0F4F9 トーナルサーフェス・枠線レスの大きな角丸・サンセリフへ全面刷新',
+      '元色 #E52E38 をアンカーにロゴ・ヒーロー面・ピル型 CTA をコーラルマゼンタへシフト',
+      '待機時はコンテンツ主役（無発光）、診断送信時のみほのかな光が出て回答後すぐ後退',
     ],
     extraFiles: [],
   },
@@ -158,11 +158,11 @@ const SITES = [
     mode: 'dialogue',
     colorScheme: 'dark',
     summary:
-      '総資産・アセットアロケーション・約定履歴を備えたフィンテック SaaS ダッシュボード。ロイヤルブルー #2B7FFF をペリウィンクルへシフトさせ、<energy-bar>・<energy-pulse>・<energy-orb> の 3 コンポーネントすべてを統合。',
+      '濃紺ベース＆硬質ボーダーの金融管理画面を、Google Cloud / Gemini 系のニュートラルスレート面・ピル型サイドバーナビ・26px トーナルカード・ヒューシフト資産配分バーへ刷新。AI 検索バーは Search 型ピルとして静かに佇み、分析実行時のみオーブ・パルスと連動します。',
     highlights: [
-      'ロイヤルブルー #2B7FFF → ペリウィンクル発光＋バイオレット加算交差（1+1=3）',
-      'サイドバーの音声アドバイザーに Canvas 加算合成の <energy-orb> を自動配置',
-      'AI ポートフォリオ分析実行で 3 コンポーネントが連動して思考→収束',
+      'サイドバーのピル型アクティブナビ・26px トーナルカード・等幅数値テーブルへ刷新',
+      'ロイヤルブルー #2B7FFF → ペリウィンクルへのヒューシフトをロゴ・CTA・配分バーへ統一',
+      '普段は静かな Search 型ピル、分析開始時のみほのかなシマー＆音声オーブが合図し後退',
     ],
     extraFiles: [],
   },
@@ -173,11 +173,11 @@ const SITES = [
     mode: 'dialogue',
     colorScheme: 'dark',
     summary:
-      'リアルタイム宇宙星雲 <canvas> と回転 SMIL レーダー <svg> が常時稼働する SF ブラウザゲーム。ゲーム描画と SMIL レーダーへの変更を 0 件に保証しつつ、艦隊エンブレムと AI 戦術参謀 HUD だけを Googlize。',
+      'リアルタイム宇宙星雲 <canvas> と回転 SMIL レーダーへの変更を 0 件に保ちつつ、HUD パネル群を Google Glass 風の滑らかな 26px フロスト面・ピル型指令バー・ヒューシフト艦隊エンブレムへ刷新。AI 戦術参謀と副官 ARIA は作戦立案時のみ明瞭に合図し完了で後退します。',
     highlights: [
-      'ソーラーイエロー #FFCA0A → ウォームブラッシュピンクの「1+1=3」発光',
-      'engine.js / <canvas#starfield-canvas> / SMIL <svg#radar-smil> への変更 0 件',
-      'AI 戦術参謀コマンド欄と AI 副官 ARIA（<energy-orb>）を有界ライフサイクル化',
+      'HUD パネル・資源バー・作戦ボタンを 26px フロストサーフェス＆ピル形状へ統一刷新',
+      'ソーラーイエロー #FFCA0A → ウォームブラッシュピンクのヒューシフトをエンブレムと CTA へ適用',
+      'engine.js / <canvas> / SMIL レーダー変更 0 件、AI 介入時のみ光り回答後に静かに後退',
     ],
     extraFiles: ['engine.js'],
   },
@@ -230,16 +230,10 @@ for (const site of SITES) {
 
     // 変換後の index.html を取得し、スタンドアロンプレビュー用にインライン @googlize/energy-ui + X-Ray ブリッジを同梱
     let afterHtml = fs.readFileSync(path.join(tmpProject, 'index.html'), 'utf8');
-    // ライトテーマサイトでは <energy-bar> の内側サーフェスが馴染むよう明示微調整
-    const lightFixCss = site.colorScheme === 'light'
-      ? `<style data-googlize-preview-polish="true">energy-bar[data-googlize-managed="true"] { --e-surface: #ffffff; --e-border: #dfd5c8; --e-radius: 14px; } energy-bar[data-googlize-managed="true"] .prompt-bar { background: transparent; border: none; }</style>`
-      : `<style data-googlize-preview-polish="true">energy-bar[data-googlize-managed="true"] .prompt-bar, energy-bar[data-googlize-managed="true"] .ai-prompt-bar { background: transparent; border: none; }</style>`;
-
     afterHtml = afterHtml.replace(
       /<script type="module" data-googlize-managed="true">\nimport '@googlize\/energy-ui';/,
       `<script data-googlize-managed="true">\n${INLINE_ENERGY_UI}`,
     );
-    afterHtml = afterHtml.replace(/<\/head>/i, `${lightFixCss}\n</head>`);
     afterHtml = afterHtml.replace(/<\/body>/i, `${SHOWCASE_BRIDGE_SCRIPT}\n</body>`);
 
     // before.html にも X-Ray オーバーレイ受信用の軽量ブリッジ版（before-preview.html）を出力（元の before.html は純粋なまま維持）
