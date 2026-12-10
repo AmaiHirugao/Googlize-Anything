@@ -12,7 +12,7 @@ import {
   createTransformPlan,
   applyTransformPlan,
   verifyProject,
-} from '@googlize/core';
+} from '../../core/src/index.js';
 
 /**
  * 決定論的 planId から TransformPlan を参照するためのインメモリレジストリ

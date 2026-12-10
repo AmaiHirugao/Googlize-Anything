@@ -9,7 +9,7 @@ import {
   analyzeProject,
   loadProjectConfig,
   scanProjectFiles,
-} from '@googlize/core';
+} from '../../../core/src/index.js';
 
 /**
  * プロジェクトディレクトリをスキャンして分類レポートを返す

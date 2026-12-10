@@ -19,7 +19,7 @@ import {
   createTransformPlan,
   applyTransformPlan,
   verifyProject,
-} from '@googlize/core';
+} from '../packages/core/src/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');

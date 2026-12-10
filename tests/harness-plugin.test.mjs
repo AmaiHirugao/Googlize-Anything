@@ -14,7 +14,7 @@ import {
   PLUGIN_MANIFEST,
   TOOL_DEFINITIONS,
   createHarnessPlugin,
-} from '@googlize/harness-plugin';
+} from '../packages/harness-plugin/src/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURE_PROD = path.resolve(__dirname, './fixtures/productivity-webapp');

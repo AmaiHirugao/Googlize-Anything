@@ -19,8 +19,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import * as cli from '@googlize/cli';
-import { createHarnessPlugin } from '@googlize/harness-plugin';
+import * as cli from '../packages/cli/src/index.js';
+import { createHarnessPlugin } from '../packages/harness-plugin/src/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURE_HYBRID = path.resolve(__dirname, './fixtures/hybrid-game-ai-app');

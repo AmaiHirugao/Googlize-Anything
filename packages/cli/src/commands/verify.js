@@ -4,7 +4,7 @@
  */
 
 import path from 'node:path';
-import { verifyProject } from '@googlize/core';
+import { verifyProject } from '../../../core/src/index.js';
 
 /**
  * プロジェクトの事後検証を実行する

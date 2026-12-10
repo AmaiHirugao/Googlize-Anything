@@ -4,7 +4,7 @@
  */
 
 import path from 'node:path';
-import { createTransformPlan } from '@googlize/core';
+import { createTransformPlan } from '../../../core/src/index.js';
 
 /**
  * 変換計画を生成する（非破壊）

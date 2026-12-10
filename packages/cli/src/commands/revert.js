@@ -4,7 +4,7 @@
  */
 
 import path from 'node:path';
-import { revertProject } from '@googlize/core';
+import { revertProject } from '../../../core/src/index.js';
 
 /**
  * 適用済みパッチを復元する

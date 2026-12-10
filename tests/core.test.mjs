@@ -25,9 +25,9 @@ import {
   createTransformPlan,
   applyTransformPlan,
   revertProject,
-} from '@googlize/core';
+} from '../packages/core/src/index.js';
 
-import * as EnergyUI from '@googlize/energy-ui';
+import * as EnergyUI from '../packages/energy-ui/src/google-energy-ui.js';
 
 test('Step 1: classifier が static / dynamic / excluded を正確に分離し、カスタム glob を除外する', () => {
   const report = analyzeProject(
