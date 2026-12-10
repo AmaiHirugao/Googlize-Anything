@@ -200,9 +200,10 @@
   --googlize-border: #333537;
   --googlize-text-primary: #E3E3E3;
   --googlize-text-secondary: #C4C7C5;
-  --googlize-radius-sm: 14px;
-  --googlize-radius-md: 20px;
-  --googlize-radius-lg: 26px;
+  --googlize-radius-xs: 8px;
+  --googlize-radius-sm: 10px;
+  --googlize-radius-md: 16px;
+  --googlize-radius-lg: 24px;
   --googlize-radius-pill: 9999px;
   --googlize-font-sans: 'Google Sans Flex', 'Google Sans', 'Plus Jakarta Sans', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
   --googlize-mode: dialogue;
@@ -255,15 +256,15 @@ html[data-googlize-theme="true"] :is(.nav-item.active, [aria-current="page"]) {
   font-weight: 600 !important;
 }
 
-/* 3. Muted Tonal Surface Cards & Organic Rounded Contours (24px–28px) */
+/* 3. Muted Tonal Surface Cards & Crisp Google Contours (16px cards, 24px large hero media) */
 html[data-googlize-theme="true"] :is(article, .card, .rack-card, .ai-rack, .barista-box, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]) {
   background: var(--googlize-surface) !important;
   border: 1px solid var(--googlize-hairline) !important;
-  border-radius: var(--googlize-radius-lg) !important;
+  border-radius: var(--googlize-radius-md) !important;
   box-shadow: var(--googlize-elevation) !important;
   overflow: hidden;
 }
-/* 単体の写真要素は四隅を丸くカッティング */
+/* 単体の写真要素・大型メディア枠は引き締まった 16px 角丸 */
 html[data-googlize-theme="true"] :is(main > img, section > img, figure > img) {
   border-radius: var(--googlize-radius-md) !important;
 }
@@ -274,7 +275,7 @@ html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$
 html[data-googlize-theme="true"] :is(.hud-panel, .tactical-panel, .voice-assistant) {
   background: rgba(30, 31, 32, 0.78) !important;
   border: 1px solid var(--googlize-hairline) !important;
-  border-radius: var(--googlize-radius-lg) !important;
+  border-radius: var(--googlize-radius-md) !important;
   backdrop-filter: blur(18px) saturate(1.25) !important;
   box-shadow: var(--googlize-elevation) !important;
 }
@@ -286,7 +287,7 @@ html[data-googlize-theme="true"] .roast-visual {
 html[data-googlize-theme="true"] :is(.knob-box, .preset-item, .step-pad) {
   background: var(--googlize-surface-muted) !important;
   border: 1px solid transparent !important;
-  border-radius: var(--googlize-radius-md) !important;
+  border-radius: var(--googlize-radius-sm) !important;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 html[data-googlize-theme="true"] .step-pad.on {
@@ -300,7 +301,7 @@ html[data-googlize-theme="true"] .step-pad.playing {
 html[data-googlize-theme="true"] .insight-banner {
   background: var(--googlize-tonal-accent) !important;
   border: 1px solid transparent !important;
-  border-radius: var(--googlize-radius-md) !important;
+  border-radius: var(--googlize-radius-sm) !important;
   color: var(--googlize-text-primary) !important;
 }
 
@@ -329,7 +330,7 @@ html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary
   filter: brightness(1.06);
 }
 html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]) {
-  border-radius: var(--googlize-radius-pill) !important;
+  border-radius: var(--googlize-radius-xs) !important;
   background: var(--googlize-surface-muted) !important;
   border: 1px solid var(--googlize-hairline) !important;
   color: var(--googlize-text-secondary) !important;
@@ -337,6 +338,7 @@ html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="b
   font-weight: 500 !important;
 }
 html[data-googlize-theme="true"] :is(.pill.active, .live-badge, [class*="badge-new" i], [class*="ribbon" i]) {
+  border-radius: var(--googlize-radius-xs) !important;
   background: linear-gradient(135deg, var(--googlize-primary), var(--googlize-shift)) !important;
   color: var(--googlize-on-primary) !important;
   border-color: transparent !important;
