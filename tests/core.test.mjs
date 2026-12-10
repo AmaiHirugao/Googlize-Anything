@@ -100,6 +100,8 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     assert.match(css, /background:\s*var\(--googlize-primary\) !important;/);
     assert.match(css, /@keyframes googlizeOneShotSweep/);
     assert.doesNotMatch(css, /mix-blend-mode:\s*screen;/);
+    // バッジ共通ルールが元サイトの position: absolute を壊さないこと
+    assert.doesNotMatch(css, /\[class\*="badge" i\][^}]*position:\s*relative;/);
   }
   assert.ok(contrastRatio('#FFFFFF', '#000000') >= 20);
 });

@@ -362,16 +362,16 @@ html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i
   100% { transform: translateX(120%); opacity: 0; }
 }
 html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]) {
-  position: relative;
-  overflow: hidden;
   border-radius: var(--googlize-radius-xs) !important;
   background: var(--googlize-surface-muted) !important;
   border: 1px solid var(--googlize-hairline) !important;
   color: var(--googlize-text-secondary) !important;
   font-family: var(--googlize-font-sans) !important;
   font-weight: 500 !important;
-  cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+html[data-googlize-theme="true"] :is([class*="chip" i], .pill) {
+  cursor: pointer;
 }
 html[data-googlize-theme="true"] :is([class*="chip" i], .pill):hover {
   background: var(--googlize-tonal-accent) !important;
