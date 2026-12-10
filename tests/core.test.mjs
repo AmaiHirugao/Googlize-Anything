@@ -96,6 +96,9 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     assert.match(css, /prefers-reduced-motion:\s*reduce/);
     assert.match(css, /overflow:\s*hidden;/);
     assert.match(css, /:is\(img, \[class\*="thumb" i\]\)\s*\{\s*border-radius:\s*0 !important;/);
+    // プライマリ CTA は静止時フラット単色、アクション時のみ ::before で動的にヒューシフト反応
+    assert.match(css, /background:\s*var\(--googlize-primary\) !important;/);
+    assert.match(css, /:is\(:hover, :focus-visible\)::before\s*\{\s*opacity:\s*0\.72;/);
   }
   assert.ok(contrastRatio('#FFFFFF', '#000000') >= 20);
 });

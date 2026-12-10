@@ -281,7 +281,6 @@ html[data-googlize-theme="true"] :is(.hud-panel, .tactical-panel, .voice-assista
 }
 html[data-googlize-theme="true"] .roast-visual {
   border-radius: var(--googlize-radius-lg) !important;
-  background: linear-gradient(135deg, var(--googlize-primary) 0%, color-mix(in srgb, var(--googlize-primary) 72%, #181014) 58%, color-mix(in srgb, var(--googlize-shift) 62%, #181014) 100%) !important;
   box-shadow: var(--googlize-elevation) !important;
 }
 html[data-googlize-theme="true"] :is(.knob-box, .preset-item, .step-pad) {
@@ -305,13 +304,16 @@ html[data-googlize-theme="true"] .insight-banner {
   color: var(--googlize-text-primary) !important;
 }
 
-/* 4. Energizing Colors — Hue-Shifted Pill CTAs, Chips & Data Bars */
+/* 4. Flat by Default, Dynamic Hue-Shift Only on User Action (Hover / Focus / Active) */
 html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   font-family: var(--googlize-font-sans) !important;
   border-radius: var(--googlize-radius-pill) !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em;
-  transition: transform 0.18s ease, filter 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.28s ease, background-color 0.24s ease;
 }
 html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn) {
   background: var(--googlize-tonal-accent) !important;
@@ -319,15 +321,40 @@ html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary"
   border: none !important;
   padding: 9px 18px !important;
 }
+html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--googlize-primary) 20%, var(--googlize-surface)) !important;
+}
+/* プライマリ CTA: 普段は 100% クリーンなフラット単色 */
 html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]) {
-  background: linear-gradient(135deg, var(--googlize-primary) 0%, var(--googlize-primary) 55%, var(--googlize-shift) 100%) !important;
+  background: var(--googlize-primary) !important;
   color: var(--googlize-on-primary) !important;
   border: none !important;
   padding: 10px 22px !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
-html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):hover {
-  filter: brightness(1.06);
+/* ホバー・フォーカス・クリック時のみ隣接色相のほのかなエネルギーが立ち上がり、離すとフラットへ戻る */
+html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 82% 24%, var(--googlize-glow) 0%, var(--googlize-shift) 38%, transparent 78%);
+  opacity: 0;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):is(:hover, :focus-visible)::before {
+  opacity: 0.72;
+}
+html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):is(:hover, :focus-visible) {
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--googlize-primary) 30%, transparent);
+}
+html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):active {
+  transform: scale(0.97);
+}
+html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):active::before {
+  opacity: 0.92;
 }
 html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]) {
   border-radius: var(--googlize-radius-xs) !important;
@@ -339,7 +366,7 @@ html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="b
 }
 html[data-googlize-theme="true"] :is(.pill.active, .live-badge, [class*="badge-new" i], [class*="ribbon" i]) {
   border-radius: var(--googlize-radius-xs) !important;
-  background: linear-gradient(135deg, var(--googlize-primary), var(--googlize-shift)) !important;
+  background: var(--googlize-primary) !important;
   color: var(--googlize-on-primary) !important;
   border-color: transparent !important;
 }
@@ -349,8 +376,12 @@ html[data-googlize-theme="true"] .track {
   border-radius: var(--googlize-radius-pill) !important;
 }
 html[data-googlize-theme="true"] .track .fill {
-  background: linear-gradient(90deg, var(--googlize-primary) 0%, var(--googlize-shift) 75%, var(--googlize-glow) 100%) !important;
+  background: var(--googlize-primary) !important;
   border-radius: var(--googlize-radius-pill) !important;
+  transition: background-color 0.25s ease;
+}
+html[data-googlize-theme="true"] .alloc-row:hover .track .fill {
+  background: var(--googlize-shift) !important;
 }
 html[data-googlize-theme="true"] .knob-dial {
   border-color: var(--googlize-hairline) !important;
