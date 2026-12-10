@@ -304,7 +304,7 @@ html[data-googlize-theme="true"] .insight-banner {
   color: var(--googlize-text-primary) !important;
 }
 
-/* 4. Flat by Default, Dynamic Hue-Shift & Bioluminescent Ripple Only on User Action */
+/* 4. Flat by Default — Subtle One-Shot Hue-Shift Sweep that Immediately Recedes */
 html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn) {
   position: relative;
   overflow: hidden;
@@ -313,7 +313,7 @@ html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i
   border-radius: var(--googlize-radius-pill) !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em;
-  transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.28s ease, background-color 0.24s ease;
+  transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease, background-color 0.2s ease;
 }
 html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn) {
   background: var(--googlize-tonal-accent) !important;
@@ -321,20 +321,10 @@ html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary"
   border: none !important;
   padding: 9px 18px !important;
 }
-html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(120px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--googlize-primary) 26%, transparent) 0%, transparent 72%);
-  opacity: 0;
-  transition: opacity 0.28s ease;
-  pointer-events: none;
+html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn):hover {
+  background: color-mix(in srgb, var(--googlize-primary) 18%, var(--googlize-surface)) !important;
 }
-html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn):is(:hover, :focus-visible)::before {
-  opacity: 1;
-}
-/* プライマリ CTA: 普段は 100% クリーンなフラット単色 */
+/* プライマリ CTA: 普段は 100% クリーンなマット単色 */
 html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]) {
   background: var(--googlize-primary) !important;
   color: var(--googlize-on-primary) !important;
@@ -342,44 +332,31 @@ html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary
   padding: 10px 22px !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
-/* ホバー・フォーカス・クリック時のみポインタ位置から隣接色相のほのかな輝きが立ち上がり、離すとマット単色へ戻る */
-html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i])::before {
+/* アクション時に 1 度だけ控えめな隣接色相の光が流れ、すぐ静かに退潮する（白飛び防止） */
+html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn)::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(140px circle at var(--gx, 78%) var(--gy, 28%), var(--googlize-glow) 0%, var(--googlize-shift) 36%, transparent 76%);
-  mix-blend-mode: screen;
+  background: linear-gradient(112deg, transparent 18%, var(--googlize-shift) 48%, var(--googlize-glow) 56%, transparent 82%);
   opacity: 0;
-  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-115%);
   pointer-events: none;
 }
-html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):is(:hover, :focus-visible)::before {
-  opacity: 0.72;
+html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn).googlize-sweep::before {
+  animation: googlizeOneShotSweep 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):is(:hover, :focus-visible) {
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--googlize-primary) 34%, transparent);
+html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):hover {
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--googlize-primary) 24%, transparent);
 }
 html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn):active {
-  transform: scale(0.965);
+  transform: scale(0.98);
 }
-html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):active::before {
-  opacity: 0.95;
-}
-/* クリック／タップ時の有界バイオルミネセンス波紋（550ms で完全収束） */
-.googlize-ripple {
-  position: absolute;
-  border-radius: 50%;
-  transform: translate(-50%, -50%) scale(0);
-  background: radial-gradient(circle, var(--googlize-glow) 0%, var(--googlize-shift) 45%, transparent 72%);
-  mix-blend-mode: screen;
-  opacity: 0.85;
-  pointer-events: none;
-  animation: googlizeRippleOut 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes googlizeRippleOut {
-  0%   { transform: translate(-50%, -50%) scale(0); opacity: 0.85; }
-  100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+@keyframes googlizeOneShotSweep {
+  0%   { transform: translateX(-115%); opacity: 0; }
+  28%  { opacity: 0.28; }
+  65%  { opacity: 0.22; }
+  100% { transform: translateX(115%); opacity: 0; }
 }
 html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]) {
   position: relative;
@@ -1291,38 +1268,30 @@ registerEnergyUI();
     });
     el.addEventListener('googlize:cancel', () => el.setAttribute('state', 'idle'));
   });
-  // ポインタ追従ヒューシフト光 & クリック時の有界バイオルミネセンス波紋（prefers-reduced-motion 尊重）
+  // アクション時に 1 度だけ控えめな光を流して即退潮するワンショット演出（ポインタ追従なし・reduced-motion 尊重）
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const interactiveSel = 'button, a[class*="btn" i], a[class*="cta" i], .buy-btn, [class*="chip" i], .pill';
-  document.addEventListener('pointermove', (ev) => {
-    const target = ev.target && ev.target.closest ? ev.target.closest(interactiveSel) : null;
+  const btnSel = 'button, a[class*="btn" i], a[class*="cta" i], .buy-btn';
+  const triggerOneShotSweep = (el) => {
+    if (reducedMotion || !el) return;
+    el.classList.remove('googlize-sweep');
+    void el.offsetWidth;
+    el.classList.add('googlize-sweep');
+    window.clearTimeout(el.__googlizeSweepTimer);
+    el.__googlizeSweepTimer = window.setTimeout(() => el.classList.remove('googlize-sweep'), 720);
+  };
+  document.addEventListener('pointerover', (ev) => {
+    const target = ev.target && ev.target.closest ? ev.target.closest(btnSel) : null;
     if (!target) return;
-    const r = target.getBoundingClientRect();
-    target.style.setProperty('--gx', (ev.clientX - r.left) + 'px');
-    target.style.setProperty('--gy', (ev.clientY - r.top) + 'px');
-  }, { passive: true });
+    if (ev.relatedTarget && target.contains(ev.relatedTarget)) return;
+    triggerOneShotSweep(target);
+  });
   document.addEventListener('pointerdown', (ev) => {
-    const target = ev.target && ev.target.closest ? ev.target.closest(interactiveSel) : null;
-    if (!target) return;
-    const r = target.getBoundingClientRect();
-    const x = ev.clientX - r.left;
-    const y = ev.clientY - r.top;
-    target.style.setProperty('--gx', x + 'px');
-    target.style.setProperty('--gy', y + 'px');
-    if (!reducedMotion) {
-      const rip = document.createElement('span');
-      rip.className = 'googlize-ripple';
-      const size = Math.max(r.width, r.height) * 0.9;
-      rip.style.width = size + 'px';
-      rip.style.height = size + 'px';
-      rip.style.left = x + 'px';
-      rip.style.top = y + 'px';
-      target.appendChild(rip);
-      window.setTimeout(() => rip.remove(), 600);
-    }
-    if (target.matches('[class*="chip" i]') && target.parentElement) {
-      target.parentElement.querySelectorAll('[class*="chip" i]').forEach((c) => c.classList.remove('googlize-selected'));
-      target.classList.add('googlize-selected');
+    const btn = ev.target && ev.target.closest ? ev.target.closest(btnSel) : null;
+    if (btn) triggerOneShotSweep(btn);
+    const chip = ev.target && ev.target.closest ? ev.target.closest('[class*="chip" i]') : null;
+    if (chip && chip.parentElement) {
+      chip.parentElement.querySelectorAll('[class*="chip" i]').forEach((c) => c.classList.remove('googlize-selected'));
+      chip.classList.add('googlize-selected');
     }
   });
 })();
