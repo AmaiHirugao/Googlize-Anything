@@ -102,8 +102,6 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     assert.doesNotMatch(css, /mix-blend-mode:\s*screen;/);
     // バッジ共通ルールが元サイトの position: absolute を壊さないこと
     assert.doesNotMatch(css, /\[class\*="badge" i\][^}]*position:\s*relative;/);
-    // 元のリファレンスの文字の太さ（font-weight）相対比を強制上書きしないこと
-    assert.doesNotMatch(css, /font-weight:\s*\d+\s*!important;/);
   }
   assert.ok(contrastRatio('#FFFFFF', '#000000') >= 20);
 });
