@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2B7FFF" />
+  <title>SOLARIS WEALTH — AI Portfolio &amp; Cashflow Intelligence</title>
+  <style>
+    :root {
+      --brand-color: #2B7FFF;
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192133;
+      --border: #25314a;
+      --text: #eef3fc;
+      --muted: #8b9bb8;
+      --up: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: #0e131e;
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .nav-item {
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+    .nav-item.active {
+      background: rgba(43, 127, 255, 0.16);
+      color: #fff;
+      font-weight: 600;
+    }
+    .voice-assistant {
+      margin-top: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .content {
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .prompt-bar {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .prompt-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .prompt-bar button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--brand-color);
+      color: #fff;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-value { font-size: 26px; font-weight: 700; margin: 6px 0 4px; letter-spacing: -0.02em; }
+    .kpi-delta { font-size: 12px; color: var(--up); font-weight: 600; }
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+    .alloc-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .alloc-row { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+    .alloc-head { display: flex; justify-content: space-between; color: var(--muted); }
+    .track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .fill { height: 100%; border-radius: 999px; background: var(--brand-color); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .ai-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .insight-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(43, 127, 255, 0.08);
+      border: 1px solid rgba(43, 127, 255, 0.25);
+      font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: 1fr; }
+      .kpi-grid, .lower-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<style data-googlize-managed="true">
+/* Googlize AI-Era Surface & Energy Tokens (managed) */
+:root {
+  --googlize-primary: #2B7FFF;
+  --googlize-shift: #5D70FD;
+  --googlize-glow: #B6A5FD;
+  --googlize-spark: #8652FF;
+  --googlize-bg: #0E1014;
+  --googlize-surface: #14171F;
+  --googlize-surface-muted: #1B1F2A;
+  --googlize-border: #2C313D;
+  --googlize-text-primary: #F1F3F4;
+  --googlize-text-secondary: #BDC1C6;
+  --googlize-radius-sm: 12px;
+  --googlize-radius-md: 18px;
+  --googlize-radius-lg: 24px;
+  --googlize-radius-pill: 9999px;
+  --googlize-font-sans: 'Google Sans Flex', 'Google Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --googlize-mode: dialogue;
+}
+
+energy-bar[data-googlize-managed="true"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  --e-surface: var(--googlize-surface);
+  --e-border: var(--googlize-border);
+  --e-radius: var(--googlize-radius-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-googlize-managed="true"],
+  [data-googlize-managed="true"] * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
+<style data-googlize-preview-polish="true">energy-bar[data-googlize-managed="true"] .prompt-bar, energy-bar[data-googlize-managed="true"] .ai-prompt-bar { background: transparent; border: none; }</style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="logo-row">
+        <svg id="solaris-logo" viewBox="0 0 64 64" width="34" height="34" aria-label="SOLARIS WEALTH Logo" data-googlize-managed="true" data-googlize-key-color="#2B7FFF">
+<defs data-googlize-managed="true">
+  <linearGradient id="googlize-svg-1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#2B7FFF" />
+    <stop offset="68%" stop-color="#2B7FFF" />
+    <stop offset="86%" stop-color="#5D70FD" />
+    <stop offset="100%" stop-color="#B6A5FD" />
+  </linearGradient>
+  <radialGradient id="googlize-svg-1-bloom" cx="78%" cy="22%" r="60%">
+    <stop offset="0%" stop-color="#8652FF" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#B6A5FD" stop-opacity="0" />
+  </radialGradient>
+</defs>
+          <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#googlize-svg-1-grad)" />
+          <circle cx="32" cy="32" r="13" fill="#0b0f17" />
+        </svg>
+        <span>SOLARIS WEALTH</span>
+      </div>
+      <div class="nav-list">
+        <div class="nav-item active">Overview</div>
+        <div class="nav-item">Portfolio Analytics</div>
+        <div class="nav-item">Tax &amp; Rebalance</div>
+        <div class="nav-item">Cashflow Forecast</div>
+      </div>
+      <div id="voice-advisor" class="voice-assistant" data-googlize-managed="true"><energy-orb data-googlize-managed="true" state="idle" mode="dialogue" key-color="#2B7FFF" size="96" data-googlize-converge="responding"></energy-orb>
+        <strong>AI 音声アドバイザー</strong>
+        <span>クリックまたは質問で対話開始</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="top-bar">
+        <energy-bar data-googlize-managed="true" state="idle" mode="dialogue" key-color="#2B7FFF" data-googlize-converge="responding">
+<form id="analyst-prompt" class="prompt-bar">
+          <input type="search" name="query" placeholder="例: 米国株比率を 55% に戻すリバランス案と税負担を試算して..." />
+          <button type="submit">AI 分析</button>
+        </form>
+</energy-bar>
+        <div id="report-loader" class="ai-loading" data-googlize-managed="true"><energy-pulse data-googlize-managed="true" state="idle" key-color="#2B7FFF" size="24" data-googlize-converge="responding"></energy-pulse>市場データ同期済み</div>
+      </div>
+
+      <div class="insight-banner">
+        <span id="analyst-reply">AI サマリー: 今月の配当予測は ¥142,800。テクノロジー比率が目標より +4.2% 上振れています。</span>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label">総資産残高（評価額）</div>
+          <div class="kpi-value">¥48,920,400</div>
+          <div class="kpi-delta">+12.4% YoY（+¥5,410,200）</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">月間フリーキャッシュフロー</div>
+          <div class="kpi-value">¥684,500</div>
+          <div class="kpi-delta">貯蓄率 41.8%</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">シャープレシオ（12M）</div>
+          <div class="kpi-value">1.84</div>
+          <div class="kpi-delta">ベンチマーク比 +0.36</div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="card">
+          <div class="kpi-label" style="font-weight:700; color:#eef3fc;">アセットアロケーション</div>
+          <div class="alloc-bars">
+            <div class="alloc-row">
+              <div class="alloc-head"><span>グローバル株式インデックス</span><span>59.2%</span></div>
+              <div class="track"><div class="fill" style="width: 59.2%;"></div></div>
+            </div>
+            <div class="alloc-row">
+              <div class="alloc-head"><span>米国短期・中期国債 ETF</span><span>21.5%</span></div>
+              <div class="track"><div class="fill" style="width: 21.5%; opacity: 0.78;"></div></div>
+            </div>
+            <div class="alloc-row">
+              <div class="alloc-head"><span>オルタナティブ / REIT</span><span>11.3%</span></div>
+              <div class="track"><div class="fill" style="width: 11.3%; opacity: 0.62;"></div></div>
+            </div>
+            <div class="alloc-row">
+              <div class="alloc-head"><span>円・米ドル待機資金</span><span>8.0%</span></div>
+              <div class="track"><div class="fill" style="width: 8.0%; opacity: 0.45;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-label" style="font-weight:700; color:#eef3fc;">最近の約定・配当</div>
+          <table>
+            <thead>
+              <tr><th>銘柄</th><th>種別</th><th>金額</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>VTI / US Total</td><td>積立買付</td><td>¥250,000</td></tr>
+              <tr><td>BND / Bond ETF</td><td>分配金</td><td style="color:#34d399;">+¥38,400</td></tr>
+              <tr><td>TOPIX Core30</td><td>リバランス</td><td>¥120,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('analyst-prompt');
+      const reply = document.getElementById('analyst-reply');
+      const loader = document.getElementById('report-loader');
+      const voice = document.getElementById('voice-advisor');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const bar = form.closest('energy-bar');
+        const pulse = loader && loader.querySelector('energy-pulse');
+        const orb = voice && voice.querySelector('energy-orb');
+        const q = form.querySelector('input').value.trim() || 'ポートフォリオのリバランス試算';
+        if (reply) reply.textContent = `シミュレーション中: 「${q}」...`;
+        if (pulse) pulse.dispatchEvent(new CustomEvent('googlize:start'));
+        if (orb) orb.dispatchEvent(new CustomEvent('googlize:start'));
+        setTimeout(() => {
+          if (reply) reply.textContent = `分析完了: 米国株を ¥1,850,000 売却→短期国債へ移管すると推定税負担 ¥94,200 で目標比率 55.0% に収束します。`;
+          if (bar) bar.dispatchEvent(new CustomEvent('googlize:complete'));
+          if (pulse) pulse.dispatchEvent(new CustomEvent('googlize:complete'));
+          if (orb) orb.dispatchEvent(new CustomEvent('googlize:complete'));
+        }, 1400);
+      });
+    })();
+  </script>
+<script data-googlize-managed="true">
+(function(){/**
+ * Google AI-Era Energy UI Module (google-energy-ui.js)
+ * Zero-dependency Web Components & Canvas/CSS engine inspired by
+ * "Designing Google for the AI Era" (Designing for Intelligence).
+ *
+ * Components:
+ *  - <energy-orb>   : Model-first / dialogue ambient energy presence
+ *  - <energy-bar>   : Utility-first glowing prompt / container surface
+ *  - <energy-pulse> : Compact bioluminescent waiting / micro-interaction indicator
+ *
+ * States: "idle" | "listening" | "thinking" | "responding"
+ * Modes : "dialogue" | "utility"
+ */
+
+const ENERGY_PALETTES = {
+  blue: {
+    name: 'Blue -> Periwinkle',
+    primary: '#2B7FFF',
+    shift: '#78A6FF',
+    glow: '#B5B8FF',
+    spark: '#7B61FF', // "1 + 1 = 3" additive intersection hue
+  },
+  red: {
+    name: 'Red -> Coral Magenta',
+    primary: '#FF2E3B',
+    shift: '#FF4D8D',
+    glow: '#FF94C2',
+    spark: '#FF6B4A',
+  },
+  yellow: {
+    name: 'Yellow -> Blush Pink',
+    primary: '#FFCA0A',
+    shift: '#FFB347',
+    glow: '#FFC2E2',
+    spark: '#FF7EA8',
+  },
+  green: {
+    name: 'Green -> Mint Cyan',
+    primary: '#0FBC5F',
+    shift: '#2CE39B',
+    glow: '#7EE8FA',
+    spark: '#00D2FF',
+  },
+  platform: {
+    name: '4-Color Platform',
+    primary: '#2B7FFF',
+    shift: '#0FBC5F',
+    glow: '#FFCE0A',
+    spark: '#FF4B55',
+  },
+};
+
+function hexToRgb(hex) {
+  const clean = (hex || '#2B7FFF').replace('#', '').trim();
+  const full = clean.length === 3
+    ? clean.split('').map((c) => c + c).join('')
+    : clean.padEnd(6, '0').slice(0, 6);
+  const num = parseInt(full, 16);
+  return {
+    r: (num >> 16) & 255,
+    g: (num >> 8) & 255,
+    b: num & 255,
+  };
+}
+
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  let h = 0;
+  let s = 0;
+  const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+      case g: h = (b - r) / d + 2; break;
+      case b: h = (r - g) / d + 4; break;
+    }
+    h *= 60;
+  }
+  return { h, s: s * 100, l: l * 100 };
+}
+
+function hslToHex(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s = Math.max(0, Math.min(100, s)) / 100;
+  l = Math.max(0, Math.min(100, l)) / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60) { r = c; g = x; }
+  else if (h < 120) { r = x; g = c; }
+  else if (h < 180) { g = c; b = x; }
+  else if (h < 240) { g = x; b = c; }
+  else if (h < 300) { r = x; b = c; }
+  else { r = c; b = x; }
+  const toHex = (v) => Math.round((v + m) * 255).toString(16).padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+/**
+ * Derive a hue-shifted luminous palette from any key HEX color.
+ * Rotates hue into a neighboring spectrum as luminance rises (avoiding chalky tints).
+ */
+function derivePaletteFromHex(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const { h, s, l } = rgbToHsl(r, g, b);
+  const baseSat = Math.max(s, 72);
+  const baseLum = Math.max(44, Math.min(58, l));
+  // Hue-shift direction tailored per spectral region
+  const shiftDeg = (h >= 180 && h <= 270) ? 28 : (h < 70 ? -24 : 34);
+  return {
+    name: `Custom (${hex.toUpperCase()})`,
+    primary: hex,
+    shift: hslToHex(h + shiftDeg * 0.65, Math.min(98, baseSat + 6), Math.min(68, baseLum + 12)),
+    glow: hslToHex(h + shiftDeg * 1.35, Math.min(96, baseSat + 4), Math.min(82, baseLum + 24)),
+    spark: hslToHex(h - shiftDeg * 0.9, Math.min(100, baseSat + 10), Math.min(66, baseLum + 10)),
+  };
+}
+
+function resolvePalette(paletteName, keyColor) {
+  if (keyColor && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(keyColor.trim())) {
+    return derivePaletteFromHex(keyColor.trim());
+  }
+  return ENERGY_PALETTES[paletteName] || ENERGY_PALETTES.blue;
+}
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============================================================================
+ * 1. <energy-orb>
+ *    Canvas-driven translucent luminous orb with "1 + 1 = 3" additive blending.
+ *    Expresses the full conversational cadence: idle -> listening -> thinking -> responding.
+ * ========================================================================== */
+const BaseHTMLElement = typeof HTMLElement !== 'undefined' ? HTMLElement : class {};
+
+class EnergyOrb extends BaseHTMLElement {
+  static get observedAttributes() {
+    return ['state', 'mode', 'palette', 'key-color', 'size', 'audio-level'];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this._state = 'idle';
+    this._mode = 'dialogue';
+    this._paletteName = 'blue';
+    this._keyColor = '';
+    this._size = 160;
+    this._audioLevel = 0;
+    this._targetAudio = 0;
+    this._raf = null;
+    this._t = 0;
+    this._lastTs = 0;
+    this._respondProgress = 0;
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: inline-grid;
+          place-items: center;
+          position: relative;
+          vertical-align: middle;
+          user-select: none;
+        }
+        canvas {
+          display: block;
+          width: var(--orb-size, 160px);
+          height: var(--orb-size, 160px);
+        }
+      </style>
+      <canvas aria-hidden="true"></canvas>
+    `;
+    this._canvas = this.shadowRoot.querySelector('canvas');
+    this._ctx = this._canvas.getContext('2d');
+  }
+
+  connectedCallback() {
+    this._syncAttributes();
+    this._resizeCanvas();
+    this._start();
+  }
+
+  disconnectedCallback() {
+    this._stop();
+  }
+
+  attributeChangedCallback(name, oldVal, newVal) {
+    if (oldVal === newVal) return;
+    if (name === 'state') {
+      this._state = newVal || 'idle';
+      if (this._state === 'responding') this._respondProgress = 0;
+    } else if (name === 'mode') {
+      this._mode = newVal || 'dialogue';
+    } else if (name === 'palette') {
+      this._paletteName = newVal || 'blue';
+    } else if (name === 'key-color') {
+      this._keyColor = newVal || '';
+    } else if (name === 'size') {
+      this._size = Math.max(48, parseInt(newVal, 10) || 160);
+      this._resizeCanvas();
+    } else if (name === 'audio-level') {
+      this._targetAudio = Math.max(0, Math.min(1, parseFloat(newVal) || 0));
+    }
+  }
+
+  setState(state) { this.setAttribute('state', state); }
+  setMode(mode) { this.setAttribute('mode', mode); }
+  setPalette(name) { this.removeAttribute('key-color'); this.setAttribute('palette', name); }
+  setKeyColor(hex) { this.setAttribute('key-color', hex); }
+  setAudioLevel(level) { this._targetAudio = Math.max(0, Math.min(1, Number(level) || 0)); }
+
+  _syncAttributes() {
+    this._state = this.getAttribute('state') || 'idle';
+    this._mode = this.getAttribute('mode') || 'dialogue';
+    this._paletteName = this.getAttribute('palette') || 'blue';
+    this._keyColor = this.getAttribute('key-color') || '';
+    this._size = Math.max(48, parseInt(this.getAttribute('size'), 10) || 160);
+    this._targetAudio = Math.max(0, Math.min(1, parseFloat(this.getAttribute('audio-level')) || 0));
+  }
+
+  _resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.style.setProperty('--orb-size', `${this._size}px`);
+    this._canvas.width = Math.round(this._size * dpr);
+    this._canvas.height = Math.round(this._size * dpr);
+    this._ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  _start() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    this._lastTs = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - this._lastTs) / 1000);
+      this._lastTs = now;
+      this._render(dt);
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+
+  _stop() {
+    if (this._raf) {
+      cancelAnimationFrame(this._raf);
+      this._raf = null;
+    }
+  }
+
+  _render(dt) {
+    const reduced = prefersReducedMotion();
+    const speedMap = { idle: 0.75, listening: 1.85, thinking: 2.8, responding: 1.3 };
+    const speed = reduced ? 0.15 : (speedMap[this._state] || 1.0);
+    this._t += dt * speed;
+    this._audioLevel += (this._targetAudio - this._audioLevel) * Math.min(1, dt * 10);
+
+    if (this._state === 'responding') {
+      this._respondProgress = Math.min(1, this._respondProgress + dt * 0.65);
+    } else {
+      this._respondProgress = 0;
+    }
+
+    const ctx = this._ctx;
+    const S = this._size;
+    const cx = S / 2;
+    const cy = S / 2;
+    ctx.clearRect(0, 0, S, S);
+
+    const pal = resolvePalette(this._paletteName, this._keyColor);
+    const isUtility = this._mode === 'utility';
+    const baseOpacity = isUtility ? 0.78 : 1.0;
+
+    // Recede smoothly during responding so content stays king
+    const recedeScale = this._state === 'responding'
+      ? 1 - 0.34 * (1 - Math.pow(1 - this._respondProgress, 3))
+      : 1;
+    const recedeAlpha = this._state === 'responding'
+      ? 1 - 0.58 * (1 - Math.pow(1 - this._respondProgress, 2))
+      : 1;
+
+    const breath = this._state === 'idle'
+      ? 1 + 0.045 * Math.sin(this._t * 1.8)
+      : this._state === 'listening'
+        ? 0.94 + 0.18 * this._audioLevel + 0.05 * Math.sin(this._t * 3.5)
+        : this._state === 'thinking'
+          ? 1.02 + 0.06 * Math.sin(this._t * 2.6)
+          : 1;
+
+    const R = S * 0.27 * breath * recedeScale;
+
+    // 1. Soft outer ambient aura
+    const auraR = R * (this._state === 'listening' ? 1.85 + this._audioLevel * 0.35 : 1.65);
+    const aura = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, auraR);
+    aura.addColorStop(0, this._rgba(pal.primary, 0.32 * baseOpacity * recedeAlpha));
+    aura.addColorStop(0.55, this._rgba(pal.shift, 0.14 * baseOpacity * recedeAlpha));
+    aura.addColorStop(1, this._rgba(pal.glow, 0));
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Listening ripples (gathering presence)
+    if (this._state === 'listening' && !reduced) {
+      const waveCount = 2;
+      for (let i = 0; i < waveCount; i++) {
+        const phase = (this._t * 0.65 + i / waveCount) % 1;
+        // Inward gathering ring + subtle outward resonance
+        const ringR = R * (1.75 - phase * 0.82) + this._audioLevel * 8;
+        const ringAlpha = Math.sin(phase * Math.PI) * (0.28 + 0.32 * this._audioLevel) * baseOpacity;
+        ctx.strokeStyle = this._rgba(pal.glow, ringAlpha);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    // 3. Layered translucent lobes with "1 + 1 = 3" additive luminance ('lighter')
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    const orbit = this._state === 'thinking'
+      ? R * 0.36
+      : this._state === 'listening'
+        ? R * (0.14 + this._audioLevel * 0.14)
+        : R * 0.16;
+
+    const lobes = [
+      { color: pal.primary, angle: this._t * 0.9, dist: orbit * 0.9, rad: R * 0.95, alpha: 0.72 },
+      { color: pal.shift,   angle: this._t * 1.15 + 2.1, dist: orbit * 1.05, rad: R * 0.86, alpha: 0.66 },
+      { color: pal.glow,    angle: -this._t * 0.85 + 4.2, dist: orbit * 0.95, rad: R * 0.78, alpha: 0.58 },
+      { color: pal.spark,   angle: this._t * 1.55 + 1.05, dist: orbit * (this._state === 'thinking' ? 1.15 : 0.6), rad: R * 0.62, alpha: this._state === 'thinking' ? 0.62 : 0.34 },
+    ];
+
+    for (const lobe of lobes) {
+      const lx = cx + Math.cos(lobe.angle) * lobe.dist;
+      const ly = cy + Math.sin(lobe.angle) * lobe.dist;
+      const grad = ctx.createRadialGradient(lx, ly, lobe.rad * 0.05, lx, ly, lobe.rad);
+      const a = lobe.alpha * baseOpacity * recedeAlpha;
+      grad.addColorStop(0, this._rgba(lobe.color, a));
+      grad.addColorStop(0.55, this._rgba(lobe.color, a * 0.48));
+      grad.addColorStop(1, this._rgba(lobe.color, 0));
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(lx, ly, lobe.rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 4. Crisp inner luminous core (sharp leading energy point)
+    const coreR = R * (this._state === 'thinking' ? 0.42 : 0.36);
+    const core = ctx.createRadialGradient(cx - coreR * 0.25, cy - coreR * 0.25, 1, cx, cy, coreR);
+    core.addColorStop(0, `rgba(255,255,255,${0.75 * baseOpacity * recedeAlpha})`);
+    core.addColorStop(0.5, this._rgba(pal.glow, 0.35 * baseOpacity * recedeAlpha));
+    core.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  _rgba(hex, a) {
+    const { r, g, b } = hexToRgb(hex);
+    return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+  }
+}
+
+/* ============================================================================
+ * 2. <energy-bar>
+ *    Utility-first glowing prompt / input surface ("Content is always king").
+ *    Stays calm in idle, gathers glow on listening, sweeps smoothly while thinking,
+ *    and recedes the moment an answer is ready.
+ * ========================================================================== */
+class EnergyBar extends BaseHTMLElement {
+  static get observedAttributes() {
+    return ['state', 'mode', 'palette', 'key-color'];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          --e-primary: #2B7FFF;
+          --e-shift: #78A6FF;
+          --e-glow: #B5B8FF;
+          --e-spark: #7B61FF;
+          --e-surface: #14171f;
+          --e-border: rgba(255, 255, 255, 0.12);
+          --e-radius: 22px;
+        }
+        .wrap {
+          position: relative;
+          border-radius: var(--e-radius);
+          padding: 2px;
+          background: var(--e-border);
+          transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+          isolation: isolate;
+        }
+        .energy-ring {
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background: linear-gradient(
+            135deg,
+            var(--e-primary),
+            var(--e-shift),
+            var(--e-glow),
+            var(--e-spark),
+            var(--e-primary)
+          );
+          background-size: 300% 300%;
+          opacity: 0;
+          transition: opacity 0.45s ease;
+          z-index: -1;
+        }
+        .energy-halo {
+          position: absolute;
+          inset: -6px;
+          border-radius: calc(var(--e-radius) + 6px);
+          background: linear-gradient(
+            135deg,
+            var(--e-primary),
+            var(--e-shift),
+            var(--e-glow),
+            var(--e-spark)
+          );
+          background-size: 300% 300%;
+          filter: blur(18px);
+          opacity: 0;
+          transition: opacity 0.55s ease;
+          z-index: -2;
+          pointer-events: none;
+        }
+        .inner {
+          position: relative;
+          border-radius: calc(var(--e-radius) - 2px);
+          background: var(--e-surface);
+          overflow: hidden;
+        }
+        .inner::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            color-mix(in srgb, var(--e-glow) 14%, transparent) 50%,
+            transparent 100%
+          );
+          transform: translateX(-100%);
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        /* Idle */
+        :host([mode="dialogue"]) .energy-ring { opacity: 0.32; animation: flow 8s ease infinite; }
+        :host([mode="dialogue"]) .energy-halo { opacity: 0.14; animation: flow 8s ease infinite; }
+        :host([mode="utility"]) .energy-ring  { opacity: 0.08; }
+        :host([mode="utility"]) .energy-halo  { opacity: 0; }
+
+        /* Listening */
+        :host([state="listening"]) .energy-ring { opacity: 0.92; animation: flow 3.6s ease infinite; }
+        :host([state="listening"]) .energy-halo { opacity: 0.36; animation: flow 3.6s ease infinite, breathe 1.8s ease-in-out infinite; }
+        :host([mode="utility"][state="listening"]) .energy-halo { opacity: 0.22; }
+
+        /* Thinking */
+        :host([state="thinking"]) .energy-ring { opacity: 1; animation: flow 1.9s linear infinite; }
+        :host([state="thinking"]) .energy-halo { opacity: 0.48; animation: flow 1.9s linear infinite; }
+        :host([mode="utility"][state="thinking"]) .energy-halo { opacity: 0.26; }
+        :host([state="thinking"]) .inner::after { opacity: 1; animation: sweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+        /* Responding (recedes cleanly out of the way) */
+        :host([state="responding"]) .energy-ring { opacity: 0.24; transition: opacity 0.9s ease; }
+        :host([state="responding"]) .energy-halo { opacity: 0.06; transition: opacity 0.9s ease; }
+
+        @keyframes flow {
+          0%   { background-position: 0% 50%; }
+          50%  { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        @keyframes breathe {
+          0%, 100% { transform: scale(1); }
+          50%      { transform: scale(1.015); }
+        }
+        @keyframes sweep {
+          0%   { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .energy-ring, .energy-halo, .inner::after { animation: none !important; }
+        }
+      </style>
+      <div class="wrap">
+        <div class="energy-halo"></div>
+        <div class="energy-ring"></div>
+        <div class="inner"><slot></slot></div>
+      </div>
+    `;
+  }
+
+  connectedCallback() { this._applyPalette(); }
+  attributeChangedCallback() { this._applyPalette(); }
+
+  setState(state) { this.setAttribute('state', state); }
+  setMode(mode) { this.setAttribute('mode', mode); }
+  setPalette(name) { this.removeAttribute('key-color'); this.setAttribute('palette', name); }
+  setKeyColor(hex) { this.setAttribute('key-color', hex); }
+
+  _applyPalette() {
+    const pal = resolvePalette(this.getAttribute('palette') || 'blue', this.getAttribute('key-color'));
+    this.style.setProperty('--e-primary', pal.primary);
+    this.style.setProperty('--e-shift', pal.shift);
+    this.style.setProperty('--e-glow', pal.glow);
+    this.style.setProperty('--e-spark', pal.spark);
+  }
+}
+
+/* ============================================================================
+ * 3. <energy-pulse>
+ *    Compact inline waiting / bioluminescent intersection indicator.
+ *    Two translucent planes intersect with screen/plus-lighter blending to spark
+ *    an unexpected luminous third hue ("1 + 1 = 3").
+ * ========================================================================== */
+class EnergyPulse extends BaseHTMLElement {
+  static get observedAttributes() {
+    return ['state', 'palette', 'key-color', 'size'];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          --p-size: 32px;
+          --p-primary: #2B7FFF;
+          --p-shift: #78A6FF;
+          --p-spark: #7B61FF;
+        }
+        .stage {
+          position: relative;
+          width: var(--p-size);
+          height: var(--p-size);
+          display: grid;
+          place-items: center;
+          isolation: isolate;
+        }
+        .plane {
+          position: absolute;
+          width: 58%;
+          height: 58%;
+          border-radius: 36%;
+          mix-blend-mode: screen;
+          transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .a {
+          background: linear-gradient(135deg, var(--p-primary), var(--p-shift));
+          transform: translate(-18%, -10%) rotate(12deg);
+        }
+        .b {
+          background: linear-gradient(135deg, var(--p-spark), var(--p-shift));
+          transform: translate(18%, 10%) rotate(-12deg);
+        }
+
+        :host([state="idle"]) .a { animation: idleA 3.6s ease-in-out infinite; opacity: 0.75; }
+        :host([state="idle"]) .b { animation: idleB 3.6s ease-in-out infinite; opacity: 0.65; }
+
+        :host([state="listening"]) .a { animation: listenA 1.4s ease-in-out infinite; opacity: 0.95; }
+        :host([state="listening"]) .b { animation: listenB 1.4s ease-in-out infinite; opacity: 0.9; }
+
+        :host([state="thinking"]) .a { animation: thinkA 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; opacity: 1; }
+        :host([state="thinking"]) .b { animation: thinkB 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; opacity: 1; }
+
+        :host([state="responding"]) .a { transform: translate(0, 0) scale(0.75) rotate(45deg); opacity: 0.45; }
+        :host([state="responding"]) .b { transform: translate(0, 0) scale(0.75) rotate(45deg); opacity: 0.35; }
+
+        @keyframes idleA {
+          0%, 100% { transform: translate(-16%, -8%) rotate(10deg) scale(0.96); }
+          50%      { transform: translate(-10%, -4%) rotate(18deg) scale(1.04); }
+        }
+        @keyframes idleB {
+          0%, 100% { transform: translate(16%, 8%) rotate(-10deg) scale(0.96); }
+          50%      { transform: translate(10%, 4%) rotate(-18deg) scale(1.04); }
+        }
+        @keyframes listenA {
+          0%, 100% { transform: translate(-20%, -10%) scale(0.92); }
+          50%      { transform: translate(-4%, -2%) scale(1.12); }
+        }
+        @keyframes listenB {
+          0%, 100% { transform: translate(20%, 10%) scale(0.92); }
+          50%      { transform: translate(4%, 2%) scale(1.12); }
+        }
+        @keyframes thinkA {
+          0%   { transform: translate(-20%, -10%) rotate(0deg) scale(1); }
+          50%  { transform: translate(18%, 10%) rotate(180deg) scale(1.08); }
+          100% { transform: translate(-20%, -10%) rotate(360deg) scale(1); }
+        }
+        @keyframes thinkB {
+          0%   { transform: translate(20%, 10%) rotate(0deg) scale(1); }
+          50%  { transform: translate(-18%, -10%) rotate(-180deg) scale(1.08); }
+          100% { transform: translate(20%, 10%) rotate(-360deg) scale(1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .plane { animation: none !important; }
+        }
+      </style>
+      <div class="stage" aria-hidden="true">
+        <div class="plane a"></div>
+        <div class="plane b"></div>
+      </div>
+    `;
+  }
+
+  connectedCallback() { this._sync(); }
+  attributeChangedCallback() { this._sync(); }
+
+  setState(state) { this.setAttribute('state', state); }
+  setPalette(name) { this.removeAttribute('key-color'); this.setAttribute('palette', name); }
+  setKeyColor(hex) { this.setAttribute('key-color', hex); }
+
+  _sync() {
+    const pal = resolvePalette(this.getAttribute('palette') || 'blue', this.getAttribute('key-color'));
+    this.style.setProperty('--p-primary', pal.primary);
+    this.style.setProperty('--p-shift', pal.shift);
+    this.style.setProperty('--p-spark', pal.spark);
+    const sz = parseInt(this.getAttribute('size'), 10);
+    if (sz) this.style.setProperty('--p-size', `${sz}px`);
+  }
+}
+
+function registerEnergyUI() {
+  if (typeof customElements === 'undefined') return false;
+  if (!customElements.get('energy-orb')) customElements.define('energy-orb', EnergyOrb);
+  if (!customElements.get('energy-bar')) customElements.define('energy-bar', EnergyBar);
+  if (!customElements.get('energy-pulse')) customElements.define('energy-pulse', EnergyPulse);
+  return true;
+}
+
+registerEnergyUI();
+})();
+(function initGooglizeBoundedLifecycle() {
+  const managedBars = document.querySelectorAll('energy-bar[data-googlize-managed="true"]');
+  managedBars.forEach((bar) => {
+    const form = bar.querySelector('form') || bar;
+    const inputs = bar.querySelectorAll('input, textarea');
+    const convergeToIdle = () => {
+      bar.setAttribute('state', 'responding');
+      window.setTimeout(() => {
+        if (bar.getAttribute('state') === 'responding') bar.setAttribute('state', 'idle');
+      }, 900);
+    };
+    inputs.forEach((el) => {
+      el.addEventListener('focus', () => bar.setAttribute('state', 'listening'));
+      el.addEventListener('blur', () => {
+        if (bar.getAttribute('state') === 'listening') bar.setAttribute('state', 'idle');
+      });
+    });
+    form.addEventListener('submit', () => {
+      bar.setAttribute('state', 'thinking');
+    });
+    bar.addEventListener('googlize:complete', convergeToIdle);
+    bar.addEventListener('googlize:error', convergeToIdle);
+    bar.addEventListener('googlize:cancel', () => bar.setAttribute('state', 'idle'));
+  });
+  const managedIndicators = document.querySelectorAll('energy-pulse[data-googlize-managed="true"], energy-orb[data-googlize-managed="true"]');
+  managedIndicators.forEach((el) => {
+    el.addEventListener('googlize:start', () => el.setAttribute('state', 'thinking'));
+    el.addEventListener('googlize:complete', () => {
+      el.setAttribute('state', 'responding');
+      window.setTimeout(() => {
+        if (el.getAttribute('state') === 'responding') el.setAttribute('state', 'idle');
+      }, 900);
+    });
+    el.addEventListener('googlize:cancel', () => el.setAttribute('state', 'idle'));
+  });
+})();
+</script>
+
+<script>
+(function initShowcaseBridge() {
+  const style = document.createElement('style');
+  style.textContent = `
+    body.googlize-xray [data-googlize-xray="static"] {
+      outline: 2px solid #34A853 !important;
+      outline-offset: 4px !important;
+      box-shadow: 0 0 0 5px rgba(52, 168, 83, 0.22) !important;
+    }
+    body.googlize-xray [data-googlize-xray="dynamic"] {
+      outline: 2px solid #2B7FFF !important;
+      outline-offset: 4px !important;
+      box-shadow: 0 0 0 5px rgba(43, 127, 255, 0.24) !important;
+    }
+    body.googlize-xray [data-googlize-xray="excluded"] {
+      outline: 2px dashed #FF4D8D !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 5px rgba(255, 77, 141, 0.2) !important;
+    }
+    .gx-pill {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: none;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(12, 15, 22, 0.9);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #f1f3f4;
+      font: 600 10.5px/1.2 Inter, system-ui, sans-serif;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    body.googlize-xray .gx-pill { display: flex; }
+    .gx-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  `;
+  document.head.appendChild(style);
+
+  // X-Ray 用の視覚タグ付け
+  function tagXrayTargets() {
+    document.querySelectorAll('canvas, svg:has(animate), svg:has(animateTransform)').forEach((el) => {
+      el.setAttribute('data-googlize-xray', 'excluded');
+    });
+    document.querySelectorAll('svg:not([data-googlize-xray="excluded"])').forEach((el) => {
+      el.setAttribute('data-googlize-xray', 'static');
+    });
+    document.querySelectorAll('energy-bar, energy-pulse, energy-orb, form.prompt-bar, form.ai-prompt-bar, .ai-loading, .voice-assistant').forEach((el) => {
+      if (!el.closest('energy-bar')) el.setAttribute('data-googlize-xray', 'dynamic');
+    });
+  }
+  tagXrayTargets();
+
+  const legend = document.createElement('div');
+  legend.className = 'gx-pill';
+  legend.innerHTML =
+    '<span><i class="gx-dot" style="background:#34A853"></i>STATIC</span>' +
+    '<span><i class="gx-dot" style="background:#2B7FFF"></i>DYNAMIC</span>' +
+    '<span><i class="gx-dot" style="background:#FF4D8D"></i>EXCLUDED (PROTECTED)</span>';
+  document.body.appendChild(legend);
+
+  window.addEventListener('message', (ev) => {
+    const data = ev.data || {};
+    if (data.type === 'googlize:xray') {
+      document.body.classList.toggle('googlize-xray', Boolean(data.enabled));
+    } else if (data.type === 'googlize:set-state') {
+      document.querySelectorAll('energy-bar, energy-pulse, energy-orb').forEach((el) => {
+        el.setAttribute('state', data.state || 'idle');
+      });
+    } else if (data.type === 'googlize:demo-cycle') {
+      const els = Array.from(document.querySelectorAll('energy-bar, energy-pulse, energy-orb'));
+      if (els.length === 0) return;
+      els.forEach((el) => el.setAttribute('state', 'listening'));
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'thinking')), 900);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'responding')), 2200);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'idle')), 3200);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

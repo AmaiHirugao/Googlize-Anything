@@ -141,6 +141,24 @@ const verified = await plugin.invokeTool('googlize_verify', {
 
 ---
 
+## プロモーション・インタラクティブショーケース（`showcase/`）
+
+全く異なる 4 業種・テーマ・ブランドカラーの本格的なダミーサイトに対して、本物の `@googlize/core` パイプラインを適用した **Before / After 比較ショーケース** を同梱しています。
+
+- **入口 HTML**: `showcase/index.html`（ローカル直開き／HTTP サーバー両対応）
+- **収録 4 サイト**:
+  1. `showcase/sites/aether-synth/` — 音楽制作 DAW / Web シンセサイザー（エメラルド `#0FBC5F`、60fps オシロスコープ `<canvas>` 除外保護）
+  2. `showcase/sites/kurokawa-roastery/` — スペシャルティコーヒー焙煎所 EC（クリムゾン `#E52E38`、ライトテーマ）
+  3. `showcase/sites/solaris-finance/` — 資産管理フィンテック SaaS ダッシュボード（ロイヤルブルー `#2B7FFF`、3 コンポーネント統合）
+  4. `showcase/sites/starforge-odyssey/` — リアルタイム宇宙開拓ゲーム（ソーラーイエロー `#FFCA0A`、星雲 `<canvas>` ＆ SMIL レーダー除外保護）
+
+```bash
+# 本物の @googlize/core パイプラインでショーケースを再生成
+npm run build:showcase
+```
+
+---
+
 ## ライセンス
 
 MIT License（詳細は [LICENSE](./LICENSE) を参照）

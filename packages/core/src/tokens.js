@@ -140,6 +140,8 @@ export function renderSurfaceTokensCss(surfaceTokenSet) {
     '}',
     '',
     'energy-bar[data-googlize-managed="true"] {',
+    '  flex: 1 1 auto;',
+    '  min-width: 0;',
     '  --e-surface: var(--googlize-surface);',
     '  --e-border: var(--googlize-border);',
     '  --e-radius: var(--googlize-radius-lg);',

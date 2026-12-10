@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Googlize Anything — Interactive Promotion Showcase (Before / After)</title>
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --surface: #12151d;
+      --surface-2: #191d28;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f1f3f4;
+      --muted: #9aa0a6;
+      --accent: #0FBC5F;
+      --shift: #28F5D3;
+      --glow: #65D5F6;
+      --spark: #00D2FF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Google Sans Flex', 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header / Hero ── */
+    .hero {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 26px 24px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #d7dce2;
+      margin-bottom: 10px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--glow));
+      box-shadow: 0 0 12px var(--accent);
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .grad-text {
+      background: linear-gradient(110deg, var(--accent), var(--shift), var(--glow));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.65;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: #d2d7de;
+      font-weight: 600;
+    }
+
+    /* ── Site Switcher Tabs ── */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+    }
+    .site-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .site-tab {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.2s, background 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .site-tab:hover {
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+    .site-tab.active {
+      border-color: var(--accent);
+      background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+    .tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tab-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .tab-swatch {
+      width: 24px;
+      height: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .tab-cat {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: 16px 16px 0 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: none;
+    }
+    .btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #07100c;
+      border-color: transparent;
+    }
+    .seg-btn.xray-on {
+      background: rgba(255, 77, 141, 0.2);
+      color: #ff94c2;
+      border-color: #ff4d8d;
+    }
+    .action-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action-btn:hover {
+      background: color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    /* ── Stage (Before / After Split Comparison) ── */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 640px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 18px 18px;
+      overflow: hidden;
+      background: #06070a;
+      user-select: none;
+    }
+    .frame-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .frame-layer iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #0a0c10;
+    }
+    .layer-after {
+      z-index: 2;
+      clip-path: inset(0 0 0 var(--split, 50%));
+    }
+    .layer-before {
+      z-index: 1;
+    }
+    .stage-wrap.mode-before .layer-after { display: none; }
+    .stage-wrap.mode-before .split-handle,
+    .stage-wrap.mode-before .corner-label.after { display: none; }
+    .stage-wrap.mode-after .layer-after { clip-path: none; }
+    .stage-wrap.mode-after .layer-before,
+    .stage-wrap.mode-after .split-handle,
+    .stage-wrap.mode-after .corner-label.before { display: none; }
+
+    /* ドラッグ中の iframe イベント奪取を防止 */
+    .stage-wrap.dragging iframe { pointer-events: none; }
+
+    .split-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split, 50%);
+      width: 3px;
+      margin-left: -1.5px;
+      background: linear-gradient(180deg, var(--accent), var(--glow), var(--spark));
+      z-index: 10;
+      cursor: ew-resize;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.75);
+    }
+    .split-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #10141d;
+      border: 2px solid var(--glow);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    }
+    .corner-label {
+      position: absolute;
+      bottom: 14px;
+      z-index: 9;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    .corner-label.before {
+      left: 16px;
+      background: rgba(15, 18, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #c7cdd4;
+    }
+    .corner-label.after {
+      right: 16px;
+      background: rgba(12, 16, 24, 0.9);
+      border: 1px solid var(--accent);
+      color: #fff;
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    /* ── Summary & Inspector Grid ── */
+    .summary-bar {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .summary-text {
+      flex: 1;
+      min-width: 280px;
+    }
+    .summary-text h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .summary-text p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .highlights {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .highlights li {
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #d6dce4;
+    }
+    .open-links {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .link-btn {
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .link-btn.primary {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .inspector-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 16px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-title {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .panel-title > span { white-space: nowrap; }
+    .chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-row {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      margin-bottom: 3px;
+    }
+    .tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: Inter, sans-serif;
+    }
+    .tag-static { background: rgba(52, 168, 83, 0.18); color: #68e08a; }
+    .tag-dynamic { background: rgba(43, 127, 255, 0.2); color: #7bb4ff; }
+    .tag-excluded { background: rgba(255, 77, 141, 0.2); color: #ff8fbc; }
+    .item-reason { font-size: 11px; color: var(--muted); }
+
+    /* Palette Swatches */
+    .grad-preview {
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .swatch-card {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .swatch-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .swatch-meta strong { display: block; font-size: 11px; color: var(--muted); }
+    .swatch-meta code { font-size: 12px; color: var(--text); }
+
+    .verify-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .v-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(15, 188, 95, 0.16);
+      color: #6ee7a4;
+      border: 1px solid rgba(15, 188, 95, 0.32);
+    }
+
+    /* Unified Diff Box */
+    .diff-box {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #090b10;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      max-height: 310px;
+      overflow: auto;
+      white-space: pre;
+    }
+    .diff-add { color: #6ee7a4; display: block; background: rgba(15, 188, 95, 0.08); }
+    .diff-del { color: #ff8ca3; display: block; background: rgba(255, 46, 99, 0.08); }
+    .diff-hdr { color: #7bb4ff; display: block; font-weight: 700; }
+    .diff-ctx { color: #8c95a6; display: block; }
+
+    @media (max-width: 1020px) {
+      .site-tabs { grid-template-columns: repeat(2, 1fr); }
+      .inspector-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .site-tabs { grid-template-columns: 1fr; }
+      .stage-wrap { height: 540px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <div class="brand-eyebrow">
+        <span class="brand-dot"></span>
+        <span>GOOGLIZE ANYTHING // LIVE INTERACTIVE SHOWCASE</span>
+      </div>
+      <h1>どんなサイトも、壊さずに <span class="grad-text">Google AI-Era UI</span> へ。</h1>
+      <p class="hero-sub">
+        音楽制作 DAW・コーヒー焙煎所 EC・フィンテック SaaS・宇宙開拓ゲームの 4 サイトを、実際の <code>@googlize/core</code> パイプラインで自動変換。ゲームループや Canvas は完全保護しつつ、ブランド固有色のヒューシフトと有界エネルギー UI がどう適用されるかをスライダーと実機操作で体験できます。
+      </p>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">Real @googlize/core Output</span>
+      <span class="badge">Zero Always-On Trigger Bugs</span>
+      <span class="badge">4 Distinct Genres</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="site-tabs" class="site-tabs"></div>
+
+    <div class="toolbar">
+      <div class="btn-group" id="view-modes">
+        <button class="seg-btn active" data-view="split">↔ Before / After スライダー比較</button>
+        <button class="seg-btn" data-view="before">Before（元のサイト）</button>
+        <button class="seg-btn" data-view="after">After（Googlized 実機操作）</button>
+      </div>
+
+      <div class="btn-group">
+        <button id="btn-demo-cycle" class="action-btn">▶ AI 会話サイクル再生</button>
+        <button class="seg-btn state-btn" data-state="idle">Idle</button>
+        <button class="seg-btn state-btn" data-state="listening">Listening</button>
+        <button class="seg-btn state-btn" data-state="thinking">Thinking</button>
+        <button class="seg-btn state-btn" data-state="responding">Responding</button>
+        <button id="btn-xray" class="seg-btn">X-Ray 分類表示: OFF</button>
+      </div>
+    </div>
+
+    <div id="stage-wrap" class="stage-wrap mode-split" style="--split: 50%;">
+      <div class="frame-layer layer-before">
+        <iframe id="frame-before" title="Before Original Site"></iframe>
+      </div>
+      <div class="frame-layer layer-after">
+        <iframe id="frame-after" title="After Googlized Site"></iframe>
+      </div>
+      <div id="split-handle" class="split-handle" title="左右にドラッグして Before / After を比較">
+        <div class="split-knob">⇄</div>
+      </div>
+      <div class="corner-label before">BEFORE · ORIGINAL</div>
+      <div class="corner-label after">AFTER · GOOGLIZED</div>
+    </div>
+
+    <section class="summary-bar">
+      <div class="summary-text">
+        <h2 id="site-heading"></h2>
+        <p id="site-summary"></p>
+        <ul id="site-highlights" class="highlights"></ul>
+      </div>
+      <div class="open-links">
+        <a id="link-before" class="link-btn" target="_blank" rel="noopener">Before 単体で開く ↗</a>
+        <a id="link-after" class="link-btn primary" target="_blank" rel="noopener">After 単体で開く ↗</a>
+      </div>
+    </section>
+
+    <section class="inspector-grid">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Stage 1 · 分類＆安全弁</span>
+          <span id="scan-counts"></span>
+        </div>
+        <div id="classification-list" class="chip-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Stage 2 · 配色＆器トークン</span>
+          <span id="palette-mode-label"></span>
+        </div>
+        <div id="grad-preview" class="grad-preview"></div>
+        <div id="swatch-grid" class="swatch-grid"></div>
+        <div class="panel-title" style="margin-top:4px;">
+          <span>Stage 5 · Verify 自動検証</span>
+          <span id="plan-id-label" style="font-family:ui-monospace,monospace;"></span>
+        </div>
+        <div id="verify-grid" class="verify-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Stage 3 · 実 Unified Diff プレビュー</span>
+          <span id="diff-meta"></span>
+        </div>
+        <pre id="diff-box" class="diff-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="./showcase-data.js"></script>
+  <script>
+    (function initShowcaseApp() {
+      const sites = window.GOOGLIZE_SHOWCASE_DATA || [];
+      if (sites.length === 0) return;
+
+      let currentIndex = 0;
+      let currentView = 'split';
+      let xrayEnabled = false;
+      let splitPercent = 50;
+
+      const tabsEl = document.getElementById('site-tabs');
+      const stageWrap = document.getElementById('stage-wrap');
+      const frameBefore = document.getElementById('frame-before');
+      const frameAfter = document.getElementById('frame-after');
+      const splitHandle = document.getElementById('split-handle');
+      const btnXray = document.getElementById('btn-xray');
+      const btnDemo = document.getElementById('btn-demo-cycle');
+
+      function postToFrames(msg) {
+        if (frameBefore.contentWindow) frameBefore.contentWindow.postMessage(msg, '*');
+        if (frameAfter.contentWindow) frameAfter.contentWindow.postMessage(msg, '*');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function renderDiffHtml(diffText) {
+        return diffText
+          .split('\n')
+          .map((line) => {
+            const esc = escapeHtml(line);
+            if (line.startsWith('+++') || line.startsWith('---') || line.startsWith('@@')) {
+              return `<span class="diff-hdr">${esc}</span>`;
+            }
+            if (line.startsWith('+')) return `<span class="diff-add">${esc}</span>`;
+            if (line.startsWith('-')) return `<span class="diff-del">${esc}</span>`;
+            return `<span class="diff-ctx">${esc}</span>`;
+          })
+          .join('');
+      }
+
+      function renderTabs() {
+        tabsEl.innerHTML = sites
+          .map((s, idx) => {
+            const pt = s.paletteTokens;
+            return `
+              <button class="site-tab ${idx === currentIndex ? 'active' : ''}" data-idx="${idx}">
+                <div class="tab-top">
+                  <span class="tab-title">${escapeHtml(s.title)}</span>
+                  <span class="tab-swatch" style="background:linear-gradient(90deg, ${pt.primary}, ${pt.shift}, ${pt.glow});"></span>
+                </div>
+                <span class="tab-cat">${escapeHtml(s.category)}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        tabsEl.querySelectorAll('.site-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentIndex = Number(btn.dataset.idx);
+            selectSite(currentIndex);
+          });
+        });
+      }
+
+      function selectSite(idx) {
+        const site = sites[idx];
+        const pt = site.paletteTokens;
+
+        // ルートのアクセントトークンを選択中サイトのパレットに連動
+        document.documentElement.style.setProperty('--accent', pt.primary);
+        document.documentElement.style.setProperty('--shift', pt.shift);
+        document.documentElement.style.setProperty('--glow', pt.glow);
+        document.documentElement.style.setProperty('--spark', pt.spark);
+
+        renderTabs();
+
+        frameBefore.src = site.beforeSrc;
+        frameAfter.src = site.afterSrc;
+
+        // ロード完了時に現在の X-Ray 状態を同期し、プロモーション見栄えのため軽くパルス演出
+        frameBefore.onload = () => postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
+        frameAfter.onload = () => {
+          postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
+          setTimeout(() => {
+            if (frameAfter.contentWindow) {
+              frameAfter.contentWindow.postMessage({ type: 'googlize:set-state', state: 'listening' }, '*');
+            }
+          }, 250);
+        };
+
+        // 解説サマリ
+        document.getElementById('site-heading').innerHTML =
+          `${escapeHtml(site.title)} <span class="tag tag-dynamic">${escapeHtml(site.category)}</span>`;
+        document.getElementById('site-summary').textContent = site.summary;
+        document.getElementById('site-highlights').innerHTML = site.highlights
+          .map((h) => `<li>✓ ${escapeHtml(h)}</li>`)
+          .join('');
+        document.getElementById('link-before').href = site.rawBeforeSrc;
+        document.getElementById('link-after').href = site.afterSrc;
+
+        // Stage 1 分類リスト
+        const sum = site.scanSummary;
+        document.getElementById('scan-counts').textContent =
+          `Static ${sum.staticCount} / Dynamic ${sum.dynamicCount} / Excluded ${sum.excludedCount}`;
+
+        const rows = [];
+        for (const item of site.excludedItems) {
+          rows.push(`
+            <div class="item-row">
+              <div class="item-head">
+                <span>${escapeHtml(item.id)}</span>
+                <span class="tag tag-excluded">EXCLUDED · 保護</span>
+              </div>
+              <div class="item-reason">${escapeHtml(item.label)}: ${escapeHtml(item.reason)}</div>
+            </div>
+          `);
+        }
+        for (const item of site.staticItems.filter((x) => x.module)) {
+          rows.push(`
+            <div class="item-row">
+              <div class="item-head">
+                <span>${escapeHtml(item.id)}</span>
+                <span class="tag tag-static">STATIC · ロゴ変換</span>
+              </div>
+              <div class="item-reason">${escapeHtml(item.reason)}</div>
+            </div>
+          `);
+        }
+        for (const item of site.dynamicItems.filter((x) => x.id.includes('::'))) {
+          rows.push(`
+            <div class="item-row">
+              <div class="item-head">
+                <span>${escapeHtml(item.id)}</span>
+                <span class="tag tag-dynamic">DYNAMIC · ${escapeHtml(item.component || '')}</span>
+              </div>
+              <div class="item-reason">${escapeHtml(item.reason)}</div>
+            </div>
+          `);
+        }
+        document.getElementById('classification-list').innerHTML = rows.join('');
+
+        // Stage 2 パレット＆コントラスト
+        document.getElementById('palette-mode-label').textContent =
+          `${pt.paletteMode} (${site.colorScheme})`;
+        document.getElementById('grad-preview').style.background =
+          `linear-gradient(125deg, ${pt.primary} 0%, ${pt.primary} 55%, ${pt.shift} 78%, ${pt.glow} 100%)`;
+
+        const swatches = [
+          { label: 'PRIMARY (70% Anchor)', hex: pt.primary },
+          { label: 'SHIFT (Hue-Shifted)', hex: pt.shift },
+          { label: 'GLOW (High-Lum)', hex: pt.glow },
+          { label: 'SPARK (1 + 1 = 3)', hex: pt.spark },
+        ];
+        document.getElementById('swatch-grid').innerHTML = swatches
+          .map(
+            (sw) => `
+              <div class="swatch-card">
+                <span class="swatch-dot" style="background:${sw.hex};"></span>
+                <div class="swatch-meta">
+                  <strong>${sw.label}</strong>
+                  <code>${sw.hex}</code>
+                </div>
+              </div>
+            `,
+          )
+          .join('');
+
+        // Stage 5 Verify
+        document.getElementById('plan-id-label').textContent = site.planId;
+        const checks = site.verify.checks;
+        const checkLabels = [
+          ['zeroExcludedModified', '除外変更 0 件'],
+          ['convergenceBound', '有界収束保証'],
+          ['syntaxValid', '構文正常'],
+          ['idempotent', '冪等性確認'],
+          ['reducedMotionSupported', 'reduced-motion'],
+        ];
+        document.getElementById('verify-grid').innerHTML = checkLabels
+          .map(([k, label]) => `<span class="v-pill">${checks[k] ? '✓' : '✗'} ${label}</span>`)
+          .join('') +
+          `<span class="v-pill">✓ WCAG AA (${pt.contrastCheck.primaryOnSurface}:1)</span>`;
+
+        // Stage 3 Unified Diff
+        const diffLines = site.unifiedDiff.split('\n').length;
+        document.getElementById('diff-meta').textContent =
+          `${site.appliedFiles.join(', ')} (${diffLines} lines)`;
+        document.getElementById('diff-box').innerHTML = renderDiffHtml(site.unifiedDiff);
+      }
+
+      // ビューモード切替
+      document.querySelectorAll('#view-modes .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentView = btn.dataset.view;
+          document.querySelectorAll('#view-modes .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          stageWrap.classList.remove('mode-split', 'mode-before', 'mode-after');
+          stageWrap.classList.add(`mode-${currentView}`);
+        });
+      });
+
+      // X-Ray トグル
+      btnXray.addEventListener('click', () => {
+        xrayEnabled = !xrayEnabled;
+        btnXray.classList.toggle('xray-on', xrayEnabled);
+        btnXray.textContent = `X-Ray 分類表示: ${xrayEnabled ? 'ON' : 'OFF'}`;
+        postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
+      });
+
+      // 会話サイクル＆状態ボタン
+      btnDemo.addEventListener('click', () => {
+        if (currentView === 'before') {
+          document.querySelector('#view-modes [data-view="split"]').click();
+        }
+        postToFrames({ type: 'googlize:demo-cycle' });
+      });
+      document.querySelectorAll('.state-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          postToFrames({ type: 'googlize:set-state', state: btn.dataset.state });
+        });
+      });
+
+      // スプリットスライダーのドラッグ操作
+      let isDragging = false;
+      function updateSplit(clientX) {
+        const rect = stageWrap.getBoundingClientRect();
+        const ratio = ((clientX - rect.left) / rect.width) * 100;
+        splitPercent = Math.max(4, Math.min(96, ratio));
+        stageWrap.style.setProperty('--split', `${splitPercent.toFixed(1)}%`);
+      }
+      splitHandle.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        stageWrap.classList.add('dragging');
+        splitHandle.setPointerCapture(e.pointerId);
+        updateSplit(e.clientX);
+      });
+      splitHandle.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        updateSplit(e.clientX);
+      });
+      splitHandle.addEventListener('pointerup', () => {
+        isDragging = false;
+        stageWrap.classList.remove('dragging');
+      });
+
+      // 初期選択
+      selectSite(0);
+    })();
+  </script>
+</body>
+</html>

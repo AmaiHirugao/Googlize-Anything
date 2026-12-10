@@ -111,12 +111,13 @@ test('Step 2: @googlize/energy-ui が外部依存ゼロの ES Module として�
 test('Step 3: SVG と PNG（4x スーパーサンプリング + Lanczos）の変換と冪等性', () => {
   const palette = resolveDesignPalette({ keyColor: '#34A853' });
 
-  // SVG 変換 + 2 回目冪等性
-  const rawSvg = '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#34A853"/></svg>';
+  // SVG 変換（有彩色ブランド塗りのみグラデーション化し、背景抜きカットアウトの無彩色は保持）+ 2 回目冪等性
+  const rawSvg = '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#34A853"/><circle cx="32" cy="32" r="12" fill="#0b0f17"/></svg>';
   const svg1 = applyGradientToSvg(rawSvg, palette);
   assert.equal(svg1.changed, true);
   assert.match(svg1.content, /data-googlize-managed="true"/);
   assert.match(svg1.content, /<linearGradient/);
+  assert.match(svg1.content, /fill="#0b0f17"/);
   const svg2 = applyGradientToSvg(svg1.content, palette);
   assert.equal(svg2.changed, false);
   assert.equal(svg2.content, svg1.content);

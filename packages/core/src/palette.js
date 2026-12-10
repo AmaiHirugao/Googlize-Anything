@@ -512,11 +512,26 @@ export function applyGradientToSvg(svgContent, palette, options = {}) {
       `<svg${attrs} data-googlize-managed="true" data-googlize-key-color="${primary}">\n${defsBlock}`,
   );
 
+  // SVG 内に有彩色のブランド塗りが存在する場合、白・黒・極端な背景抜き色（カットアウト）は保持してシルエットを守る
+  const fillMatches = Array.from(
+    updated.matchAll(/\bfill\s*=\s*["'](?!none\b|transparent\b|url\()([^"']+)["']/gi),
+  );
+  const hasChromaticFill = fillMatches.some((m) => {
+    const norm = normalizeHex(m[1]);
+    return norm && classifyHueFamily(norm) !== 'neutral';
+  });
+
   // 単色の fill 属性（fill="none" や url(...) 以外）をヒューシフトグラデーションへ置換
   let replacedFillCount = 0;
   updated = updated.replace(
     /\bfill\s*=\s*["'](?!none\b|transparent\b|url\()([^"']+)["']/gi,
-    () => {
+    (full, colorVal) => {
+      if (hasChromaticFill) {
+        const norm = normalizeHex(colorVal);
+        if (norm && classifyHueFamily(norm) === 'neutral') {
+          return full;
+        }
+      }
       replacedFillCount++;
       return `fill="url(#${gradId})"`;
     },

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#E52E38" />
+  <title>KUROKAWA ROASTERY — 清澄白河スペシャルティコーヒー焙煎所</title>
+  <style>
+    :root {
+      --brand-color: #E52E38;
+      --paper: #faf7f2;
+      --card: #ffffff;
+      --ink: #221d1b;
+      --muted: #6f645e;
+      --line: #e8e0d5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Georgia', serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .sans {
+      font-family: 'Inter', -apple-system, 'Hiragino Sans', sans-serif;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 32px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(250, 247, 242, 0.92);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    nav {
+      display: flex;
+      gap: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 28px 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--brand-color);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 32px;
+      line-height: 1.3;
+      margin: 10px 0 12px;
+      font-weight: 700;
+    }
+    .lead {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+    .barista-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 24px rgba(34, 29, 27, 0.05);
+    }
+    .barista-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .prompt-bar {
+      display: flex;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f5f0e8;
+      border: 1px solid #dfd5c8;
+      border-radius: 12px;
+    }
+    .prompt-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .prompt-bar button {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--brand-color);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .barista-foot {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ai-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f5f0e8;
+      color: var(--ink);
+    }
+    .roast-visual {
+      background: linear-gradient(145deg, #2d1816, #5c201e);
+      color: #fff5ee;
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 230px;
+    }
+    .roast-batch {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      opacity: 0.8;
+    }
+    .roast-quote {
+      font-size: 20px;
+      line-height: 1.5;
+      margin: 14px 0;
+    }
+    .roast-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 12px;
+      opacity: 0.9;
+    }
+    .catalog {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 28px 36px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .bean-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .origin {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--brand-color);
+    }
+    .bean-name { font-size: 17px; font-weight: 700; margin: 0; }
+    .notes { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .price-row {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price { font-weight: 700; font-size: 15px; }
+    .buy-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .hero, .catalog { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg id="roastery-logo" viewBox="0 0 64 64" width="40" height="40" aria-label="KUROKAWA ROASTERY Logo">
+        <circle cx="32" cy="32" r="28" fill="#E52E38" />
+        <path d="M22 20 C36 24 28 40 42 44" stroke="#faf7f2" stroke-width="5" stroke-linecap="round" fill="none" />
+      </svg>
+      <div class="brand-name sans">KUROKAWA ROASTERY</div>
+    </div>
+    <nav class="sans">
+      <span>Single Origin</span>
+      <span>Roasting Log</span>
+      <span>Subscription</span>
+      <span>Cart (2)</span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow sans">KIYOSUMI SHIRAKAWA · ROASTED DAILY</div>
+      <h1>朝の一杯を、農園の記憶から。</h1>
+      <p class="lead sans">
+        エチオピア・コロンビア・グアテマラのマイクロロットを毎朝少量焙煎。好みの香りや抽出器具を伝えると、焙煎士 AI が最適な豆とレシピを提案します。
+      </p>
+
+      <div class="barista-box sans">
+        <div class="barista-label">
+          <span>AI バリスタ 豆＆抽出レシピ診断</span>
+          <span style="color:#E52E38;">LIVE SOMMELIER</span>
+        </div>
+        <form id="barista-prompt" class="prompt-bar">
+          <input type="text" name="prompt" placeholder="例: フルーティーで酸味が綺麗、ハンドドリップ向けの浅煎り..." />
+          <button type="submit">提案を受ける</button>
+        </form>
+        <div class="barista-foot">
+          <div id="barista-loader" class="ai-loading">テイスティングノート待機中</div>
+          <span id="barista-reply">おすすめ: Ethiopia Yirgacheffe (92℃ / 2:30)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roast-visual">
+      <div class="roast-batch sans">TODAY'S MICRO-LOT // BATCH #2026-1211</div>
+      <div class="roast-quote">「白い花と白桃の余韻、透き通るハチミツの甘さ。」</div>
+      <div class="roast-meta sans">
+        <span>Roast: Light-Medium</span>
+        <span>Elevation: 2,050m</span>
+        <span>Score: 89.25 pt</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog">
+    <article class="bean-card">
+      <span class="origin sans">ETHIOPIA · WASHED</span>
+      <h2 class="bean-name">Yirgacheffe Worka</h2>
+      <p class="notes sans">ジャスミン、ベルガモット、白桃。紅茶のように軽やかで華やかな余韻。</p>
+      <div class="price-row sans">
+        <span class="price">¥2,180 / 200g</span>
+        <button class="buy-btn" type="button">カートに追加</button>
+      </div>
+    </article>
+
+    <article class="bean-card">
+      <span class="origin sans">COLOMBIA · ANAEROBIC</span>
+      <h2 class="bean-name">Huila Pink Bourbon</h2>
+      <p class="notes sans">ブラッドオレンジ、ラズベリー、カカオニブ。ジューシーで立体的な甘み。</p>
+      <div class="price-row sans">
+        <span class="price">¥2,640 / 200g</span>
+        <button class="buy-btn" type="button">カートに追加</button>
+      </div>
+    </article>
+
+    <article class="bean-card">
+      <span class="origin sans">GUATEMALA · HONEY</span>
+      <h2 class="bean-name">Antigua La Folie</h2>
+      <p class="notes sans">ローストアーモンド、ミルクチョコレート、完熟リンゴ。毎日飲みたくなる調和。</p>
+      <div class="price-row sans">
+        <span class="price">¥1,950 / 200g</span>
+        <button class="buy-btn" type="button">カートに追加</button>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    (function () {
+      const form = document.getElementById('barista-prompt');
+      const reply = document.getElementById('barista-reply');
+      const loader = document.getElementById('barista-loader');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const bar = form.closest('energy-bar');
+        const pulse = loader && loader.querySelector('energy-pulse');
+        const q = form.querySelector('input').value.trim() || 'フルーティーな浅煎り';
+        if (reply) reply.textContent = `「${q}」に合う焙煎プロファイルを照合中...`;
+        if (pulse) pulse.dispatchEvent(new CustomEvent('googlize:start'));
+        setTimeout(() => {
+          if (reply) reply.textContent = `最適提案: Huila Pink Bourbon — 湯温 91℃ / 15g:240ml / 抽出 2分20秒`;
+          if (bar) bar.dispatchEvent(new CustomEvent('googlize:complete'));
+          if (pulse) pulse.dispatchEvent(new CustomEvent('googlize:complete'));
+        }, 1300);
+      });
+    })();
+  </script>
+</body>
+</html>
