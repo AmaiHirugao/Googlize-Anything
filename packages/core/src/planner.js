@@ -73,7 +73,7 @@ function buildBoundedLifecycleScript(energyUiImportPath) {
     `    void el.offsetWidth;`,
     `    el.classList.add('googlize-sweep');`,
     `    window.clearTimeout(el.__googlizeSweepTimer);`,
-    `    el.__googlizeSweepTimer = window.setTimeout(() => el.classList.remove('googlize-sweep'), 720);`,
+    `    el.__googlizeSweepTimer = window.setTimeout(() => el.classList.remove('googlize-sweep'), 1360);`,
     `  };`,
     `  document.addEventListener('pointerover', (ev) => {`,
     `    const target = ev.target && ev.target.closest ? ev.target.closest(btnSel) : null;`,
