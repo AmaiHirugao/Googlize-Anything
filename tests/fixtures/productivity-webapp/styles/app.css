@@ -1,0 +1,10 @@
+:root {
+  --brand-color: #2B7FFF;
+  --page-bg: #111318;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: #f1f3f4;
+}

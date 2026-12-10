@@ -1,0 +1,15 @@
+{
+  "name": "@googlize/energy-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency Web Components (<energy-orb>, <energy-bar>, <energy-pulse>) implementing Google AI-Era Designing for Intelligence.",
+  "main": "./src/google-energy-ui.js",
+  "exports": {
+    ".": "./src/google-energy-ui.js"
+  },
+  "sideEffects": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

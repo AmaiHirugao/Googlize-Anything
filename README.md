@@ -1,1 +1,146 @@
-# Googlize Anything (CLI / Plugin)
+# Googlize Anything (CLI / Harness Plugin)
+
+既存の Web アプリケーションおよびブラウザゲームの UI 層へ、**Google AI 時代（2025–2026）のデザイン言語**（Designing Google for the AI Era）を安全かつ非破壊に適用するための統合モノレポキットです。
+
+単一のゼロ依存コアエンジン（`@googlize/core`）を共有し、以下の 2 形態でパッケージングされています。
+
+1. **CLI ライブラリ（`@googlize/cli`）**: ローカル開発環境や CI から単体実行できる `googlize` コマンドおよびプログラマティック API
+2. **ハーネス直結プラグイン（`@googlize/harness-plugin`）**: Antigravity 等のエージェントハーネスから JSON Schema 準拠の構造化ツールとして直接呼び出せるプラグイン
+
+---
+
+## 設計不変条件（Safety Invariants）
+
+- **常時発動バグの完全防止（`excluded` 非干渉）**:
+  - ゲームループ（`requestAnimationFrame`、`THREE`/`Phaser`/`PIXI`/WebGL/Canvas 連続描画）、プロシージャル生成（Perlin/Simplex ノイズ、地形・ダンジョン生成、パーティクル）、GLSL シェーダー、Lottie/GSAP/SMIL 連続アニメ、自動生成成果物（`dist/`、`node_modules/`、`*.min.js`、`@generated`）、およびカスタム `excludeGlobs` には **一切の変換・ラップを適用しません**。
+  - 混在 HTML 内の `<canvas>` や SMIL `<svg>` も要素単位で保護シールド処理され、1 バイトも変更されません。
+- **有界ライフサイクル（Content is King）**:
+  - 動的エネルギー UI（`<energy-bar>` / `<energy-pulse>` / `<energy-orb>`）は開始トリガー（フォーカス・入力・送信）と終了トリガー（応答完了・エラー・キャンセル）を持ち、`idle → listening → thinking → responding` を経て静かに後退します。
+  - すべてのアニメーションで `prefers-reduced-motion: reduce` を尊重します。
+- **カラーパレットの 2 モード原則**:
+  - **リファレンス準拠モード（デフォルト）**: 元ロゴ／ブランドカラーをキーカラー（面積比 約 65–75%）に固定し、白混色のチョーク調を避けて隣接色相へヒューシフト＋「1 + 1 = 3」加算発光を適用します。
+  - **自由テーマモード（`--theme` / `theme` 指定時）**: 指定されたテーマ・ムードに合わせて高彩度な隣接スペクトラム配色を自由に構築します。
+- **冪等性 & ドライラン既定**:
+  - `data-googlize-managed="true"` マーカーおよび PNG `tEXt` チャンクにより、2 回連続で適用しても 2 回目の差分は 0 行です。
+  - CLI は `--dry-run`、ハーネスプラグインは `confirmWrite: true` 未指定時のドライランを既定とします。
+
+---
+
+## モノレポ構成
+
+```text
+.
+├── package.json                     # npm workspaces: ["packages/*"]
+├── design-rules/
+│   └── google-modern-design.md      # 静的ロゴ・アイコン設計規則
+├── GOOGLIZE_INTEGRATION_GUIDE.md    # 統合実装仕様書
+├── packages/
+│   ├── core/                        # @googlize/core（Node / Browser 共通・依存ゼロ）
+│   │   └── src/
+│   │       ├── classifier.js        # Stage 1: static / dynamic / excluded 分類
+│   │       ├── palette.js           # Stage 2: キーカラー抽出・2モードヒューシフト・SVG グラデーション
+│   │       ├── tokens.js            # Stage 2: グレースケールの器（WCAG >= 4.5:1 保証）
+│   │       ├── png.js               # Stage 4: 4x スーパーサンプリング + Lanczos ロスレス PNG 処理
+│   │       ├── diff.js              # 決定論的 Unified Diff 生成
+│   │       ├── planner.js           # Stage 3: 非破壊 TransformPlan 生成 + excluded 非混入アサーション
+│   │       └── applier.js           # Stage 4–5: 安全適用・バックアップ復元・事後検証
+│   ├── energy-ui/                   # @googlize/energy-ui（依存ゼロ Web Components）
+│   │   └── src/google-energy-ui.js  # <energy-orb> / <energy-bar> / <energy-pulse>
+│   ├── cli/                         # @googlize/cli（bin: googlize）
+│   │   ├── bin/googlize.mjs
+│   │   └── src/commands/            # scan / plan / apply / verify / revert
+│   └── harness-plugin/              # @googlize/harness-plugin（ハーネス直結）
+│       ├── plugin.manifest.json     # 公開ツール・JSON Schema・推奨ワークフロー宣言
+│       └── src/
+│           ├── index.js             # スキーマバリデータ・ライフサイクルフック
+│           └── tools.js             # googlize_scan / plan / apply / verify
+└── tests/
+    ├── fixtures/
+    │   ├── hybrid-game-ai-app/      # Three.js + Perlin + GLSL + dist/ + ロゴ + AI プロンプト混在
+    │   └── productivity-webapp/     # Web アプリ + googlize.config.json
+    ├── core.test.mjs
+    ├── cli.test.mjs
+    ├── harness-plugin.test.mjs
+    └── pipeline.test.mjs
+```
+
+---
+
+## クイックスタート
+
+Node.js 18+ 標準モジュールのみで動作します（外部 npm パッケージ依存ゼロ）。
+
+```bash
+# ワークスペースのリンク作成
+npm install
+
+# 全自動テスト（単体・CLI・ハーネスプラグイン・DoD 統合テスト）の実行
+npm test
+```
+
+### 1. CLI ライブラリ（`@googlize/cli`）の使い方
+
+```bash
+# 1. 解析・分類（static / dynamic / excluded）
+node packages/cli/bin/googlize.mjs scan ./my-app --json
+
+# 2. 非破壊の変換計画と Unified Diff プレビュー
+node packages/cli/bin/googlize.mjs plan ./my-app --mode utility
+node packages/cli/bin/googlize.mjs plan ./my-app --mode dialogue --theme "sunset energy"
+
+# 3. パッチ適用（既定は --dry-run、実書き込みは --write を明示）
+node packages/cli/bin/googlize.mjs apply ./my-app --dry-run
+node packages/cli/bin/googlize.mjs apply ./my-app --write
+
+# 4. 事後検証（除外変更 0 件・収束状態・構文・冪等性・reduced-motion）
+node packages/cli/bin/googlize.mjs verify ./my-app --strict
+
+# 5. バックアップまたは管理マーカーから復元
+node packages/cli/bin/googlize.mjs revert ./my-app --yes
+```
+
+プロジェクトルートに `googlize.config.json` を配置すると既定値を上書きできます：
+
+```json
+{
+  "mode": "utility",
+  "keyColor": "#34A853",
+  "excludeGlobs": ["legacy/**", "src/custom-canvas/**"]
+}
+```
+
+### 2. ハーネス直結プラグイン（`@googlize/harness-plugin`）の使い方
+
+```js
+import { createHarnessPlugin } from '@googlize/harness-plugin';
+
+const plugin = createHarnessPlugin();
+
+const scan = await plugin.invokeTool('googlize_scan', { rootDir: './my-app' });
+const plan = await plugin.invokeTool('googlize_plan', { rootDir: './my-app', mode: 'utility' });
+
+// 仮想 FS / 承認フロー向けに Unified Diff のみ取得（または既定ドライラン）
+const preview = await plugin.invokeTool('googlize_apply', {
+  planId: plan.planId,
+  emitDiffOnly: true,
+});
+
+// 承認後に書き込み実行
+const applied = await plugin.invokeTool('googlize_apply', {
+  planId: plan.planId,
+  dryRun: false,
+  confirmWrite: true,
+});
+
+// 事後検証
+const verified = await plugin.invokeTool('googlize_verify', {
+  rootDir: './my-app',
+  planId: plan.planId,
+});
+```
+
+---
+
+## ライセンス
+
+MIT License（詳細は [LICENSE](./LICENSE) を参照）

@@ -1,0 +1,67 @@
+/**
+ * `googlize apply [dir]` コマンド実装
+ * 既定は --dry-run。--write が明示された場合のみバックアップを作成して書き込む。
+ */
+
+import path from 'node:path';
+import { createTransformPlan, applyTransformPlan } from '@googlize/core';
+
+/**
+ * 変換計画を適用する（既定はドライラン）
+ *
+ * @param {string} [dir='.']
+ * @param {{
+ *   dryRun?: boolean,
+ *   write?: boolean,
+ *   backupDir?: string,
+ *   mode?: 'utility'|'dialogue',
+ *   keyColor?: string,
+ *   theme?: string,
+ *   targetIds?: string[],
+ * }} [options]
+ */
+export function runApply(dir = '.', options = {}) {
+  const plan = createTransformPlan({
+    rootDir: path.resolve(dir),
+    mode: options.mode,
+    keyColor: options.keyColor,
+    theme: options.theme,
+    targetIds: options.targetIds,
+    extraExcludeGlobs: options.extraExcludeGlobs,
+  });
+
+  const isWrite = options.write === true && options.dryRun !== true;
+
+  return applyTransformPlan(plan, {
+    dryRun: !isWrite,
+    write: isWrite,
+    backupDir: options.backupDir,
+  });
+}
+
+/**
+ * 適用結果を人間可読形式で整形する
+ */
+export function formatApplyOutput(dir, result) {
+  const lines = [
+    `[googlize apply] ${path.resolve(dir)}`,
+    `Plan ID : ${result.planId}`,
+    `Status  : ${result.status}`,
+    `Applied : ${result.appliedFiles.length} file(s) | Skipped Excluded: ${result.skippedExcluded.length}`,
+  ];
+  if (result.backupRef) {
+    lines.push(`Backup  : ${result.backupRef}`);
+  }
+  if (result.status === 'dry-run') {
+    lines.push('Note    : Dry-run mode (default). Pass --write to apply changes to disk.');
+    if (result.unifiedDiff) {
+      lines.push('', result.unifiedDiff.trimEnd());
+    }
+  } else if (result.appliedFiles.length > 0) {
+    lines.push('', '--- APPLIED FILES ---');
+    for (const f of result.appliedFiles) {
+      lines.push(`  [UPDATED] ${f}`);
+    }
+  }
+  return lines.join('\n');
+}

@@ -1,0 +1,24 @@
+# Dependencies & Build
+node_modules/
+dist/
+build/
+coverage/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Temporary / Cache / Backup / Test Output
+.cache/
+.tmp/
+tmp/
+temp/
+*.tmp
+*.log
+npm-debug.log*
+.googlize-backup/
+.googlize-cache/
+test-results/
+*.test-out/

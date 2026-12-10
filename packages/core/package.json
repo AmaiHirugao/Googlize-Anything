@@ -1,0 +1,22 @@
+{
+  "name": "@googlize/core",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency core engine for Googlize UI: classifier, hue-shifted palette, surface tokens, deterministic planner, safe applier, and verifier.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./classifier": "./src/classifier.js",
+    "./palette": "./src/palette.js",
+    "./tokens": "./src/tokens.js",
+    "./planner": "./src/planner.js",
+    "./applier": "./src/applier.js",
+    "./diff": "./src/diff.js",
+    "./fs-utils": "./src/fs-utils.js",
+    "./png": "./src/png.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

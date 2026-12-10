@@ -1,0 +1,21 @@
+{
+  "name": "googlize-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kit that makes your Websites / Games UI design with Google AI-Era (2025-2026) Design System.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:core": "node --test tests/core.test.mjs",
+    "test:cli": "node --test tests/cli.test.mjs",
+    "test:plugin": "node --test tests/harness-plugin.test.mjs",
+    "test:pipeline": "node --test tests/pipeline.test.mjs"
+  },
+  "license": "MIT"
+}

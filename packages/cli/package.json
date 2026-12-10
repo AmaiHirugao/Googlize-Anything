@@ -1,0 +1,26 @@
+{
+  "name": "@googlize/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CLI and programmatic library to safely Googlize Websites and Browser Games UI.",
+  "main": "./src/index.js",
+  "bin": {
+    "googlize": "./bin/googlize.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./commands/scan": "./src/commands/scan.js",
+    "./commands/plan": "./src/commands/plan.js",
+    "./commands/apply": "./src/commands/apply.js",
+    "./commands/verify": "./src/commands/verify.js",
+    "./commands/revert": "./src/commands/revert.js"
+  },
+  "dependencies": {
+    "@googlize/core": "^1.0.0",
+    "@googlize/energy-ui": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Productivity Web App Fixture</title>
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <nav>
+    <svg id="app-brand-mark" viewBox="0 0 48 48" width="36" height="36">
+      <circle cx="24" cy="24" r="20" fill="#2B7FFF" />
+    </svg>
+  </nav>
+
+  <main>
+    <form id="workspace-search" class="prompt-bar">
+      <input type="search" name="query" placeholder="Search documents or ask AI..." />
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="status-loader" class="ai-loading">Loading results...</div>
+
+    <aside id="voice-panel" class="voice-assistant">Voice Mode</aside>
+  </main>
+</body>
+</html>
