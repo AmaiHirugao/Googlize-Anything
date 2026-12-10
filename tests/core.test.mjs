@@ -94,6 +94,8 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     const css = renderSurfaceTokensCss(tokenSet);
     assert.match(css, /:root\s*\{/);
     assert.match(css, /prefers-reduced-motion:\s*reduce/);
+    assert.match(css, /overflow:\s*hidden;/);
+    assert.match(css, /:is\(img, \[class\*="thumb" i\]\)\s*\{\s*border-radius:\s*0 !important;/);
   }
   assert.ok(contrastRatio('#FFFFFF', '#000000') >= 20);
 });

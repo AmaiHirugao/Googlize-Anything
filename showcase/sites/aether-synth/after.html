@@ -319,10 +319,15 @@ html[data-googlize-theme="true"] :is(article, .card, .rack-card, .ai-rack, .bari
   border: 1px solid var(--googlize-hairline) !important;
   border-radius: var(--googlize-radius-lg) !important;
   box-shadow: var(--googlize-elevation) !important;
+  overflow: hidden;
 }
-html[data-googlize-theme="true"] :is(article, [class$="-card" i]) img,
-html[data-googlize-theme="true"] :is(article, [class$="-card" i]) [class*="thumb" i] {
+/* 単体の写真要素は四隅を丸くカッティング */
+html[data-googlize-theme="true"] :is(main > img, section > img, figure > img) {
   border-radius: var(--googlize-radius-md) !important;
+}
+/* カード内フルブリード画像・サムネイルは上側のみ親カードでクリップし、下側は水平境界（切り欠き余白防止） */
+html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]) :is(img, [class*="thumb" i]) {
+  border-radius: 0 !important;
 }
 html[data-googlize-theme="true"] :is(.hud-panel, .tactical-panel, .voice-assistant) {
   background: rgba(30, 31, 32, 0.78) !important;
