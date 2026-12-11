@@ -174,7 +174,7 @@
     }
   </style>
 <style data-googlize-managed="true">
-/* Googlize AI-Era Design System Layer (managed) */
+/* Googlize AI-Era Design System Layer (managed — Neutral Minimalism) */
 :root {
   --googlize-primary: #FFCA0A;
   --googlize-shift: #FD9849;
@@ -182,12 +182,12 @@
   --googlize-spark: #FF3D4D;
   --googlize-on-primary: #111318;
   --googlize-bg: #131314;
-  --googlize-surface: #1E1F20;
-  --googlize-surface-muted: #282A2C;
-  --googlize-surface-elevated: #1E1F20;
-  --googlize-border: #333537;
-  --googlize-text-primary: #E3E3E3;
-  --googlize-text-secondary: #C4C7C5;
+  --googlize-surface: #1C1C1E;
+  --googlize-surface-muted: #262629;
+  --googlize-surface-elevated: #1C1C1E;
+  --googlize-border: #323236;
+  --googlize-text-primary: #F4F4F5;
+  --googlize-text-secondary: #A1A1AA;
   --googlize-radius-xs: 8px;
   --googlize-radius-sm: 10px;
   --googlize-radius-md: 16px;
@@ -195,10 +195,14 @@
   --googlize-radius-pill: 9999px;
   --googlize-font-sans: 'Google Sans Flex', 'Google Sans', 'Plus Jakarta Sans', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
   --googlize-mode: dialogue;
-  --googlize-hairline: rgba(255, 255, 255, 0.08);
-  --googlize-tonal-accent: color-mix(in srgb, var(--googlize-primary) 18%, var(--googlize-surface));
-  --googlize-tonal-accent-text: color-mix(in srgb, var(--googlize-glow) 78%, #ffffff);
-  --googlize-elevation: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --googlize-hairline: rgba(255, 255, 255, 0.1);
+  --googlize-control-border: rgba(255, 255, 255, 0.14);
+  --googlize-secondary-bg: #262629;
+  --googlize-secondary-hover: #323236;
+  --googlize-neutral-active: #2A2A2E;
+  --googlize-selected-bg: #F4F4F5;
+  --googlize-selected-text: #131314;
+  --googlize-elevation: 0 1px 4px rgba(0, 0, 0, 0.24);
 }
 
 /* 1. Typography & Muted Grayscale Canvas (Radical Simplicity) */
@@ -239,8 +243,8 @@ html[data-googlize-theme="true"] :is(nav a, nav button, [role="navigation"] a):h
   color: var(--googlize-text-primary) !important;
 }
 html[data-googlize-theme="true"] :is(.nav-item.active, [aria-current="page"]) {
-  background: var(--googlize-tonal-accent) !important;
-  color: var(--googlize-tonal-accent-text) !important;
+  background: var(--googlize-neutral-active) !important;
+  color: var(--googlize-text-primary) !important;
   font-weight: 600 !important;
 }
 
@@ -261,7 +265,7 @@ html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$
   border-radius: 0 !important;
 }
 html[data-googlize-theme="true"] :is(.hud-panel, .tactical-panel, .voice-assistant) {
-  background: rgba(30, 31, 32, 0.78) !important;
+  background: rgba(28, 28, 30, 0.8) !important;
   border: 1px solid var(--googlize-hairline) !important;
   border-radius: var(--googlize-radius-md) !important;
   backdrop-filter: blur(18px) saturate(1.25) !important;
@@ -278,21 +282,21 @@ html[data-googlize-theme="true"] :is(.knob-box, .preset-item, .step-pad) {
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 html[data-googlize-theme="true"] .step-pad.on {
-  background: var(--googlize-tonal-accent) !important;
-  color: var(--googlize-tonal-accent-text) !important;
-  border-color: color-mix(in srgb, var(--googlize-primary) 42%, transparent) !important;
+  background: var(--googlize-selected-bg) !important;
+  color: var(--googlize-selected-text) !important;
+  border-color: transparent !important;
 }
 html[data-googlize-theme="true"] .step-pad.playing {
-  box-shadow: 0 0 0 2px var(--googlize-shift) !important;
+  box-shadow: 0 0 0 2px var(--googlize-primary) !important;
 }
 html[data-googlize-theme="true"] .insight-banner {
-  background: var(--googlize-tonal-accent) !important;
-  border: 1px solid transparent !important;
+  background: var(--googlize-surface) !important;
+  border: 1px solid var(--googlize-hairline) !important;
   border-radius: var(--googlize-radius-sm) !important;
   color: var(--googlize-text-primary) !important;
 }
 
-/* 4. Flat by Default — Expressive Spring Motion + Slow One-Shot Hue-Shift Sweep that Recedes */
+/* 4. Flat by Default — Neutral Secondary Controls + Pinpoint Primary Color with Slow One-Shot Sweep */
 html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn) {
   position: relative;
   overflow: hidden;
@@ -301,16 +305,17 @@ html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i
   border-radius: var(--googlize-radius-pill) !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em;
-  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.36s ease, background-color 0.28s ease;
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.36s ease, background-color 0.24s ease, border-color 0.24s ease;
 }
+/* セカンダリボタン: パステル塗りを廃止し、清潔な無彩色＋繊細ヘアラインへ */
 html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn) {
-  background: var(--googlize-tonal-accent) !important;
-  color: var(--googlize-tonal-accent-text) !important;
-  border: none !important;
+  background: var(--googlize-secondary-bg) !important;
+  color: var(--googlize-text-primary) !important;
+  border: 1px solid var(--googlize-control-border) !important;
   padding: 9px 18px !important;
 }
 html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn):hover {
-  background: color-mix(in srgb, var(--googlize-primary) 18%, var(--googlize-surface)) !important;
+  background: var(--googlize-secondary-hover) !important;
   transform: translateY(-1.5px) scale(1.022);
 }
 /* プライマリ CTA: 普段は 100% クリーンなマット単色 */
@@ -351,8 +356,8 @@ html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i
 }
 html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]) {
   border-radius: var(--googlize-radius-xs) !important;
-  background: var(--googlize-surface-muted) !important;
-  border: 1px solid var(--googlize-hairline) !important;
+  background: var(--googlize-secondary-bg) !important;
+  border: 1px solid var(--googlize-control-border) !important;
   color: var(--googlize-text-secondary) !important;
   font-family: var(--googlize-font-sans) !important;
   font-weight: 500 !important;
@@ -362,11 +367,17 @@ html[data-googlize-theme="true"] :is([class*="chip" i], .pill) {
   cursor: pointer;
 }
 html[data-googlize-theme="true"] :is([class*="chip" i], .pill):hover {
-  background: var(--googlize-tonal-accent) !important;
-  color: var(--googlize-tonal-accent-text) !important;
-  border-color: color-mix(in srgb, var(--googlize-primary) 28%, transparent) !important;
+  background: var(--googlize-secondary-hover) !important;
+  color: var(--googlize-text-primary) !important;
+  border-color: var(--googlize-control-border) !important;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.active, .live-badge, [class*="badge-new" i], [class*="ribbon" i]) {
+html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.active, .live-badge) {
+  border-radius: var(--googlize-radius-xs) !important;
+  background: var(--googlize-selected-bg) !important;
+  color: var(--googlize-selected-text) !important;
+  border-color: transparent !important;
+}
+html[data-googlize-theme="true"] :is([class*="badge-new" i], [class*="ribbon" i]) {
   border-radius: var(--googlize-radius-xs) !important;
   background: var(--googlize-primary) !important;
   color: var(--googlize-on-primary) !important;
@@ -377,7 +388,7 @@ html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$
 }
 html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]):hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--googlize-primary) 28%, var(--googlize-hairline)) !important;
+  border-color: var(--googlize-control-border) !important;
 }
 html[data-googlize-theme="true"] .track {
   background: var(--googlize-surface-muted) !important;
@@ -402,17 +413,17 @@ html[data-googlize-theme="true"] :is(th, td) {
   padding: 11px 8px !important;
 }
 html[data-googlize-theme="true"] .eyebrow, html[data-googlize-theme="true"] .origin {
-  color: var(--googlize-tonal-accent-text) !important;
+  color: var(--googlize-primary) !important;
 }
 
-/* 5. Bounded Intelligence Surfaces (Google Search / Gemini Pill — Quiet at Idle) */
+/* 5. Bounded Intelligence Surfaces (Google Search / Gemini Pill — Quiet Neutral at Idle) */
 energy-bar[data-googlize-managed="true"] {
   flex: 1 1 auto;
   min-width: 0;
-  --e-surface: #282A2C;
-  --e-border: var(--googlize-hairline);
+  --e-surface: #202124;
+  --e-border: var(--googlize-control-border);
   --e-radius: var(--googlize-radius-pill);
-  --e-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --e-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
   background: transparent !important;
