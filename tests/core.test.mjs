@@ -127,8 +127,8 @@ test('Step 2: @googlize/energy-ui が外部依存ゼロの ES Module として�
   // 待機状態（idle）やフォーカス直後（listening）に無限ループ（infinite）アニメーションを使わないこと
   assert.doesNotMatch(energySrc, /:host\(\[state="idle"\]\)[^\n]*infinite/);
   assert.doesNotMatch(energySrc, /:host\(\[state="listening"\]\)[^\n]*infinite/);
-  assert.match(energySrc, /energyBarListenRing 1\.75s[^\n]*forwards/);
-  assert.match(energySrc, /energyEdgeSweepOnce 1\.75s[^\n]*forwards/);
+  assert.match(energySrc, /energyBarListenRing 1\.75s linear forwards/);
+  assert.match(energySrc, /energyEdgeSweepOnce 1\.75s linear forwards/);
   assert.match(energySrc, /:host\(\[state="idle"\]\)\s*\.a\s*\{\s*animation:\s*none;/);
 });
 

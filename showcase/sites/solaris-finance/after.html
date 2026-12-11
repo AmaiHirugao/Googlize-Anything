@@ -1157,31 +1157,31 @@ class EnergyBar extends BaseHTMLElement {
         :host([state="idle"]) .ring-comet,
         :host([state="idle"]) .halo-comet     { animation: none; }
 
-        /* Listening: 上辺の左側→上辺→右カーブ→右下へ抜けて静かに終わるワンショット軌跡（1.75s） */
+        /* Listening: ゆっくり開始→右側へ加速→右の丸で大きく減速→右下へ消える 1 本の連続物理モーション（1.75s・linear 補間） */
         :host([state="listening"]) .energy-ring {
-          animation: energyBarListenRing 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: energyBarListenRing 1.75s linear forwards;
         }
         :host([state="listening"]) .energy-halo {
-          animation: energyBarListenHalo 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: energyBarListenHalo 1.75s linear forwards;
         }
         :host([mode="utility"][state="listening"]) .energy-ring {
-          animation: energyBarListenRingUtility 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: energyBarListenRingUtility 1.75s linear forwards;
         }
         :host([mode="utility"][state="listening"]) .energy-halo {
-          animation: energyBarListenHaloUtility 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: energyBarListenHaloUtility 1.75s linear forwards;
         }
         :host([state="listening"]) .ring-comet,
         :host([state="listening"]) .halo-comet {
-          animation: energyEdgeSweepOnce 1.75s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+          animation: energyEdgeSweepOnce 1.75s linear forwards;
         }
 
-        /* Thinking: AI が実際に処理中であることを明瞭に伝える軌跡スイープ＋内部シマー */
+        /* Thinking: AI が実際に処理中であることを明瞭に伝える連続軌跡スイープ＋内部シマー */
         :host([state="thinking"]) .energy-ring { opacity: 0.94; }
         :host([state="thinking"]) .energy-halo { opacity: 0.72; }
         :host([mode="utility"][state="thinking"]) .energy-halo { opacity: 0.6; }
         :host([state="thinking"]) .ring-comet,
         :host([state="thinking"]) .halo-comet {
-          animation: energyEdgeSweepLoop 1.85s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+          animation: energyEdgeSweepLoop 1.85s linear infinite;
         }
         :host([state="thinking"]) .inner::after { opacity: 1; animation: sweep 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
@@ -1189,49 +1189,88 @@ class EnergyBar extends BaseHTMLElement {
         :host([state="responding"]) .energy-ring { opacity: 0; transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
         :host([state="responding"]) .energy-halo { opacity: 0; transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
+        /* 5% 刻み 21 点の C2 連続速度プロファイル（linear 補間によりキーフレーム間の減速・停止を完全排除） */
         @keyframes energyEdgeSweepOnce {
-          0%   { left: 16%; top: -8%;  transform: translate(-50%, -50%) rotate(0deg); }
-          18%  { left: 30%; top: -6%;  transform: translate(-50%, -50%) rotate(0deg); }
-          50%  { left: 70%; top: -6%;  transform: translate(-50%, -50%) rotate(2deg); }
-          72%  { left: 98%; top: 40%;  transform: translate(-50%, -50%) rotate(24deg); }
-          88%  { left: 84%; top: 106%; transform: translate(-50%, -50%) rotate(4deg); }
-          100% { left: 72%; top: 108%; transform: translate(-50%, -50%) rotate(0deg); }
+          0%   { left: 14.00%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          5%   { left: 15.79%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          10%  { left: 17.87%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          15%  { left: 20.84%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          20%  { left: 25.82%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          25%  { left: 34.21%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          30%  { left: 46.82%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          35%  { left: 62.79%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          40%  { left: 79.56%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          45%  { left: 93.24%; top:  -4.01%; transform: translate(-50%, -50%) rotate( 6.9deg) scale(0.91, 1.09); }
+          50%  { left: 98.86%; top:  28.65%; transform: translate(-50%, -50%) rotate(24.0deg) scale(0.69, 1.31); }
+          55%  { left: 99.30%; top:  62.11%; transform: translate(-50%, -50%) rotate(25.4deg) scale(0.67, 1.33); }
+          60%  { left: 97.90%; top:  82.74%; transform: translate(-50%, -50%) rotate(21.1deg) scale(0.72, 1.28); }
+          65%  { left: 96.12%; top:  94.70%; transform: translate(-50%, -50%) rotate(15.7deg) scale(0.80, 1.20); }
+          70%  { left: 94.30%; top: 101.60%; transform: translate(-50%, -50%) rotate(10.1deg) scale(0.87, 1.13); }
+          75%  { left: 92.57%; top: 105.04%; transform: translate(-50%, -50%) rotate( 4.8deg) scale(0.94, 1.06); }
+          80%  { left: 91.01%; top: 106.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          85%  { left: 88.86%; top: 106.92%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          90%  { left: 87.03%; top: 107.70%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          95%  { left: 85.43%; top: 108.39%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          100% { left: 84.00%; top: 109.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
         }
         @keyframes energyEdgeSweepLoop {
-          0%   { left: 16%; top: -8%;  opacity: 0; transform: translate(-50%, -50%) rotate(0deg); }
-          16%  { left: 30%; top: -6%;  opacity: 1; transform: translate(-50%, -50%) rotate(0deg); }
-          50%  { left: 70%; top: -6%;  opacity: 1; transform: translate(-50%, -50%) rotate(2deg); }
-          72%  { left: 98%; top: 40%;  opacity: 0.95; transform: translate(-50%, -50%) rotate(24deg); }
-          88%  { left: 84%; top: 106%; opacity: 0.4; transform: translate(-50%, -50%) rotate(4deg); }
-          100% { left: 72%; top: 108%; opacity: 0; transform: translate(-50%, -50%) rotate(0deg); }
+          0%   { left: 14.00%; top:  -6.00%; opacity: 0.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          5%   { left: 15.79%; top:  -6.00%; opacity: 0.45; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          10%  { left: 17.87%; top:  -6.00%; opacity: 0.85; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          15%  { left: 20.84%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          20%  { left: 25.82%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          25%  { left: 34.21%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          30%  { left: 46.82%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          35%  { left: 62.79%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          40%  { left: 79.56%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          45%  { left: 93.24%; top:  -4.01%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 6.9deg) scale(0.91, 1.09); }
+          50%  { left: 98.86%; top:  28.65%; opacity: 0.98; transform: translate(-50%, -50%) rotate(24.0deg) scale(0.69, 1.31); }
+          55%  { left: 99.30%; top:  62.11%; opacity: 0.94; transform: translate(-50%, -50%) rotate(25.4deg) scale(0.67, 1.33); }
+          60%  { left: 97.90%; top:  82.74%; opacity: 0.88; transform: translate(-50%, -50%) rotate(21.1deg) scale(0.72, 1.28); }
+          65%  { left: 96.12%; top:  94.70%; opacity: 0.78; transform: translate(-50%, -50%) rotate(15.7deg) scale(0.80, 1.20); }
+          70%  { left: 94.30%; top: 101.60%; opacity: 0.64; transform: translate(-50%, -50%) rotate(10.1deg) scale(0.87, 1.13); }
+          75%  { left: 92.57%; top: 105.04%; opacity: 0.48; transform: translate(-50%, -50%) rotate( 4.8deg) scale(0.94, 1.06); }
+          80%  { left: 91.01%; top: 106.00%; opacity: 0.34; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          85%  { left: 88.86%; top: 106.92%; opacity: 0.22; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          90%  { left: 87.03%; top: 107.70%; opacity: 0.12; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          95%  { left: 85.43%; top: 108.39%; opacity: 0.05; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          100% { left: 84.00%; top: 109.00%; opacity: 0.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
         }
         @keyframes energyBarListenRing {
-          0%   { opacity: 0; }
-          14%  { opacity: 0.96; }
-          66%  { opacity: 0.92; }
-          86%  { opacity: 0.45; }
-          100% { opacity: 0; }
+          0%   { opacity: 0.00; }
+          10%  { opacity: 0.72; }
+          20%  { opacity: 0.96; }
+          55%  { opacity: 0.94; }
+          70%  { opacity: 0.72; }
+          85%  { opacity: 0.30; }
+          100% { opacity: 0.00; }
         }
         @keyframes energyBarListenRingUtility {
-          0%   { opacity: 0; }
-          14%  { opacity: 0.92; }
-          66%  { opacity: 0.86; }
-          86%  { opacity: 0.4; }
-          100% { opacity: 0; }
+          0%   { opacity: 0.00; }
+          10%  { opacity: 0.68; }
+          20%  { opacity: 0.92; }
+          55%  { opacity: 0.88; }
+          70%  { opacity: 0.66; }
+          85%  { opacity: 0.26; }
+          100% { opacity: 0.00; }
         }
         @keyframes energyBarListenHalo {
-          0%   { opacity: 0; }
-          14%  { opacity: 0.8; }
-          66%  { opacity: 0.72; }
-          86%  { opacity: 0.34; }
-          100% { opacity: 0; }
+          0%   { opacity: 0.00; }
+          10%  { opacity: 0.58; }
+          20%  { opacity: 0.80; }
+          55%  { opacity: 0.76; }
+          70%  { opacity: 0.56; }
+          85%  { opacity: 0.22; }
+          100% { opacity: 0.00; }
         }
         @keyframes energyBarListenHaloUtility {
-          0%   { opacity: 0; }
-          14%  { opacity: 0.68; }
-          66%  { opacity: 0.6; }
-          86%  { opacity: 0.28; }
-          100% { opacity: 0; }
+          0%   { opacity: 0.00; }
+          10%  { opacity: 0.48; }
+          20%  { opacity: 0.68; }
+          55%  { opacity: 0.64; }
+          70%  { opacity: 0.46; }
+          85%  { opacity: 0.18; }
+          100% { opacity: 0.00; }
         }
         @keyframes sweep {
           0%   { transform: translateX(-100%); }
