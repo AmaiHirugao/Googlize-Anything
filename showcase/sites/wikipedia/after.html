@@ -3,276 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0FBC5F" />
-  <title>AETHER-8 Modular — KINETIK LABS Browser Synth</title>
+  <title>Wikipedia — フリー百科事典（UI Demo）</title>
   <style>
-    :root {
-      --brand-color: #0FBC5F;
-      --bg: #0c0f0e;
-      --panel: #141918;
-      --panel-2: #1b2220;
-      --border: #27312e;
-      --text: #e9f2ee;
-      --muted: #8ea39b;
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      background: #ffffff;
+      color: #202122;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
     }
-    .topbar {
+    a { color: #3366cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header.wiki-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--border);
-      background: #101413;
+      gap: 16px;
+      padding: 10px 24px;
+      background: #ffffff;
+      border-bottom: 1px solid #a2a9b1;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
     }
     .brand-title {
+      font-family: 'Linux Libertine', Georgia, 'Hiragino Mincho ProN', serif;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: #202122;
+      line-height: 1.1;
     }
     .brand-sub {
       font-size: 11px;
-      color: var(--muted);
+      color: #54595d;
     }
-    .transport {
+    .prompt-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-    }
-    .pill {
-      padding: 6px 12px;
-      border-radius: 6px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .pill.active {
-      border-color: var(--brand-color);
-      color: var(--brand-color);
-    }
-    .studio-grid {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 24px 28px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 18px;
-    }
-    .rack-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 18px;
-    }
-    .rack-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .rack-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .live-badge {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(15, 188, 95, 0.14);
-      color: #5ee69c;
-      font-family: ui-monospace, monospace;
-    }
-    #oscilloscope-canvas {
-      width: 100%;
-      height: 170px;
-      display: block;
-      background: #070a09;
-      border: 1px solid #20312a;
-      border-radius: 10px;
-    }
-    .sequencer {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 8px;
-    }
-    .step-pad {
-      height: 54px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .step-pad.on {
-      background: rgba(15, 188, 95, 0.18);
-      border-color: var(--brand-color);
-      color: #c8ffe1;
-    }
-    .step-pad.playing {
-      box-shadow: 0 0 0 2px #0FBC5F;
-    }
-    .knobs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .knob-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-    }
-    .knob-dial {
-      width: 46px;
-      height: 46px;
-      margin: 0 auto 8px;
-      border-radius: 50%;
-      border: 3px solid #2c3c36;
-      border-top-color: var(--brand-color);
-      border-right-color: var(--brand-color);
-      transform: rotate(25deg);
-    }
-    .knob-label { font-size: 11px; color: var(--muted); }
-    .knob-val { font-size: 13px; font-weight: 700; font-family: ui-monospace, monospace; margin-top: 2px; }
-    .preset-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .preset-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      font-size: 13px;
-    }
-    .preset-tag {
-      font-size: 11px;
-      color: var(--muted);
-      font-family: ui-monospace, monospace;
-    }
-    .ai-rack {
-      grid-column: 1 / -1;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 18px 20px;
-    }
-    .ai-prompt-bar {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      padding: 10px 14px;
-      background: #0d1211;
-      border: 1px solid #2a3733;
-      border-radius: 4px;
-    }
-    .ai-prompt-bar input {
+      gap: 6px;
       flex: 1;
-      background: transparent;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid #a2a9b1;
+      border-radius: 2px;
+      padding: 3px 4px 3px 10px;
+    }
+    .prompt-bar input {
+      flex: 1;
       border: none;
       outline: none;
-      color: var(--text);
-      font-size: 14px;
+      background: transparent;
+      font-size: 13.5px;
+      color: #202122;
+      min-width: 0;
     }
-    .ai-prompt-bar button {
-      padding: 9px 18px;
-      border-radius: 3px;
-      border: none;
-      background: var(--brand-color);
-      color: #06170d;
-      font-weight: 700;
+    .btn-primary {
+      background: #3366cc;
+      color: #ffffff;
+      border: 1px solid #3366cc;
+      border-radius: 2px;
+      padding: 6px 14px;
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .ai-status-row {
-      margin-top: 12px;
+    .btn-secondary {
+      background: #f8f9fa;
+      color: #202122;
+      border: 1px solid #a2a9b1;
+      border-radius: 2px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav.header-nav {
       display: flex;
       align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+    nav.header-nav a {
+      color: #3366cc;
+      padding: 4px 6px;
+    }
+
+    .wiki-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      padding: 20px 24px 36px;
+    }
+    aside.sidebar {
+      background: #f8f9fa;
+      border: 1px solid #eaecf0;
+      padding: 14px;
+      align-self: start;
+    }
+    .side-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #54595d;
+      border-bottom: 1px solid #eaecf0;
+      padding-bottom: 5px;
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+    .nav-item {
+      display: block;
+      padding: 5px 8px;
+      font-size: 13px;
+      color: #3366cc;
+      border-radius: 2px;
+    }
+    .nav-item.active {
+      background: #eaf3ff;
+      color: #202122;
+      font-weight: 700;
+    }
+
+    main.wiki-main {
+      min-width: 0;
+    }
+    .page-tabs {
+      display: flex;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .ai-loading {
-      display: inline-flex;
       align-items: center;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
       gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
     }
-    .ai-reply {
-      font-family: ui-monospace, monospace;
-      color: #8ee8b5;
+    .tab-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
       font-size: 12px;
+      background: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      color: #202122;
+      border-radius: 2px;
     }
-    @media (max-width: 780px) {
-      .studio-grid { grid-template-columns: 1fr; }
+    .article-title {
+      font-family: 'Linux Libertine', Georgia, 'Hiragino Mincho ProN', serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0 0 4px;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 6px;
+      color: #000000;
+    }
+    .article-tagline {
+      font-size: 12px;
+      color: #54595d;
+      margin: 0 0 16px;
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 20px;
+      align-items: start;
+    }
+    .lead-card {
+      background: #ffffff;
+      border: 1px solid #c8ccd1;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .lead-card p {
+      margin: 0 0 10px;
+    }
+    .lead-card p:last-child { margin-bottom: 0; }
+
+    .section-h2 {
+      font-family: 'Linux Libertine', Georgia, 'Hiragino Mincho ProN', serif;
+      font-size: 20px;
+      font-weight: 500;
+      border-bottom: 1px solid #c8ccd1;
+      padding-bottom: 4px;
+      margin: 18px 0 12px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .topic-card {
+      background: #f8f9fa;
+      border: 1px solid #c8ccd1;
+      display: flex;
+      flex-direction: column;
+    }
+    .topic-thumb {
+      height: 112px;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .thumb-blue {
+      background: linear-gradient(135deg, #1d3f85 0%, #3366cc 55%, #6699ee 100%);
+    }
+    .thumb-teal {
+      background: linear-gradient(135deg, #145369 0%, #2a7f9e 58%, #6cb4c8 100%);
+    }
+    .topic-body {
+      padding: 12px 14px;
+    }
+    .topic-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 5px;
+      color: #202122;
+    }
+    .topic-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: #54595d;
+    }
+
+    .infobox-card {
+      background: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+    .infobox-title {
+      background: #eaf3ff;
+      color: #202122;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 8px;
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+    table.info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.info-table th {
+      text-align: left;
+      color: #54595d;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-bottom: 1px solid #eaecf0;
+      width: 42%;
+    }
+    table.info-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid #eaecf0;
+      color: #202122;
+    }
+
+    footer.demo-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px 28px;
+      border-top: 1px solid #eaecf0;
+      font-size: 11.5px;
+      color: #72777d;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
   </style>
 <style data-googlize-managed="true">
 /* Googlize AI-Era Design System Layer (managed — Neutral Minimalism) */
 :root {
-  --googlize-primary: #0FBC5F;
-  --googlize-shift: #28F5D3;
-  --googlize-glow: #65D5F6;
-  --googlize-spark: #1AB0F9;
-  --googlize-on-primary: #111318;
-  --googlize-bg: #131314;
-  --googlize-surface: #1C1C1E;
-  --googlize-surface-muted: #262629;
-  --googlize-surface-elevated: #1C1C1E;
-  --googlize-border: #323236;
-  --googlize-text-primary: #F4F4F5;
-  --googlize-text-secondary: #A1A1AA;
+  --googlize-primary: #3366CC;
+  --googlize-shift: #4F57EE;
+  --googlize-glow: #A288F2;
+  --googlize-spark: #8241F1;
+  --googlize-on-primary: #FFFFFF;
+  --googlize-bg: #FFFFFF;
+  --googlize-surface: #F7F7F8;
+  --googlize-surface-muted: #EFEFF1;
+  --googlize-surface-elevated: #FFFFFF;
+  --googlize-border: #E2E2E6;
+  --googlize-text-primary: #18181B;
+  --googlize-text-secondary: #52525B;
   --googlize-radius-xs: 8px;
   --googlize-radius-sm: 10px;
   --googlize-radius-md: 16px;
   --googlize-radius-lg: 24px;
   --googlize-radius-pill: 9999px;
   --googlize-font-sans: 'Google Sans Flex', 'Google Sans', 'Plus Jakarta Sans', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
-  --googlize-mode: dialogue;
-  --googlize-hairline: rgba(255, 255, 255, 0.1);
-  --googlize-control-border: rgba(255, 255, 255, 0.14);
-  --googlize-secondary-bg: #262629;
-  --googlize-secondary-hover: #323236;
-  --googlize-neutral-active: #2A2A2E;
-  --googlize-selected-bg: #F4F4F5;
-  --googlize-selected-text: #131314;
-  --googlize-elevation: 0 1px 4px rgba(0, 0, 0, 0.24);
+  --googlize-mode: utility;
+  --googlize-hairline: rgba(24, 24, 27, 0.1);
+  --googlize-control-border: rgba(24, 24, 27, 0.14);
+  --googlize-secondary-bg: #FFFFFF;
+  --googlize-secondary-hover: #F2F2F4;
+  --googlize-neutral-active: #EFEFF1;
+  --googlize-selected-bg: #18181B;
+  --googlize-selected-text: #FFFFFF;
+  --googlize-elevation: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 /* 1. Typography & Muted Grayscale Canvas (Radical Simplicity) */
@@ -355,7 +408,7 @@ html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$
   border-radius: 0 !important;
 }
 html[data-googlize-theme="true"] :is(.hud-panel, .tactical-panel, .voice-assistant) {
-  background: rgba(28, 28, 30, 0.8) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
   border: 1px solid var(--googlize-hairline) !important;
   border-radius: var(--googlize-radius-md) !important;
   backdrop-filter: blur(18px) saturate(1.25) !important;
@@ -444,7 +497,7 @@ html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i
   68%  { opacity: 0.22; }
   100% { transform: translateX(120%); opacity: 0; }
 }
-html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]) {
+html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):not([class*="tagline" i]):not([class*="stage" i]) {
   border-radius: var(--googlize-radius-xs) !important;
   background: var(--googlize-secondary-bg) !important;
   border: 1px solid var(--googlize-control-border) !important;
@@ -453,15 +506,15 @@ html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="b
   font-weight: 500 !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i], .pill) {
+html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
   cursor: pointer;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i], .pill):hover {
+html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):hover {
   background: var(--googlize-secondary-hover) !important;
   color: var(--googlize-text-primary) !important;
   border-color: var(--googlize-control-border) !important;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.active, .live-badge) {
+html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.active, .live-badge):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
   border-radius: var(--googlize-radius-xs) !important;
   background: var(--googlize-selected-bg) !important;
   color: var(--googlize-selected-text) !important;
@@ -511,12 +564,14 @@ energy-bar[data-googlize-managed="true"] {
   flex: 1 1 auto;
   min-width: 0;
   overflow: visible;
-  --e-surface: #202124;
+  --e-surface: #FFFFFF;
   --e-border: var(--googlize-control-border);
   --e-radius: var(--googlize-radius-pill);
-  --e-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --e-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
+  width: 100% !important;
+  max-width: 100% !important;
   background: transparent !important;
   border: none !important;
   border-radius: var(--googlize-radius-pill) !important;
@@ -538,126 +593,130 @@ energy-bar[data-googlize-managed="true"] :is(input, textarea) {
 </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="wiki-header" role="banner">
     <div class="brand">
-      <svg id="kinetik-brand-logo" viewBox="0 0 64 64" width="38" height="38" aria-label="KINETIK LABS Logo" data-googlize-managed="true" data-googlize-key-color="#0FBC5F">
+      <!-- オリジナル幾何学オープン百科事典エンブレム（#3366CC アンカー） -->
+      <svg id="wiki-brand-logo" width="38" height="38" viewBox="0 0 40 40" aria-label="Open Encyclopedia Emblem" data-googlize-managed="true" data-googlize-key-color="#3366CC">
 <defs data-googlize-managed="true">
   <linearGradient id="googlize-svg-1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#0FBC5F" />
-    <stop offset="68%" stop-color="#0FBC5F" />
-    <stop offset="86%" stop-color="#28F5D3" />
-    <stop offset="100%" stop-color="#65D5F6" />
+    <stop offset="0%" stop-color="#3366CC" />
+    <stop offset="68%" stop-color="#3366CC" />
+    <stop offset="86%" stop-color="#4F57EE" />
+    <stop offset="100%" stop-color="#A288F2" />
   </linearGradient>
   <radialGradient id="googlize-svg-1-bloom" cx="78%" cy="22%" r="60%">
-    <stop offset="0%" stop-color="#1AB0F9" stop-opacity="0.42" />
-    <stop offset="100%" stop-color="#65D5F6" stop-opacity="0" />
+    <stop offset="0%" stop-color="#8241F1" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#A288F2" stop-opacity="0" />
   </radialGradient>
 </defs>
-        <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#googlize-svg-1-grad)" />
-        <path d="M18 40 L26 20 L34 36 L40 24 L46 40" stroke="#08140d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <circle cx="20" cy="20" r="18" fill="url(#googlize-svg-1-grad)" />
+        <ellipse cx="20" cy="20" rx="8.5" ry="17" fill="none" stroke="#ffffff" stroke-width="2" />
+        <line x1="3.5" y1="15" x2="36.5" y2="15" stroke="#ffffff" stroke-width="1.8" />
+        <line x1="3.5" y1="25" x2="36.5" y2="25" stroke="#ffffff" stroke-width="1.8" />
+        <path d="M12 13 L16.2 26.5 L20 17.5 L23.8 26.5 L28 13" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
       <div>
-        <div class="brand-title">KINETIK LABS // AETHER-8</div>
-        <div class="brand-sub">Polyphonic Web Modular Synthesizer</div>
+        <div class="brand-title">Wikipedia</div>
+        <div class="brand-sub">フリー百科事典 — UI Redesign Demo</div>
       </div>
     </div>
-    <div class="transport">
-      <span class="pill active">● REC READY</span>
-      <span class="pill">124.0 BPM</span>
-      <span class="pill">48kHz / 32-bit</span>
-    </div>
+
+    <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#3366CC" data-googlize-converge="responding">
+<form class="prompt-bar" onsubmit="return false;" aria-label="百科事典を検索または要約">
+      <input type="text" placeholder="記事を検索・要約を質問（例: デザインシステムの歴史と原則）" />
+      <button type="submit" class="btn-primary">検索</button>
+    </form>
+</energy-bar>
+
+    <nav class="header-nav" role="navigation">
+      <a href="#featured">秀逸な記事</a>
+      <a href="#portal">ポータル</a>
+      <a href="#edit">編集履歴</a>
+      <button type="button" class="btn-secondary">ログイン</button>
+    </nav>
   </header>
 
-  <main class="studio-grid">
-    <section class="rack-card">
-      <div class="rack-header">
-        <span class="rack-title">OSC-A / Dual Wavetable Oscilloscope</span>
-        <span class="live-badge">60 FPS CANVAS ENGINE</span>
+  <div class="wiki-shell">
+    <aside class="sidebar">
+      <h3 class="side-heading">目次</h3>
+      <div class="side-nav">
+        <a class="nav-item active" href="#lead" aria-current="page">概要</a>
+        <a class="nav-item" href="#history">設計思想の変遷</a>
+        <a class="nav-item" href="#featured">関連する注目記事</a>
+        <a class="nav-item" href="#references">出典とライセンス</a>
       </div>
-      <canvas id="oscilloscope-canvas" width="640" height="170"></canvas>
-      <div class="sequencer" id="step-sequencer">
-        <div class="step-pad on"><span>01</span><strong>C4</strong></div>
-        <div class="step-pad"><span>02</span><strong>—</strong></div>
-        <div class="step-pad on"><span>03</span><strong>G4</strong></div>
-        <div class="step-pad on"><span>04</span><strong>A#4</strong></div>
-        <div class="step-pad"><span>05</span><strong>—</strong></div>
-        <div class="step-pad on"><span>06</span><strong>F4</strong></div>
-        <div class="step-pad"><span>07</span><strong>—</strong></div>
-        <div class="step-pad on"><span>08</span><strong>D5</strong></div>
+      <h3 class="side-heading">言語</h3>
+      <div class="side-nav">
+        <a class="nav-item" href="#ja">日本語</a>
+        <a class="nav-item" href="#en">English</a>
+        <a class="nav-item" href="#de">Deutsch</a>
       </div>
-    </section>
+    </aside>
 
-    <section class="rack-card">
-      <div class="rack-header">
-        <span class="rack-title">Filter &amp; Modulation Matrix</span>
-        <span class="preset-tag">PATCH #042</span>
-      </div>
-      <div class="knobs">
-        <div class="knob-box">
-          <div class="knob-dial"></div>
-          <div class="knob-label">CUTOFF</div>
-          <div class="knob-val">2.48 kHz</div>
+    <main class="wiki-main">
+      <div class="page-tabs">
+        <div class="tab-group">
+          <span class="chip">本文</span>
+          <span class="chip">ノート</span>
+          <span class="chip">閲覧</span>
+          <span class="chip">ソースを編集</span>
         </div>
-        <div class="knob-box">
-          <div class="knob-dial" style="transform: rotate(110deg);"></div>
-          <div class="knob-label">RESONANCE</div>
-          <div class="knob-val">42%</div>
-        </div>
-        <div class="knob-box">
-          <div class="knob-dial" style="transform: rotate(-35deg);"></div>
-          <div class="knob-label">SHIMMER</div>
-          <div class="knob-val">68%</div>
+        <div class="tab-group">
+          <button type="button" class="btn-secondary">PDF 書き出し</button>
         </div>
       </div>
-      <div class="preset-list">
-        <div class="preset-item"><span>Tokyo Midnight Pad</span><span class="preset-tag">ANALOG</span></div>
-        <div class="preset-item"><span>Sub-Bass Horizon</span><span class="preset-tag">FM-2OP</span></div>
-        <div class="preset-item"><span>Glass Harp Pluck</span><span class="preset-tag">WAVETABLE</span></div>
-      </div>
-    </section>
 
-    <section class="ai-rack">
-      <div class="rack-header">
-        <span class="rack-title">AI Sound Patch Designer</span>
-        <span class="preset-tag">ENTER で音色パッチを自動生成</span>
-      </div>
-      <energy-bar data-googlize-managed="true" state="idle" mode="dialogue" key-color="#0FBC5F" data-googlize-converge="responding">
-<form id="ai-sound-prompt" class="ai-prompt-bar">
-        <input type="text" name="prompt" placeholder="例: 80年代の温かみのあるアナログパッドに少しテープ揺らぎを加えて..." />
-        <button type="submit">Patch 生成</button>
-      </form>
-</energy-bar>
-      <div class="ai-status-row">
-        <div id="patch-loader" class="ai-loading" data-googlize-managed="true"><energy-pulse data-googlize-managed="true" state="idle" key-color="#0FBC5F" size="24" data-googlize-converge="responding"></energy-pulse>パッチ解析待機中</div>
-        <div id="patch-reply" class="ai-reply">Ready: OSC-A Saw + LPF 2.4kHz + Tape Chorus</div>
-      </div>
-    </section>
-  </main>
+      <h1 class="article-title">デザインシステム</h1>
+      <p class="article-tagline">出典: フリー百科事典『ウィキペディア（Wikipedia）』レイアウト再現デモ</p>
 
-  <script src="./engine.js"></script>
-  <script>
-    (function () {
-      // プロンプト送信シミュレーション（Googlize 後は energy-bar の thinking -> responding 収束が連動）
-      const form = document.getElementById('ai-sound-prompt');
-      const reply = document.getElementById('patch-reply');
-      const loader = document.getElementById('patch-loader');
-      if (form) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const bar = form.closest('energy-bar');
-          const pulse = loader && loader.querySelector('energy-pulse');
-          const q = form.querySelector('input').value.trim() || 'Warm 80s Tape Pad';
-          if (reply) reply.textContent = `Synthesizing "${q}"...`;
-          if (pulse) pulse.dispatchEvent(new CustomEvent('googlize:start'));
-          setTimeout(() => {
-            if (reply) reply.textContent = `Applied: "${q}" → OSC Detune +14ct / LPF 1.9kHz / Shimmer 74%`;
-            if (bar) bar.dispatchEvent(new CustomEvent('googlize:complete'));
-            if (pulse) pulse.dispatchEvent(new CustomEvent('googlize:complete'));
-          }, 1400);
-        });
-      }
-    })();
-  </script>
+      <div class="article-layout">
+        <div>
+          <article class="lead-card" id="lead">
+            <p>
+              <strong>デザインシステム</strong>（Design System）とは、デジタル製品やウェブサイト群において一貫したユーザー体験を提供するために定義される、デザイン原則・色トークン・タイポグラフィ・再利用可能な UI コンポーネントおよびガイドラインの総称である。
+            </p>
+            <p>
+              従来の静的なスタイルガイドとは異なり、現代のデザインシステムはコードベースやアクセシビリティ基準（WCAG AA 以上のコントラスト比、<code>prefers-reduced-motion</code> 対応）と密接に統合され、コンテンツの可読性を最優先とする静謐なサーフェス階層を重視する。
+            </p>
+          </article>
+
+          <h2 class="section-h2" id="featured">関連する注目記事</h2>
+          <div class="featured-grid">
+            <article class="topic-card">
+              <div class="topic-thumb thumb-blue">TYPOGRAPHY &amp; READABILITY</div>
+              <div class="topic-body">
+                <h3 class="topic-title">アクセシブルなタイポグラフィ</h3>
+                <p class="topic-desc">可変フォントと十分な行間、等幅数字（tabular-nums）を用いて長文とデータ表の判読性を両立する設計手法。</p>
+              </div>
+            </article>
+            <article class="topic-card">
+              <div class="topic-thumb thumb-teal">COLOR TOKENS &amp; CONTRAST</div>
+              <div class="topic-body">
+                <h3 class="topic-title">ヒューシフトとセマンティック配色</h3>
+                <p class="topic-desc">ブランド固有のキーカラーを保持しつつ、明度変化に応じて色相を微調整することで濁りのない発光表現を作る技術。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="infobox-card">
+          <div class="infobox-title">デザインシステム概要</div>
+          <table class="info-table">
+            <tr><th>分類</th><td>ヒューマンインターフェース</td></tr>
+            <tr><th>主な構成要素</th><td>トークン / コンポーネント / 規約</td></tr>
+            <tr><th>推奨コントラスト</th><td>4.5:1 以上（WCAG AA）</td></tr>
+            <tr><th>配布形式</th><td>CSS 変数 / Web Components</td></tr>
+            <tr><th>記事ライセンス</th><td>CC BY-SA 4.0（デモ用要約）</td></tr>
+          </table>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer class="demo-footer">
+    <span>非公式 UI 変換デモンストレーション（Googlize-Anything Showcase）— Wikimedia Foundation とは提携していません。</span>
+    <span>Layout inspired by MediaWiki open-source skin (GPLv2+ / CC BY-SA 4.0 concept)</span>
+  </footer>
 <script data-googlize-managed="true">
 (function(){/**
  * Google AI-Era Energy UI Module (google-energy-ui.js)
@@ -1663,9 +1722,9 @@ registerEnergyUI();
       const els = Array.from(document.querySelectorAll('energy-bar, energy-pulse, energy-orb'));
       if (els.length === 0) return;
       els.forEach((el) => el.setAttribute('state', 'listening'));
-      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'thinking')), 900);
-      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'responding')), 2200);
-      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'idle')), 3200);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'thinking')), 1850);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'responding')), 3650);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'idle')), 4350);
     }
   });
 })();

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wikipedia — フリー百科事典（UI Demo）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #202122;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    a { color: #3366cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header.wiki-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 24px;
+      background: #ffffff;
+      border-bottom: 1px solid #a2a9b1;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Linux Libertine', Georgia, 'Hiragino Mincho ProN', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #202122;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #54595d;
+    }
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid #a2a9b1;
+      border-radius: 2px;
+      padding: 3px 4px 3px 10px;
+    }
+    .prompt-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13.5px;
+      color: #202122;
+      min-width: 0;
+    }
+    .btn-primary {
+      background: #3366cc;
+      color: #ffffff;
+      border: 1px solid #3366cc;
+      border-radius: 2px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #f8f9fa;
+      color: #202122;
+      border: 1px solid #a2a9b1;
+      border-radius: 2px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav.header-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+    nav.header-nav a {
+      color: #3366cc;
+      padding: 4px 6px;
+    }
+
+    .wiki-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      padding: 20px 24px 36px;
+    }
+    aside.sidebar {
+      background: #f8f9fa;
+      border: 1px solid #eaecf0;
+      padding: 14px;
+      align-self: start;
+    }
+    .side-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #54595d;
+      border-bottom: 1px solid #eaecf0;
+      padding-bottom: 5px;
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+    .nav-item {
+      display: block;
+      padding: 5px 8px;
+      font-size: 13px;
+      color: #3366cc;
+      border-radius: 2px;
+    }
+    .nav-item.active {
+      background: #eaf3ff;
+      color: #202122;
+      font-weight: 700;
+    }
+
+    main.wiki-main {
+      min-width: 0;
+    }
+    .page-tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 12px;
+      background: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      color: #202122;
+      border-radius: 2px;
+    }
+    .article-title {
+      font-family: 'Linux Libertine', Georgia, 'Hiragino Mincho ProN', serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin: 0 0 4px;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 6px;
+      color: #000000;
+    }
+    .article-tagline {
+      font-size: 12px;
+      color: #54595d;
+      margin: 0 0 16px;
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 20px;
+      align-items: start;
+    }
+    .lead-card {
+      background: #ffffff;
+      border: 1px solid #c8ccd1;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .lead-card p {
+      margin: 0 0 10px;
+    }
+    .lead-card p:last-child { margin-bottom: 0; }
+
+    .section-h2 {
+      font-family: 'Linux Libertine', Georgia, 'Hiragino Mincho ProN', serif;
+      font-size: 20px;
+      font-weight: 500;
+      border-bottom: 1px solid #c8ccd1;
+      padding-bottom: 4px;
+      margin: 18px 0 12px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .topic-card {
+      background: #f8f9fa;
+      border: 1px solid #c8ccd1;
+      display: flex;
+      flex-direction: column;
+    }
+    .topic-thumb {
+      height: 112px;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .thumb-blue {
+      background: linear-gradient(135deg, #1d3f85 0%, #3366cc 55%, #6699ee 100%);
+    }
+    .thumb-teal {
+      background: linear-gradient(135deg, #145369 0%, #2a7f9e 58%, #6cb4c8 100%);
+    }
+    .topic-body {
+      padding: 12px 14px;
+    }
+    .topic-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 5px;
+      color: #202122;
+    }
+    .topic-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: #54595d;
+    }
+
+    .infobox-card {
+      background: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+    .infobox-title {
+      background: #eaf3ff;
+      color: #202122;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 8px;
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+    table.info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.info-table th {
+      text-align: left;
+      color: #54595d;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-bottom: 1px solid #eaecf0;
+      width: 42%;
+    }
+    table.info-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid #eaecf0;
+      color: #202122;
+    }
+
+    footer.demo-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px 28px;
+      border-top: 1px solid #eaecf0;
+      font-size: 11.5px;
+      color: #72777d;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="wiki-header" role="banner">
+    <div class="brand">
+      <!-- オリジナル幾何学オープン百科事典エンブレム（#3366CC アンカー） -->
+      <svg id="wiki-brand-logo" width="38" height="38" viewBox="0 0 40 40" aria-label="Open Encyclopedia Emblem">
+        <circle cx="20" cy="20" r="18" fill="#3366CC" />
+        <ellipse cx="20" cy="20" rx="8.5" ry="17" fill="none" stroke="#ffffff" stroke-width="2" />
+        <line x1="3.5" y1="15" x2="36.5" y2="15" stroke="#ffffff" stroke-width="1.8" />
+        <line x1="3.5" y1="25" x2="36.5" y2="25" stroke="#ffffff" stroke-width="1.8" />
+        <path d="M12 13 L16.2 26.5 L20 17.5 L23.8 26.5 L28 13" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div>
+        <div class="brand-title">Wikipedia</div>
+        <div class="brand-sub">フリー百科事典 — UI Redesign Demo</div>
+      </div>
+    </div>
+
+    <form class="prompt-bar" onsubmit="return false;" aria-label="百科事典を検索または要約">
+      <input type="text" placeholder="記事を検索・要約を質問（例: デザインシステムの歴史と原則）" />
+      <button type="submit" class="btn-primary">検索</button>
+    </form>
+
+    <nav class="header-nav" role="navigation">
+      <a href="#featured">秀逸な記事</a>
+      <a href="#portal">ポータル</a>
+      <a href="#edit">編集履歴</a>
+      <button type="button" class="btn-secondary">ログイン</button>
+    </nav>
+  </header>
+
+  <div class="wiki-shell">
+    <aside class="sidebar">
+      <h3 class="side-heading">目次</h3>
+      <div class="side-nav">
+        <a class="nav-item active" href="#lead" aria-current="page">概要</a>
+        <a class="nav-item" href="#history">設計思想の変遷</a>
+        <a class="nav-item" href="#featured">関連する注目記事</a>
+        <a class="nav-item" href="#references">出典とライセンス</a>
+      </div>
+      <h3 class="side-heading">言語</h3>
+      <div class="side-nav">
+        <a class="nav-item" href="#ja">日本語</a>
+        <a class="nav-item" href="#en">English</a>
+        <a class="nav-item" href="#de">Deutsch</a>
+      </div>
+    </aside>
+
+    <main class="wiki-main">
+      <div class="page-tabs">
+        <div class="tab-group">
+          <span class="chip">本文</span>
+          <span class="chip">ノート</span>
+          <span class="chip">閲覧</span>
+          <span class="chip">ソースを編集</span>
+        </div>
+        <div class="tab-group">
+          <button type="button" class="btn-secondary">PDF 書き出し</button>
+        </div>
+      </div>
+
+      <h1 class="article-title">デザインシステム</h1>
+      <p class="article-tagline">出典: フリー百科事典『ウィキペディア（Wikipedia）』レイアウト再現デモ</p>
+
+      <div class="article-layout">
+        <div>
+          <article class="lead-card" id="lead">
+            <p>
+              <strong>デザインシステム</strong>（Design System）とは、デジタル製品やウェブサイト群において一貫したユーザー体験を提供するために定義される、デザイン原則・色トークン・タイポグラフィ・再利用可能な UI コンポーネントおよびガイドラインの総称である。
+            </p>
+            <p>
+              従来の静的なスタイルガイドとは異なり、現代のデザインシステムはコードベースやアクセシビリティ基準（WCAG AA 以上のコントラスト比、<code>prefers-reduced-motion</code> 対応）と密接に統合され、コンテンツの可読性を最優先とする静謐なサーフェス階層を重視する。
+            </p>
+          </article>
+
+          <h2 class="section-h2" id="featured">関連する注目記事</h2>
+          <div class="featured-grid">
+            <article class="topic-card">
+              <div class="topic-thumb thumb-blue">TYPOGRAPHY &amp; READABILITY</div>
+              <div class="topic-body">
+                <h3 class="topic-title">アクセシブルなタイポグラフィ</h3>
+                <p class="topic-desc">可変フォントと十分な行間、等幅数字（tabular-nums）を用いて長文とデータ表の判読性を両立する設計手法。</p>
+              </div>
+            </article>
+            <article class="topic-card">
+              <div class="topic-thumb thumb-teal">COLOR TOKENS &amp; CONTRAST</div>
+              <div class="topic-body">
+                <h3 class="topic-title">ヒューシフトとセマンティック配色</h3>
+                <p class="topic-desc">ブランド固有のキーカラーを保持しつつ、明度変化に応じて色相を微調整することで濁りのない発光表現を作る技術。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="infobox-card">
+          <div class="infobox-title">デザインシステム概要</div>
+          <table class="info-table">
+            <tr><th>分類</th><td>ヒューマンインターフェース</td></tr>
+            <tr><th>主な構成要素</th><td>トークン / コンポーネント / 規約</td></tr>
+            <tr><th>推奨コントラスト</th><td>4.5:1 以上（WCAG AA）</td></tr>
+            <tr><th>配布形式</th><td>CSS 変数 / Web Components</td></tr>
+            <tr><th>記事ライセンス</th><td>CC BY-SA 4.0（デモ用要約）</td></tr>
+          </table>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer class="demo-footer">
+    <span>非公式 UI 変換デモンストレーション（Googlize-Anything Showcase）— Wikimedia Foundation とは提携していません。</span>
+    <span>Layout inspired by MediaWiki open-source skin (GPLv2+ / CC BY-SA 4.0 concept)</span>
+  </footer>
+</body>
+</html>

@@ -140,14 +140,14 @@ const verified = await plugin.invokeTool('googlize_verify', {
 
 ## プロモーション・インタラクティブショーケース（`showcase/`）
 
-全く異なる 4 業種・テーマ・ブランドカラーの本格的なダミーサイトに対して、本物の `@googlize/core` パイプラインを適用した **Before / After 比較ショーケース** を同梱しています。
+誰もが知るオープンプロジェクト・パブリックドメイン系の 4 サイト（非公式レイアウト再構成デモ・独自幾何学アイコン・権利者非提携の免責表記付き）に対して、本物の `@googlize/core` パイプラインを適用した **Before / After 比較ショーケース** を同梱しています。
 
 - **入口 HTML**: `showcase/index.html`（ローカル直開き／HTTP サーバー両対応）
 - **収録 4 サイト**:
-  1. `showcase/sites/aether-synth/` — 音楽制作 DAW / Web シンセサイザー（エメラルド `#0FBC5F`、60fps オシロスコープ `<canvas>` 除外保護）
-  2. `showcase/sites/kurokawa-roastery/` — スペシャルティコーヒー焙煎所 EC（クリムゾン `#E52E38`、ライトテーマ）
-  3. `showcase/sites/solaris-finance/` — 資産管理フィンテック SaaS ダッシュボード（ロイヤルブルー `#2B7FFF`、3 コンポーネント統合）
-  4. `showcase/sites/starforge-odyssey/` — リアルタイム宇宙開拓ゲーム（ソーラーイエロー `#FFCA0A`、星雲 `<canvas>` ＆ SMIL レーダー除外保護）
+  1. `showcase/sites/wikipedia/` — Wikipedia 調フリー百科事典（ブルー `#3366CC`、ライトテーマ、CC BY-SA / MediaWiki GPL 題材）
+  2. `showcase/sites/hacker-news/` — Hacker News 調開発者ニュース（オレンジ `#FF6600`、ライトテーマ、適応型 `compactNav` 自動適用）
+  3. `showcase/sites/nasa/` — NASA 調宇宙ミッションポータル（レッド `#E63946`、ダーク・濃いヒーロー面直結型、60fps 軌道 `<canvas>` 除外保護、米国連邦パブリックドメイン題材）
+  4. `showcase/sites/nodejs/` — Node.js 調オープンソースランタイム公式（グリーン `#339933`、ライト・方眼紙縦余白 `compactNav` 自動適用、libuv イベントループ `<canvas>` 除外保護、MIT 題材）
 
 ```bash
 # 本物の @googlize/core パイプラインでショーケースを再生成

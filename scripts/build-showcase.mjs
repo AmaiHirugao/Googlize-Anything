@@ -111,9 +111,9 @@ const SHOWCASE_BRIDGE_SCRIPT = `
       const els = Array.from(document.querySelectorAll('energy-bar, energy-pulse, energy-orb'));
       if (els.length === 0) return;
       els.forEach((el) => el.setAttribute('state', 'listening'));
-      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'thinking')), 900);
-      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'responding')), 2200);
-      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'idle')), 3200);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'thinking')), 1850);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'responding')), 3650);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'idle')), 4350);
     }
   });
 })();
@@ -122,62 +122,62 @@ const SHOWCASE_BRIDGE_SCRIPT = `
 
 const SITES = [
   {
-    id: 'aether-synth',
-    title: 'AETHER-8 Modular',
-    category: '音楽制作 DAW / Web シンセサイザー',
-    mode: 'dialogue',
+    id: 'wikipedia',
+    title: 'Wikipedia',
+    category: 'フリー百科事典（CC BY-SA / MediaWiki GPL）',
+    mode: 'utility',
+    colorScheme: 'light',
+    summary:
+      '古典的な枠線とセリフ体で構成された百科事典 UI を、Google AI 時代の無彩色ミニマリズム・16px カード・ピル型サイドバーナビ・等幅インフォボックス表へ刷新。検索バーは普段フラットに佇み、フォーカス時のみ上辺左から右カーブを経て右下へ抜ける連続コメット光が流れます。',
+    highlights: [
+      '白＆無彩色ライトグレーの面階層・16px カード・フルブリード水平サムネイルへ統一刷新',
+      '百科事典ブルー #3366CC をアンカーにロゴ・CTA・リンクを4層ヒューシフト配色へ変換',
+      '待機時は完全無発光、検索フォーカス時に 1.75s の連続加速度スイープで反応し自動退潮',
+    ],
+    extraFiles: [],
+  },
+  {
+    id: 'hacker-news',
+    title: 'Hacker News',
+    category: '開発者ニュースコミュニティ（Y Combinator 調レイアウト）',
+    mode: 'utility',
+    colorScheme: 'light',
+    summary:
+      'オレンジ帯とベージュ背景の超ミニマルな開発者向けリスト UI を、清潔な Google Design System へ劇的に再構築。広い同色縦余白を自動検知して compactNav（縦パディング 6px）を適用し、スロップ感のない引き締まったナビゲーションを実現しています。',
+    highlights: [
+      '広い同色縦余白のヘッダーを自動検知し compactNav（padding: 6px 12px）でピルを圧縮整列',
+      'HN オレンジ #FF6600 をアンカーに、待機時マット単色＋アクション時ワンショット光の CTA へ変換',
+      'リストカード・フィルターチップ・検索ピルを無彩色ニュートラル基調で読みやすく整理',
+    ],
+    extraFiles: [],
+  },
+  {
+    id: 'nasa',
+    title: 'NASA Portal',
+    category: '宇宙ミッションポータル（米国連邦パブリックドメイン題材）',
+    mode: 'utility',
     colorScheme: 'dark',
     summary:
-      '硬質なラック枠線と旧来の角張り UI を、Google AI 時代のミュートなニュートラルスレート面・26px 角丸・ピル型 CTA・ヒューシフト配色へ全面刷新。60fps オシロスコープ <canvas> は完全保護し、AI 音色生成バーは普段静かに佇み、生成時のみほのかに輝いて収束します。',
+      '濃い宇宙ヒーロー面がヘッダーに直結するダークポータル。濃い色面ヒーロー直結時は標準のゆったりしたナビピルを維持しつつ、60fps 軌道シミュレーター <canvas> と engine.js を 1 バイトも改変せず保護したまま、ミッションカード群と探索バーを Google ダーク UI へ刷新します。',
     highlights: [
-      '画面全体を Material 3 トーナル面＋26px 角丸＋ピル型ボタンへ統一刷新',
-      '元色 #0FBC5F を 70% 維持しロゴ・CTA・ノブ・ステップを隣接色相へシフト',
-      'engine.js と <canvas> は変更 0 件、AI 入力欄は待機時無発光・介入時のみほのかに点灯',
+      '濃いヒーロー面直結レイアウトでは標準ナビピルを維持し、カードサムネイルの下端を水平に保持',
+      'ミッションレッド #E63946 のヒューシフト配色＋ニュートラルダーク面（#131314 / #1C1C1E）へ統一',
+      'engine.js と軌道 <canvas> は excluded 保護（変更 0 件）、探索バーはアクション時のみ連続発光',
     ],
     extraFiles: ['engine.js'],
   },
   {
-    id: 'kurokawa-roastery',
-    title: 'KUROKAWA ROASTERY',
-    category: 'スペシャルティコーヒー焙煎所 EC（ライト）',
-    mode: 'dialogue',
+    id: 'nodejs',
+    title: 'Node.js',
+    category: 'オープンソース JS ランタイム（OpenJS Foundation / MIT）',
+    mode: 'utility',
     colorScheme: 'light',
     summary:
-      '明朝体・生成り紙・細線枠のクラシックな焙煎所 EC を、Google Workspace 調の清潔な白＆アイスグレー（#F0F4F9）の面階層・Google Sans 系サンセリフ・ピル型ナビ＆CTA へ一新。クリムゾン #E52E38 はコーラルマゼンタへシフトし、AI バリスタ診断は操作時のみ穏やかに反応します。',
+      '方眼紙グリッドと広い白縦余白を持つ現代の開発者向け公式サイト。方眼紙背景を含む同色縦余白を正しく検知して compactNav を自動適用し、リアルタイム libuv イベントループ <canvas> を保護しながら、ドキュメント検索と機能カードを Google の静かなミニマリズムへ統合します。',
     highlights: [
-      '白＋#F0F4F9 トーナルサーフェス・枠線レスの大きな角丸・サンセリフへ全面刷新',
-      '元色 #E52E38 をアンカーにロゴ・ヒーロー面・ピル型 CTA をコーラルマゼンタへシフト',
-      '待機時はコンテンツ主役（無発光）、診断送信時のみほのかな光が出て回答後すぐ後退',
-    ],
-    extraFiles: [],
-  },
-  {
-    id: 'solaris-finance',
-    title: 'SOLARIS WEALTH',
-    category: '資産管理・ポートフォリオ分析 SaaS',
-    mode: 'dialogue',
-    colorScheme: 'dark',
-    summary:
-      '濃紺ベース＆硬質ボーダーの金融管理画面を、Google Cloud / Gemini 系のニュートラルスレート面・ピル型サイドバーナビ・26px トーナルカード・ヒューシフト資産配分バーへ刷新。AI 検索バーは Search 型ピルとして静かに佇み、分析実行時のみオーブ・パルスと連動します。',
-    highlights: [
-      'サイドバーのピル型アクティブナビ・26px トーナルカード・等幅数値テーブルへ刷新',
-      'ロイヤルブルー #2B7FFF → ペリウィンクルへのヒューシフトをロゴ・CTA・配分バーへ統一',
-      '普段は静かな Search 型ピル、分析開始時のみほのかなシマー＆音声オーブが合図し後退',
-    ],
-    extraFiles: [],
-  },
-  {
-    id: 'starforge-odyssey',
-    title: 'STARFORGE: ODYSSEY IX',
-    category: 'リアルタイム宇宙開拓ブラウザゲーム',
-    mode: 'dialogue',
-    colorScheme: 'dark',
-    summary:
-      'リアルタイム宇宙星雲 <canvas> と回転 SMIL レーダーへの変更を 0 件に保ちつつ、HUD パネル群を Google Glass 風の滑らかな 26px フロスト面・ピル型指令バー・ヒューシフト艦隊エンブレムへ刷新。AI 戦術参謀と副官 ARIA は作戦立案時のみ明瞭に合図し完了で後退します。',
-    highlights: [
-      'HUD パネル・資源バー・作戦ボタンを 26px フロストサーフェス＆ピル形状へ統一刷新',
-      'ソーラーイエロー #FFCA0A → ウォームブラッシュピンクのヒューシフトをエンブレムと CTA へ適用',
-      'engine.js / <canvas> / SMIL レーダー変更 0 件、AI 介入時のみ光り回答後に静かに後退',
+      '方眼紙グリッドの広い白縦余白を自動検知し compactNav を適用（のっぺり感・スロップ防止）',
+      'Node グリーン #339933 をアンカーに六角形アイコン・CTA・検索バーの4層スペクトルを自動導出',
+      'engine.js と libuv イベントループ <canvas> は変更 0 件、ドキュメント検索は連続コメット演出',
     ],
     extraFiles: ['engine.js'],
   },

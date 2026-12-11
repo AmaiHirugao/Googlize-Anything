@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA — Space Missions &amp; Science Portal（UI Demo）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #06080d;
+      color: #f4f6fa;
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    a { color: #93c5fd; text-decoration: none; }
+
+    header.nasa-header {
+      background: #000000;
+      border-bottom: 1px solid #262b36;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+    }
+    nav.nasa-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    nav.nasa-nav a {
+      color: #d6dce8;
+      padding: 6px 8px;
+    }
+    .btn-primary {
+      background: #e63946;
+      color: #ffffff;
+      border: 1px solid #e63946;
+      border-radius: 3px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #141923;
+      color: #e8edf5;
+      border: 1px solid #394254;
+      border-radius: 3px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 濃い宇宙ヒーロー面がヘッダーに直結（標準のゆったりナビが映えるレイアウト） */
+    section.space-hero {
+      background: linear-gradient(125deg, #0b162c 0%, #152647 48%, #2e1222 100%);
+      border-bottom: 1px solid #262b36;
+      padding: 34px 28px;
+    }
+    .hero-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ff6b77;
+      margin: 0 0 8px;
+    }
+    .hero-grid h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.22;
+      color: #ffffff;
+    }
+    .hero-lead {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0d1320;
+      border: 1px solid #39445b;
+      border-radius: 4px;
+      padding: 5px 6px 5px 14px;
+      margin-bottom: 14px;
+    }
+    .prompt-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #f8fafc;
+      font-size: 13.5px;
+      min-width: 0;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .telemetry-card {
+      background: #0b101a;
+      border: 1px solid #283244;
+      padding: 14px;
+    }
+    .telemetry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .live-badge {
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #e63946;
+      color: #ffffff;
+      border-radius: 2px;
+    }
+    #orbital-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #1f2937;
+    }
+
+    main.missions-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 28px 36px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      background: #141923;
+      border: 1px solid #2f3849;
+      color: #cbd5e1;
+      border-radius: 2px;
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    article.mission-card {
+      background: #0f141e;
+      border: 1px solid #252d3d;
+      display: flex;
+      flex-direction: column;
+    }
+    .mission-thumb {
+      height: 122px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-end;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+    .m-thumb-1 { background: linear-gradient(135deg, #1b2845 0%, #5c1a2e 60%, #e63946 100%); }
+    .m-thumb-2 { background: linear-gradient(135deg, #0d253f 0%, #1c5d99 65%, #639fab 100%); }
+    .m-thumb-3 { background: linear-gradient(135deg, #1e152a 0%, #4e2a4f 60%, #9b4d6d 100%); }
+    .mission-body {
+      padding: 14px 16px;
+    }
+    .mission-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .mission-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: #9ca3af;
+    }
+
+    footer.demo-footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 28px 28px;
+      border-top: 1px solid #1f2533;
+      font-size: 11.5px;
+      color: #8b95a7;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="nasa-header" role="banner">
+    <div class="brand">
+      <!-- オリジナル幾何学軌道エンブレム（#E63946 アンカー、公式ロゴ非使用） -->
+      <svg id="nasa-brand-logo" width="34" height="34" viewBox="0 0 36 36" aria-label="Space Mission Emblem">
+        <circle cx="18" cy="18" r="16" fill="#E63946" />
+        <ellipse cx="18" cy="18" rx="13" ry="5.5" transform="rotate(-28 18 18)" fill="none" stroke="#ffffff" stroke-width="2" />
+        <circle cx="18" cy="18" r="4.2" fill="#06080d" />
+        <circle cx="27" cy="12" r="2.3" fill="#ffffff" />
+      </svg>
+      <span>NASA PORTAL</span>
+    </div>
+
+    <nav class="nasa-nav" role="navigation">
+      <a href="#missions">Missions</a>
+      <a href="#humans">Humans in Space</a>
+      <a href="#earth">Earth &amp; Climate</a>
+      <a href="#solar">Solar System</a>
+    </nav>
+
+    <button type="button" class="btn-secondary">Live Telemetry</button>
+  </header>
+
+  <section class="space-hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Public Domain Space Science — UI Demo</p>
+        <h1>月面探査と深宇宙観測のミッションハブ</h1>
+        <p class="hero-lead">リアルタイム軌道シミュレーター（&lt;canvas&gt;）を 1 バイトも改変せず保護したまま、ダーク UI 全体を Google AI 時代のサーフェスへ変換します。</p>
+
+        <form class="prompt-bar" onsubmit="return false;" aria-label="宇宙ミッションデータ検索">
+          <input type="text" placeholder="ミッション・観測データを質問（例: Artemis 軌道計画、太陽観測衛星）" />
+          <button type="submit" class="btn-primary">探索する</button>
+        </form>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary">最新ミッションを見る</button>
+          <button type="button" class="btn-secondary">公開データアーカイブ</button>
+        </div>
+      </div>
+
+      <div class="telemetry-card">
+        <div class="telemetry-head">
+          <span>ORBITAL TRACKER · 60FPS CANVAS (EXCLUDED)</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <canvas id="orbital-canvas" width="420" height="220"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <main class="missions-wrap" id="missions">
+    <div class="section-head">
+      <h2>注目のミッション &amp; 科学レポート</h2>
+      <div class="chip-row">
+        <span class="chip">All Missions</span>
+        <span class="chip">Lunar</span>
+        <span class="chip">Deep Space</span>
+        <span class="chip">Earth Science</span>
+      </div>
+    </div>
+
+    <div class="mission-grid">
+      <article class="mission-card">
+        <div class="mission-thumb m-thumb-1">LUNAR ORBIT · ARTEMIS</div>
+        <div class="mission-body">
+          <h3 class="mission-title">持続的な月面探査と軌道ステーション</h3>
+          <p class="mission-desc">月周回軌道での通信中継と科学実験を支える次世代ミッションアーキテクチャの概要。</p>
+        </div>
+      </article>
+      <article class="mission-card">
+        <div class="mission-thumb m-thumb-2">EARTH OBSERVATION</div>
+        <div class="mission-body">
+          <h3 class="mission-title">高解像度衛星による海洋・大気観測</h3>
+          <p class="mission-desc">オープンデータとして公開される地球環境テレメトリと気候モデルの解析基盤。</p>
+        </div>
+      </article>
+      <article class="mission-card">
+        <div class="mission-thumb m-thumb-3">INFRARED ASTRONOMY</div>
+        <div class="mission-body">
+          <h3 class="mission-title">赤外線宇宙望遠鏡による遠方銀河観測</h3>
+          <p class="mission-desc">初期宇宙の星形成スペクトルを捉える高感度センサーとデータパイプライン。</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="demo-footer">
+    <span>非公式 UI 変換デモンストレーション（Googlize-Anything Showcase）— NASA 公式ロゴは使用しておらず、NASA とは提携していません。</span>
+    <span>Inspired by public-domain U.S. federal space science portal layout (17 U.S.C. § 105 concept)</span>
+  </footer>
+
+  <script src="./engine.js"></script>
+</body>
+</html>

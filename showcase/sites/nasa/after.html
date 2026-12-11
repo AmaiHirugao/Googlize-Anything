@@ -3,183 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FFCA0A" />
-  <title>STARFORGE: ODYSSEY IX — Real-Time Space Strategy Game</title>
+  <title>NASA — Space Missions &amp; Science Portal（UI Demo）</title>
   <style>
-    :root {
-      --brand-color: #FFCA0A;
-      --bg: #08090f;
-      --hud: rgba(15, 18, 28, 0.84);
-      --border: rgba(255, 202, 10, 0.28);
-      --text: #f5f2e6;
-      --muted: #a6a39a;
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, 'Hiragino Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    .game-stage {
-      position: relative;
-      min-height: 620px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px 22px;
-    }
-    #starfield-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 0;
-    }
-    .hud-layer {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .hud-panel {
-      background: var(--hud);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 12px 16px;
-    }
-    .fleet-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .fleet-title {
-      font-weight: 800;
-      letter-spacing: 0.1em;
+      background: #06080d;
+      color: #f4f6fa;
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', sans-serif;
       font-size: 14px;
-      color: var(--brand-color);
-    }
-    .fleet-sub { font-size: 11px; color: var(--muted); }
-    .resources {
-      display: flex;
-      gap: 16px;
-      font-family: ui-monospace, monospace;
-      font-size: 12px;
-    }
-    .res-item strong { display: block; font-size: 15px; color: #fff; }
-    .res-item span { font-size: 10px; color: var(--muted); }
-    .middle-hud {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 18px 0;
-      gap: 16px;
-    }
-    .sector-card {
-      max-width: 280px;
-      font-size: 12px;
       line-height: 1.6;
     }
-    .radar-box {
+    a { color: #93c5fd; text-decoration: none; }
+
+    header.nasa-header {
+      background: #000000;
+      border-bottom: 1px solid #262b36;
+      padding: 12px 28px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--muted);
+      justify-content: space-between;
+      gap: 16px;
     }
-    .bottom-dock {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr auto;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+    }
+    nav.nasa-nav {
+      display: flex;
+      align-items: center;
       gap: 14px;
-      align-items: end;
+      font-size: 13px;
+      font-weight: 600;
     }
-    .tactical-panel {
-      background: var(--hud);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
+    nav.nasa-nav a {
+      color: #d6dce8;
+      padding: 6px 8px;
+    }
+    .btn-primary {
+      background: #e63946;
+      color: #ffffff;
+      border: 1px solid #e63946;
       border-radius: 3px;
-      padding: 14px 16px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #141923;
+      color: #e8edf5;
+      border: 1px solid #394254;
+      border-radius: 3px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 濃い宇宙ヒーロー面がヘッダーに直結（標準のゆったりナビが映えるレイアウト） */
+    section.space-hero {
+      background: linear-gradient(125deg, #0b162c 0%, #152647 48%, #2e1222 100%);
+      border-bottom: 1px solid #262b36;
+      padding: 34px 28px;
+    }
+    .hero-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ff6b77;
+      margin: 0 0 8px;
+    }
+    .hero-grid h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.22;
+      color: #ffffff;
+    }
+    .hero-lead {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      font-size: 14px;
     }
     .prompt-bar {
       display: flex;
+      align-items: center;
       gap: 8px;
-      padding: 8px 12px;
-      background: rgba(8, 9, 15, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 3px;
+      background: #0d1320;
+      border: 1px solid #39445b;
+      border-radius: 4px;
+      padding: 5px 6px 5px 14px;
+      margin-bottom: 14px;
     }
     .prompt-bar input {
       flex: 1;
-      background: transparent;
       border: none;
       outline: none;
-      color: #fff;
-      font-size: 13px;
+      background: transparent;
+      color: #f8fafc;
+      font-size: 13.5px;
+      min-width: 0;
     }
-    .prompt-bar button {
-      padding: 8px 16px;
-      border: none;
-      border-radius: 2px;
-      background: var(--brand-color);
-      color: #1c1604;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .tactical-foot {
-      margin-top: 10px;
+
+    .telemetry-card {
+      background: #0b101a;
+      border: 1px solid #283244;
+      padding: 14px;
+    }
+    .telemetry-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 10px;
       font-size: 12px;
-      color: var(--muted);
+      color: #cbd5e1;
     }
-    .ai-loading {
-      display: inline-flex;
+    .live-badge {
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #e63946;
+      color: #ffffff;
+      border-radius: 2px;
+    }
+    #orbital-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #1f2937;
+    }
+
+    main.missions-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 28px 36px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .voice-assistant {
-      background: var(--hud);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 12px 16px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      background: #141923;
+      border: 1px solid #2f3849;
+      color: #cbd5e1;
+      border-radius: 2px;
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    article.mission-card {
+      background: #0f141e;
+      border: 1px solid #252d3d;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      min-width: 140px;
     }
-    @media (max-width: 720px) {
-      .bottom-dock { grid-template-columns: 1fr; }
+    .mission-thumb {
+      height: 122px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-end;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+    .m-thumb-1 { background: linear-gradient(135deg, #1b2845 0%, #5c1a2e 60%, #e63946 100%); }
+    .m-thumb-2 { background: linear-gradient(135deg, #0d253f 0%, #1c5d99 65%, #639fab 100%); }
+    .m-thumb-3 { background: linear-gradient(135deg, #1e152a 0%, #4e2a4f 60%, #9b4d6d 100%); }
+    .mission-body {
+      padding: 14px 16px;
+    }
+    .mission-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .mission-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: #9ca3af;
+    }
+
+    footer.demo-footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 28px 28px;
+      border-top: 1px solid #1f2533;
+      font-size: 11.5px;
+      color: #8b95a7;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
   </style>
 <style data-googlize-managed="true">
 /* Googlize AI-Era Design System Layer (managed — Neutral Minimalism) */
 :root {
-  --googlize-primary: #FFCA0A;
-  --googlize-shift: #FD9849;
-  --googlize-glow: #FD8E87;
-  --googlize-spark: #FF3D4D;
+  --googlize-primary: #E63946;
+  --googlize-shift: #F26997;
+  --googlize-glow: #F6A4D6;
+  --googlize-spark: #F4895C;
   --googlize-on-primary: #111318;
   --googlize-bg: #131314;
   --googlize-surface: #1C1C1E;
@@ -194,7 +255,7 @@
   --googlize-radius-lg: 24px;
   --googlize-radius-pill: 9999px;
   --googlize-font-sans: 'Google Sans Flex', 'Google Sans', 'Plus Jakarta Sans', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
-  --googlize-mode: dialogue;
+  --googlize-mode: utility;
   --googlize-hairline: rgba(255, 255, 255, 0.1);
   --googlize-control-border: rgba(255, 255, 255, 0.14);
   --googlize-secondary-bg: #262629;
@@ -374,7 +435,7 @@ html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i
   68%  { opacity: 0.22; }
   100% { transform: translateX(120%); opacity: 0; }
 }
-html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]) {
+html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):not([class*="tagline" i]):not([class*="stage" i]) {
   border-radius: var(--googlize-radius-xs) !important;
   background: var(--googlize-secondary-bg) !important;
   border: 1px solid var(--googlize-control-border) !important;
@@ -383,15 +444,15 @@ html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="b
   font-weight: 500 !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i], .pill) {
+html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
   cursor: pointer;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i], .pill):hover {
+html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):hover {
   background: var(--googlize-secondary-hover) !important;
   color: var(--googlize-text-primary) !important;
   border-color: var(--googlize-control-border) !important;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.active, .live-badge) {
+html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.active, .live-badge):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
   border-radius: var(--googlize-radius-xs) !important;
   background: var(--googlize-selected-bg) !important;
   color: var(--googlize-selected-text) !important;
@@ -447,6 +508,8 @@ energy-bar[data-googlize-managed="true"] {
   --e-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
+  width: 100% !important;
+  max-width: 100% !important;
   background: transparent !important;
   border: none !important;
   border-radius: var(--googlize-radius-pill) !important;
@@ -468,109 +531,112 @@ energy-bar[data-googlize-managed="true"] :is(input, textarea) {
 </style>
 </head>
 <body>
-  <div class="game-stage">
-    <canvas id="starfield-canvas" width="1100" height="620"></canvas>
-
-    <div class="hud-layer">
-      <div class="hud-panel fleet-brand">
-        <svg id="starforge-emblem" viewBox="0 0 64 64" width="40" height="40" aria-label="STARFORGE Emblem" data-googlize-managed="true" data-googlize-key-color="#FFCA0A">
+  <header class="nasa-header" role="banner">
+    <div class="brand">
+      <!-- オリジナル幾何学軌道エンブレム（#E63946 アンカー、公式ロゴ非使用） -->
+      <svg id="nasa-brand-logo" width="34" height="34" viewBox="0 0 36 36" aria-label="Space Mission Emblem" data-googlize-managed="true" data-googlize-key-color="#E63946">
 <defs data-googlize-managed="true">
   <linearGradient id="googlize-svg-1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#FFCA0A" />
-    <stop offset="68%" stop-color="#FFCA0A" />
-    <stop offset="86%" stop-color="#FD9849" />
-    <stop offset="100%" stop-color="#FD8E87" />
+    <stop offset="0%" stop-color="#E63946" />
+    <stop offset="68%" stop-color="#E63946" />
+    <stop offset="86%" stop-color="#F26997" />
+    <stop offset="100%" stop-color="#F6A4D6" />
   </linearGradient>
   <radialGradient id="googlize-svg-1-bloom" cx="78%" cy="22%" r="60%">
-    <stop offset="0%" stop-color="#FF3D4D" stop-opacity="0.42" />
-    <stop offset="100%" stop-color="#FD8E87" stop-opacity="0" />
+    <stop offset="0%" stop-color="#F4895C" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#F6A4D6" stop-opacity="0" />
   </radialGradient>
 </defs>
-          <polygon points="32,4 58,22 48,56 16,56 6,22" fill="url(#googlize-svg-1-grad)" />
-          <circle cx="32" cy="33" r="10" fill="#08090f" />
-        </svg>
-        <div>
-          <div class="fleet-title">STARFORGE: ODYSSEY IX</div>
-          <div class="fleet-sub">SECTOR HELIOS-7 // REAL-TIME ENGINE</div>
-        </div>
-      </div>
-
-      <div class="hud-panel resources">
-        <div class="res-item"><span>TITANIUM</span><strong>14,820</strong></div>
-        <div class="res-item"><span>HELIUM-3</span><strong>4,390</strong></div>
-        <div class="res-item"><span>FLEET POWER</span><strong>92,400</strong></div>
-      </div>
+        <circle cx="18" cy="18" r="16" fill="url(#googlize-svg-1-grad)" />
+        <ellipse cx="18" cy="18" rx="13" ry="5.5" transform="rotate(-28 18 18)" fill="none" stroke="#ffffff" stroke-width="2" />
+        <circle cx="18" cy="18" r="4.2" fill="#06080d" />
+        <circle cx="27" cy="12" r="2.3" fill="#ffffff" />
+      </svg>
+      <span>NASA PORTAL</span>
     </div>
 
-    <div class="middle-hud">
-      <div class="hud-panel sector-card">
-        <strong style="color:#FFCA0A;">惑星ケプラー 442b 軌道上</strong>
-        <p style="margin:6px 0 0; color:#d2cfc5;">
-          軌道ドック稼働率 94%。背景の星雲・軌道衛星・艦隊パーティクルは Canvas ゲームループで常時稼働中（Googlize 除外対象）。
-        </p>
-      </div>
+    <nav class="nasa-nav" role="navigation">
+      <a href="#missions">Missions</a>
+      <a href="#humans">Humans in Space</a>
+      <a href="#earth">Earth &amp; Climate</a>
+      <a href="#solar">Solar System</a>
+    </nav>
 
-      <div class="hud-panel radar-box">
-        <svg id="radar-smil" viewBox="0 0 80 80" width="76" height="76" aria-label="Continuous SMIL Radar">
-          <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,202,10,0.35)" stroke-width="1.5" />
-          <circle cx="40" cy="40" r="20" fill="none" stroke="rgba(255,202,10,0.22)" stroke-width="1" />
-          <line x1="40" y1="40" x2="40" y2="8" stroke="#FFCA0A" stroke-width="2">
-            <animateTransform attributeName="transform" type="rotate" from="0 40 40" to="360 40 40" dur="3.5s" repeatCount="indefinite" />
-          </line>
-          <circle cx="54" cy="28" r="3" fill="#ff5566" />
-        </svg>
-        <span>SMIL レーダー（除外保護）</span>
-      </div>
-    </div>
+    <button type="button" class="btn-secondary">Live Telemetry</button>
+  </header>
 
-    <div class="bottom-dock">
-      <div class="tactical-panel">
-        <energy-bar data-googlize-managed="true" state="idle" mode="dialogue" key-color="#FFCA0A" data-googlize-converge="responding">
-<form id="tactical-prompt" class="prompt-bar">
-          <input type="text" name="command" placeholder="AI 戦術参謀へ指令（例: 第3艦隊をヘリウム採掘衛星へ護衛展開）..." />
-          <button type="submit">作戦立案</button>
+  <section class="space-hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Public Domain Space Science — UI Demo</p>
+        <h1>月面探査と深宇宙観測のミッションハブ</h1>
+        <p class="hero-lead">リアルタイム軌道シミュレーター（&lt;canvas&gt;）を 1 バイトも改変せず保護したまま、ダーク UI 全体を Google AI 時代のサーフェスへ変換します。</p>
+
+        <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#E63946" data-googlize-converge="responding">
+<form class="prompt-bar" onsubmit="return false;" aria-label="宇宙ミッションデータ検索">
+          <input type="text" placeholder="ミッション・観測データを質問（例: Artemis 軌道計画、太陽観測衛星）" />
+          <button type="submit" class="btn-primary">探索する</button>
         </form>
 </energy-bar>
-        <div class="tactical-foot">
-          <div id="tactical-loader" class="ai-loading" data-googlize-managed="true"><energy-pulse data-googlize-managed="true" state="idle" key-color="#FFCA0A" size="24" data-googlize-converge="responding"></energy-pulse>戦術リンク待機中</div>
-          <span id="tactical-reply">STATUS: 全艦隊セクター防衛態勢・燃料残量 88%</span>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary">最新ミッションを見る</button>
+          <button type="button" class="btn-secondary">公開データアーカイブ</button>
         </div>
       </div>
 
-      <div id="ai-copilot" class="voice-assistant" data-googlize-managed="true"><energy-orb data-googlize-managed="true" state="idle" mode="dialogue" key-color="#FFCA0A" size="96" data-googlize-converge="responding"></energy-orb>
-        <strong style="color:#fff;">AI 副官 ARIA</strong>
-        <span>音声通信スタンバイ</span>
+      <div class="telemetry-card">
+        <div class="telemetry-head">
+          <span>ORBITAL TRACKER · 60FPS CANVAS (EXCLUDED)</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <canvas id="orbital-canvas" width="420" height="220"></canvas>
       </div>
     </div>
-  </div>
+  </section>
+
+  <main class="missions-wrap" id="missions">
+    <div class="section-head">
+      <h2>注目のミッション &amp; 科学レポート</h2>
+      <div class="chip-row">
+        <span class="chip">All Missions</span>
+        <span class="chip">Lunar</span>
+        <span class="chip">Deep Space</span>
+        <span class="chip">Earth Science</span>
+      </div>
+    </div>
+
+    <div class="mission-grid">
+      <article class="mission-card">
+        <div class="mission-thumb m-thumb-1">LUNAR ORBIT · ARTEMIS</div>
+        <div class="mission-body">
+          <h3 class="mission-title">持続的な月面探査と軌道ステーション</h3>
+          <p class="mission-desc">月周回軌道での通信中継と科学実験を支える次世代ミッションアーキテクチャの概要。</p>
+        </div>
+      </article>
+      <article class="mission-card">
+        <div class="mission-thumb m-thumb-2">EARTH OBSERVATION</div>
+        <div class="mission-body">
+          <h3 class="mission-title">高解像度衛星による海洋・大気観測</h3>
+          <p class="mission-desc">オープンデータとして公開される地球環境テレメトリと気候モデルの解析基盤。</p>
+        </div>
+      </article>
+      <article class="mission-card">
+        <div class="mission-thumb m-thumb-3">INFRARED ASTRONOMY</div>
+        <div class="mission-body">
+          <h3 class="mission-title">赤外線宇宙望遠鏡による遠方銀河観測</h3>
+          <p class="mission-desc">初期宇宙の星形成スペクトルを捉える高感度センサーとデータパイプライン。</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="demo-footer">
+    <span>非公式 UI 変換デモンストレーション（Googlize-Anything Showcase）— NASA 公式ロゴは使用しておらず、NASA とは提携していません。</span>
+    <span>Inspired by public-domain U.S. federal space science portal layout (17 U.S.C. § 105 concept)</span>
+  </footer>
 
   <script src="./engine.js"></script>
-  <script>
-    (function () {
-      const form = document.getElementById('tactical-prompt');
-      const reply = document.getElementById('tactical-reply');
-      const loader = document.getElementById('tactical-loader');
-      const copilot = document.getElementById('ai-copilot');
-      if (form) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const bar = form.closest('energy-bar');
-          const pulse = loader && loader.querySelector('energy-pulse');
-          const orb = copilot && copilot.querySelector('energy-orb');
-          const cmd = form.querySelector('input').value.trim() || '第3艦隊を護衛展開';
-          if (reply) reply.textContent = `軌道計算中: 「${cmd}」...`;
-          if (pulse) pulse.dispatchEvent(new CustomEvent('googlize:start'));
-          if (orb) orb.dispatchEvent(new CustomEvent('googlize:start'));
-          setTimeout(() => {
-            if (reply) reply.textContent = `作戦承認: 「${cmd}」— 到達予定 00:42 / 被害予測 0.4%`;
-            if (bar) bar.dispatchEvent(new CustomEvent('googlize:complete'));
-            if (pulse) pulse.dispatchEvent(new CustomEvent('googlize:complete'));
-            if (orb) orb.dispatchEvent(new CustomEvent('googlize:complete'));
-          }, 1350);
-        });
-      }
-    })();
-  </script>
 <script data-googlize-managed="true">
 (function(){/**
  * Google AI-Era Energy UI Module (google-energy-ui.js)
@@ -1576,9 +1642,9 @@ registerEnergyUI();
       const els = Array.from(document.querySelectorAll('energy-bar, energy-pulse, energy-orb'));
       if (els.length === 0) return;
       els.forEach((el) => el.setAttribute('state', 'listening'));
-      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'thinking')), 900);
-      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'responding')), 2200);
-      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'idle')), 3200);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'thinking')), 1850);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'responding')), 3650);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'idle')), 4350);
     }
   });
 })();

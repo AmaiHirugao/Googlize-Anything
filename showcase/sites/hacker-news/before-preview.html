@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hacker News — Developer Community（UI Demo）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f6f6ef;
+      color: #000000;
+      font-family: Verdana, Geneva, 'Hiragino Sans', sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    a { color: #000000; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header.hn-header {
+      background: #ff6600;
+      padding: 6px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #000000;
+    }
+    nav.hn-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    nav.hn-nav a {
+      color: #000000;
+      padding: 3px 6px;
+    }
+    .hn-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: #ff6600;
+      color: #ffffff;
+      border: 1px solid #cc5200;
+      border-radius: 2px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: #222222;
+      border: 1px solid #cc5200;
+      border-radius: 2px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 広い同色縦余白を持つトップセクション（compactNav 自動検証） */
+    section.hn-hero {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 24px 20px;
+    }
+    .hero-heading {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #111111;
+    }
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: #666666;
+    }
+    .prompt-wrap {
+      max-width: 620px;
+      margin-bottom: 14px;
+    }
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #d4d4cc;
+      border-radius: 2px;
+      padding: 5px 6px 5px 12px;
+    }
+    .prompt-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13px;
+      color: #111111;
+      min-width: 0;
+    }
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      background: #eeeee4;
+      border: 1px solid #d4d4cc;
+      color: #333333;
+      border-radius: 2px;
+    }
+
+    main.hn-main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px 36px;
+    }
+    .story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    article.story-card {
+      background: #ffffff;
+      border: 1px solid #e2e2d8;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .story-rank {
+      font-size: 14px;
+      font-weight: 700;
+      color: #828282;
+      text-align: center;
+    }
+    .story-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #000000;
+      margin: 0 0 3px;
+    }
+    .story-domain {
+      font-size: 11.5px;
+      color: #828282;
+      font-weight: 400;
+      margin-left: 6px;
+    }
+    .story-meta {
+      font-size: 11.5px;
+      color: #666666;
+    }
+    .story-points {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff6600;
+      background: #fff3eb;
+      border: 1px solid #ffd5b8;
+      padding: 4px 10px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    footer.demo-footer {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px 28px;
+      border-top: 2px solid #ff6600;
+      font-size: 11.5px;
+      color: #666666;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hn-header" role="banner">
+    <div class="hn-left">
+      <div class="brand">
+        <!-- オリジナル幾何学ニュースバッジ（#FF6600 アンカー） -->
+        <svg id="hn-brand-logo" width="26" height="26" viewBox="0 0 32 32" aria-label="Tech News Emblem">
+          <rect x="2" y="2" width="28" height="28" rx="4" fill="#FF6600" stroke="#ffffff" stroke-width="2" />
+          <path d="M9.5 9.5 L16 17.5 L22.5 9.5 M16 17.5 L16 23.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Hacker News</span>
+      </div>
+      <nav class="hn-nav" role="navigation">
+        <a href="#top">top</a>
+        <a href="#new">new</a>
+        <a href="#ask">ask</a>
+        <a href="#show">show</a>
+        <a href="#jobs">jobs</a>
+      </nav>
+    </div>
+    <div class="hn-actions">
+      <button type="button" class="btn-secondary">submit</button>
+      <button type="button" class="btn-secondary">login</button>
+    </div>
+  </header>
+
+  <section class="hn-hero">
+    <h1 class="hero-heading">エンジニアリングとスタートアップの最新議論</h1>
+    <p class="hero-sub">最小限のテキストニュースフィードを、Google デザインシステムで可読性の高いモダン UI へ変換するデモ</p>
+
+    <div class="prompt-wrap">
+      <form class="prompt-bar" onsubmit="return false;" aria-label="記事と議論を検索">
+        <input type="text" placeholder="トピックを検索・スレッドを要約（例: WebGPU, SQLite, CSS トークン）" />
+        <button type="submit" class="btn-primary">Search</button>
+      </form>
+    </div>
+
+    <div class="filter-chips">
+      <span class="chip">All Stories</span>
+      <span class="chip">Show HN</span>
+      <span class="chip">Ask HN</span>
+      <span class="chip">Systems</span>
+      <span class="chip">Design</span>
+    </div>
+  </section>
+
+  <main class="hn-main">
+    <div class="story-list">
+      <article class="story-card">
+        <div class="story-rank">1.</div>
+        <div>
+          <h2 class="story-title">Show HN: Zero-dependency toolkit that modernizes legacy web UIs without touching canvas loops<span class="story-domain">(github.com)</span></h2>
+          <div class="story-meta">by design_eng · 2 hours ago · 184 comments</div>
+        </div>
+        <span class="story-points">▲ 412</span>
+      </article>
+
+      <article class="story-card">
+        <div class="story-rank">2.</div>
+        <div>
+          <h2 class="story-title">Why neutral surfaces make color accents work twice as hard in modern interfaces<span class="story-domain">(web.dev)</span></h2>
+          <div class="story-meta">by typographer · 3 hours ago · 96 comments</div>
+        </div>
+        <span class="story-points">▲ 289</span>
+      </article>
+
+      <article class="story-card">
+        <div class="story-rank">3.</div>
+        <div>
+          <h2 class="story-title">Building a 4x supersampled Lanczos PNG encoder in 200 lines of pure JavaScript<span class="story-domain">(notes.dev)</span></h2>
+          <div class="story-meta">by pixel_smith · 5 hours ago · 73 comments</div>
+        </div>
+        <span class="story-points">▲ 234</span>
+      </article>
+
+      <article class="story-card">
+        <div class="story-rank">4.</div>
+        <div>
+          <h2 class="story-title">Ask HN: How do you keep micro-interactions calm and action-reactive instead of noisy?<span class="story-domain">(ask.hn)</span></h2>
+          <div class="story-meta">by motion_craft · 6 hours ago · 142 comments</div>
+        </div>
+        <span class="story-points">▲ 198</span>
+      </article>
+    </div>
+  </main>
+
+  <footer class="demo-footer">
+    <span>非公式 UI 変換デモンストレーション（Googlize-Anything Showcase）— Y Combinator とは提携していません。</span>
+    <span>All sample stories and metrics are synthetic placeholders for demonstration.</span>
+  </footer>
+
+<script>
+(function initShowcaseBridge() {
+  const style = document.createElement('style');
+  style.textContent = `
+    body.googlize-xray [data-googlize-xray="static"] {
+      outline: 2px solid #34A853 !important;
+      outline-offset: 4px !important;
+      box-shadow: 0 0 0 5px rgba(52, 168, 83, 0.22) !important;
+    }
+    body.googlize-xray [data-googlize-xray="dynamic"] {
+      outline: 2px solid #2B7FFF !important;
+      outline-offset: 4px !important;
+      box-shadow: 0 0 0 5px rgba(43, 127, 255, 0.24) !important;
+    }
+    body.googlize-xray [data-googlize-xray="excluded"] {
+      outline: 2px dashed #FF4D8D !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 5px rgba(255, 77, 141, 0.2) !important;
+    }
+    .gx-pill {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: none;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(12, 15, 22, 0.9);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #f1f3f4;
+      font: 600 10.5px/1.2 Inter, system-ui, sans-serif;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    body.googlize-xray .gx-pill { display: flex; }
+    .gx-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  `;
+  document.head.appendChild(style);
+
+  // X-Ray 用の視覚タグ付け
+  function tagXrayTargets() {
+    document.querySelectorAll('canvas, svg:has(animate), svg:has(animateTransform)').forEach((el) => {
+      el.setAttribute('data-googlize-xray', 'excluded');
+    });
+    document.querySelectorAll('svg:not([data-googlize-xray="excluded"])').forEach((el) => {
+      el.setAttribute('data-googlize-xray', 'static');
+    });
+    document.querySelectorAll('energy-bar, energy-pulse, energy-orb, form.prompt-bar, form.ai-prompt-bar, .ai-loading, .voice-assistant').forEach((el) => {
+      if (!el.closest('energy-bar')) el.setAttribute('data-googlize-xray', 'dynamic');
+    });
+  }
+  tagXrayTargets();
+
+  const legend = document.createElement('div');
+  legend.className = 'gx-pill';
+  legend.innerHTML =
+    '<span><i class="gx-dot" style="background:#34A853"></i>STATIC</span>' +
+    '<span><i class="gx-dot" style="background:#2B7FFF"></i>DYNAMIC</span>' +
+    '<span><i class="gx-dot" style="background:#FF4D8D"></i>EXCLUDED (PROTECTED)</span>';
+  document.body.appendChild(legend);
+
+  window.addEventListener('message', (ev) => {
+    const data = ev.data || {};
+    if (data.type === 'googlize:xray') {
+      document.body.classList.toggle('googlize-xray', Boolean(data.enabled));
+    } else if (data.type === 'googlize:set-state') {
+      document.querySelectorAll('energy-bar, energy-pulse, energy-orb').forEach((el) => {
+        el.setAttribute('state', data.state || 'idle');
+      });
+    } else if (data.type === 'googlize:demo-cycle') {
+      const els = Array.from(document.querySelectorAll('energy-bar, energy-pulse, energy-orb'));
+      if (els.length === 0) return;
+      els.forEach((el) => el.setAttribute('state', 'listening'));
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'thinking')), 1850);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'responding')), 3650);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'idle')), 4350);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
