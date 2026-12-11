@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3366CC" />
   <title>ウィキメディア財団 - Wikipedia</title>
   <style>
     * { box-sizing: border-box; }
@@ -54,19 +55,26 @@
       color: #202122;
     }
     .mw-logo:hover { text-decoration: none; }
-    .mw-logo-wordmark {
-      font-family: 'Linux Libertine', 'Georgia', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
-      font-size: 18px;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      line-height: 1.15;
-      color: #000000;
+    .mw-logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
     }
-    .mw-logo-tagline {
-      font-size: 11px;
-      color: #202122;
-      letter-spacing: 0.06em;
-      line-height: 1.2;
+    .mw-logo-icon {
+      width: 50px;
+      height: 50px;
+      display: block;
+    }
+    .mw-logo-wordmark-img {
+      height: 18px;
+      width: auto;
+      display: block;
+    }
+    .mw-logo-tagline-img {
+      height: 12px;
+      width: auto;
+      display: block;
     }
 
     .header-search-wrap {
@@ -445,18 +453,11 @@
         </svg>
       </button>
       <a class="mw-logo" href="#top">
-        <!-- Vector 2022 地球儀風オリジナル幾何学 SVG（#3366CC ブランドリンクアンカー） -->
-        <svg id="wiki-globe-logo" width="44" height="44" viewBox="0 0 48 48" aria-label="Open Encyclopedia Globe">
-          <circle cx="24" cy="24" r="21" fill="#3366CC" />
-          <ellipse cx="24" cy="24" rx="10" ry="20" fill="none" stroke="#ffffff" stroke-width="1.6" />
-          <ellipse cx="24" cy="24" rx="18" ry="8" fill="none" stroke="#ffffff" stroke-width="1.4" />
-          <line x1="3" y1="24" x2="45" y2="24" stroke="#ffffff" stroke-width="1.4" />
-          <path d="M13 15 L18 32 L24 19 L30 32 L35 15" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <div>
-          <div class="mw-logo-wordmark">ウィキペディア</div>
-          <div class="mw-logo-tagline">フリー百科事典</div>
-        </div>
+        <img class="mw-logo-icon" src="./assets/wikipedia-globe.png" width="50" height="50" alt="Wikipedia" />
+        <span class="mw-logo-container">
+          <img class="mw-logo-wordmark-img" src="./assets/wikipedia-wordmark-ja.svg" alt="ウィキペディア" />
+          <img class="mw-logo-tagline-img" src="./assets/wikipedia-tagline-ja.svg" alt="フリー百科事典" />
+        </span>
       </a>
     </div>
 
@@ -558,13 +559,7 @@
       </div>
 
       <div class="ambox" role="note">
-        <svg width="42" height="36" viewBox="0 0 44 36" aria-hidden="true" style="flex-shrink:0;">
-          <g stroke="#8a6d3b" stroke-width="1.5">
-            <path d="M4 9 Q13 5 22 9 L22 31 Q13 27 4 31 Z" fill="#f7d58b" />
-            <path d="M40 9 Q31 5 22 9 L22 31 Q31 27 40 31 Z" fill="#fce8b8" />
-          </g>
-          <text x="19" y="24" font-size="14" font-weight="700" fill="#54595d">?</text>
-        </svg>
+        <img src="./assets/question-book.png" width="46" height="36" alt="" style="flex-shrink:0;display:block;" />
         <div>
           <div>この記事は<strong>検証可能な参考文献や出典</strong>が全く示されていないか、不十分です。<a href="#add-ref">出典を追加</a>して記事の信頼性向上にご協力ください。（<a href="#tpl">このテンプレートの使い方</a>）</div>
           <div class="ambox-small">出典検索?: <a href="#s1">"ウィキメディア財団"</a> — <a href="#s2">ニュース</a> · <a href="#s3">書籍</a> · <a href="#s4">スカラー</a> · <a href="#s5">CiNii</a> · <a href="#s6">J-STAGE</a> · <a href="#s7">NDL</a>（2022年1月）</div>
@@ -575,15 +570,7 @@
         <aside class="infobox">
           <div class="infobox-caption">ウィキメディア財団<br />Wikimedia Foundation, Inc</div>
           <div class="infobox-logo">
-            <!-- 抽象化された幾何学コミュニティエンブレム（公式商標ロゴ非複製） -->
-            <svg width="78" height="72" viewBox="0 0 80 74" aria-label="Foundation Emblem">
-              <circle cx="40" cy="18" r="9.5" fill="#101418" />
-              <path d="M22 25 A22 22 0 1 0 58 25 L52 31 A14 14 0 1 1 28 31 Z" fill="#101418" />
-              <path d="M31 32 L31 54 A11 11 0 0 0 38 56 L38 35 Z" fill="#101418" />
-              <path d="M49 32 L49 54 A11 11 0 0 1 42 56 L42 35 Z" fill="#101418" />
-            </svg>
-            <div class="infobox-wordmark">WIKIMEDIA</div>
-            <div class="infobox-subword">FOUNDATION</div>
+            <img src="./assets/wikimedia-foundation.png" width="160" alt="Wikimedia Foundation logo" style="display:block;height:auto;" />
           </div>
           <table>
             <tr>

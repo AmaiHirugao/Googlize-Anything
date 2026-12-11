@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F64137" />
   <title>NASA</title>
   <style>
     * { box-sizing: border-box; }
@@ -124,19 +125,20 @@
       padding: 64px 32px 34px;
       background: linear-gradient(125deg, #070d1a 0%, #101e36 55%, #1d1424 100%);
     }
-    #nasa-hero-canvas {
+    .hero-photo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 22%;
       z-index: 0;
     }
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.42) 56%, rgba(0, 0, 0, 0.18) 100%),
-                  linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 45%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.48) 52%, rgba(0, 0, 0, 0.12) 100%),
+                  linear-gradient(0deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 45%);
       z-index: 1;
       pointer-events: none;
     }
@@ -280,20 +282,28 @@
       display: flex;
       flex-direction: column;
     }
-    .news-thumb {
-      height: 138px;
-      padding: 12px;
-      display: flex;
-      align-items: flex-end;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-      color: #ffffff;
+    .news-thumb-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
     }
-    .nt-1 { background: linear-gradient(135deg, #10203a 0%, #264d85 55%, #f64137 100%); }
-    .nt-2 { background: linear-gradient(135deg, #0b1c2e 0%, #1c67e3 65%, #65b5ff 100%); }
-    .nt-3 { background: linear-gradient(135deg, #211427 0%, #61264a 60%, #c94c5b 100%); }
-    .nt-4 { background: linear-gradient(135deg, #102624 0%, #1d5d58 60%, #49a89d 100%); }
+    .slide-thumb-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      background: #000000;
+    }
+    .slide-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .news-body {
       padding: 14px 16px 18px;
     }
@@ -673,27 +683,7 @@ energy-bar[data-googlize-managed="true"] button[type="submit"] {
     </div>
 
     <div class="header-center">
-      <!-- 軌道・星・赤いシェブロンを抽象化したオリジナル円形エンブレム（#F64137 アンカー・公式ロゴ非複製） -->
-      <svg id="nasa-emblem-logo" width="60" height="54" viewBox="0 0 64 58" aria-label="Space Agency Emblem" data-googlize-managed="true" data-googlize-key-color="#F64137">
-<defs data-googlize-managed="true">
-  <linearGradient id="googlize-svg-1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#F64137" />
-    <stop offset="68%" stop-color="#F64137" />
-    <stop offset="86%" stop-color="#FD5E7F" />
-    <stop offset="100%" stop-color="#FDA5D0" />
-  </linearGradient>
-  <radialGradient id="googlize-svg-1-bloom" cx="78%" cy="22%" r="60%">
-    <stop offset="0%" stop-color="#FF9A52" stop-opacity="0.42" />
-    <stop offset="100%" stop-color="#FDA5D0" stop-opacity="0" />
-  </radialGradient>
-</defs>
-        <circle cx="32" cy="29" r="24" fill="url(#googlize-svg-1-grad)" stroke="#F64137" stroke-width="1.5" />
-        <ellipse cx="32" cy="29" rx="28" ry="9" transform="rotate(-24 32 29)" fill="none" stroke="#ffffff" stroke-width="1.8" />
-        <path d="M12 42 L31 12 L48 41 L32 29 Z" fill="url(#googlize-svg-1-grad)" />
-        <circle cx="22" cy="18" r="1.4" fill="#ffffff" />
-        <circle cx="44" cy="20" r="1.2" fill="#ffffff" />
-        <circle cx="42" cy="39" r="1.3" fill="#ffffff" />
-      </svg>
+      <img src="./assets/nasa-logo.svg" width="60" height="54" alt="NASA" style="display:block;" />
     </div>
 
     <nav class="header-right" role="navigation">
@@ -704,7 +694,7 @@ energy-bar[data-googlize-managed="true"] button[type="submit"] {
   </header>
 
   <section class="nasa-hero">
-    <canvas id="nasa-hero-canvas" width="1280" height="620"></canvas>
+    <img class="hero-photo" src="./assets/hero.jpg" alt="NASA astronaut conducting spacewalk on the International Space Station" />
     <div class="hero-scrim"></div>
 
     <div class="hero-copy">
@@ -732,7 +722,9 @@ energy-bar[data-googlize-managed="true"] button[type="submit"] {
       </div>
 
       <div class="slide-controls">
-        <button type="button" class="slide-btn" aria-label="Next highlight">01</button>
+        <button type="button" class="slide-thumb-btn" aria-label="Next highlight">
+          <img src="./assets/news-1.jpg" alt="Orion and Moon" />
+        </button>
         <button type="button" class="slide-btn" aria-label="Pause slideshow">||</button>
       </div>
     </div>
@@ -746,42 +738,40 @@ energy-bar[data-googlize-managed="true"] button[type="submit"] {
 
     <div class="news-grid">
       <article class="news-card">
-        <div class="news-thumb nt-1">ARTICLE · 4 MIN READ</div>
+        <img class="news-thumb-img" src="./assets/news-1.jpg" alt="Orion spacecraft near the Moon and Earth" />
         <div class="news-body">
-          <div class="news-meta">ARTEMIS</div>
-          <h3 class="news-title">Lunar Gateway Communications Array Completes Thermal Vacuum Testing</h3>
+          <div class="news-meta">ARTEMIS · 4 MIN READ</div>
+          <h3 class="news-title">Orion Spacecraft Captures Crescent Moon and Distant Earth on Lunar Flyby</h3>
         </div>
       </article>
       <article class="news-card">
-        <div class="news-thumb nt-2">ARTICLE · 3 MIN READ</div>
+        <img class="news-thumb-img" src="./assets/news-2.jpg" alt="Curiosity rover panorama on Mars" />
         <div class="news-body">
-          <div class="news-meta">EARTH SCIENCE</div>
-          <h3 class="news-title">Open Satellite Telemetry Maps Coastal Ocean Currents in Real Time</h3>
+          <div class="news-meta">MARS · 3 MIN READ</div>
+          <h3 class="news-title">Curiosity Rover Captures Wide Panorama of Mishe Mokwa Butte on Mars</h3>
         </div>
       </article>
       <article class="news-card">
-        <div class="news-thumb nt-3">ARTICLE · 5 MIN READ</div>
+        <img class="news-thumb-img" src="./assets/news-3.jpg" alt="Crab Nebula timelapse" />
         <div class="news-body">
-          <div class="news-meta">ASTROPHYSICS</div>
-          <h3 class="news-title">Deep-Field Infrared Survey Captures Early Galaxy Star Formation</h3>
+          <div class="news-meta">ASTROPHYSICS · 5 MIN READ</div>
+          <h3 class="news-title">Chandra and Hubble Reveal Dynamic Shockwaves Inside the Crab Nebula</h3>
         </div>
       </article>
       <article class="news-card">
-        <div class="news-thumb nt-4">ARTICLE · 4 MIN READ</div>
+        <img class="news-thumb-img" src="./assets/news-4.jpg" alt="Europa Clipper E-THEMIS thermal Earth calibration" />
         <div class="news-body">
-          <div class="news-meta">AERONAUTICS</div>
-          <h3 class="news-title">Quiet Supersonic Flight Demonstrator Enters Acoustic Verification Phase</h3>
+          <div class="news-meta">PLANETARY SCIENCE · 4 MIN READ</div>
+          <h3 class="news-title">Europa Clipper Thermal Instrument Calibrates Observations During Earth Flyby</h3>
         </div>
       </article>
     </div>
   </main>
 
   <footer class="nasa-footer">
-    <span>Public-domain inspired space portal layout demo (17 U.S.C. § 105 concept) — Official NASA insignia is not used.</span>
+    <span>Public-domain NASA imagery (17 U.S.C. § 105) used for non-commercial UI transformation showcase.</span>
     <span>Unofficial UI Redesign Demo (Googlize-Anything Showcase) — Not affiliated with NASA.</span>
   </footer>
-
-  <script src="./engine.js"></script>
 <script data-googlize-managed="true">
 (function(){/**
  * Google AI-Era Energy UI Module (google-energy-ui.js)

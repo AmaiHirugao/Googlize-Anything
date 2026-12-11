@@ -154,17 +154,17 @@ const SITES = [
   {
     id: 'nasa',
     title: 'NASA',
-    category: 'nasa.gov 86px 黒ヘッダー＆フルブリード宇宙ヒーロー',
+    category: 'nasa.gov 86px 黒ヘッダー＆実写宇宙ヒーロー',
     mode: 'utility',
     colorScheme: 'dark',
     summary:
-      '実サイト（www.nasa.gov）の 86px 黒ヘッダー（Explore・Search・中央エンブレム・NASA+ LIVE）、620px フルブリード宇宙ヒーロー（Working for America + 下部 3 列 NASA\'S IMPACT 帯）、Featured News 4 列グリッドを忠実再現。宇宙背景 <canvas> は変更 0 件で保護します。',
+      '実サイト（www.nasa.gov）の 86px 黒ヘッダー（Explore・Search・NASA 公式ロゴ・NASA+ LIVE）、本物 ISS 船外活動パブリックドメイン写真による 620px フルブリードヒーロー、Featured News 実写 4 列グリッドを忠実再現。写真メディアを一切損なわず Google ダーク UI へ刷新します。',
     highlights: [
-      '86px 黒ヘッダー＋620px フルブリード宇宙ヒーロー直結型（標準のゆったりナビを維持）',
-      'NASA レッド #F64137 をアンカーに CTA・エンブレム・4 列ニュースカードを Google ダーク UI へ刷新',
-      'engine.js と宇宙軌道 <canvas> は excluded 保護（変更 0 件）、ヘッダー検索バーを動的 UI 化',
+      '86px 黒ヘッダー＋本物 ISS 船外活動写真ヒーロー直結型（標準のゆったりナビを維持）',
+      'NASA レッド #F64137 をアンカーに CTA・4 列実写ニュースカード（水平下端境界）を Google ダーク UI へ統一',
+      'ヘッダー検索バーを待機時無発光・フォーカス時 1.75s 連続スイープの動的 UI へ変換',
     ],
-    extraFiles: ['engine.js'],
+    extraFiles: [],
   },
   {
     id: 'nodejs',

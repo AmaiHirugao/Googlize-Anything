@@ -143,11 +143,11 @@ const verified = await plugin.invokeTool('googlize_verify', {
 誰もが知るオープンプロジェクト・パブリックドメイン系の 4 サイト（非公式レイアウト再構成デモ・独自幾何学アイコン・権利者非提携の免責表記付き）に対して、本物の `@googlize/core` パイプラインを適用した **Before / After 比較ショーケース** を同梱しています。
 
 - **入口 HTML**: `showcase/index.html`（ローカル直開き／HTTP サーバー両対応）
-- **収録 4 サイト**（いずれも実サイトの DOM・CSS 実測設計図に基づくクローン構成）:
-  1. `showcase/sites/wikipedia/` — 日本語版 Wikipedia Vector 2022 3 カラム構成（ブルー `#3366CC`、ライトテーマ、CC BY-SA / MediaWiki）
-  2. `showcase/sites/hacker-news/` — Hacker News 24px オレンジ帯・2 行番号リスト構成（オレンジ `#FF6600`、ライトテーマ）
-  3. `showcase/sites/nasa/` — NASA 86px 黒ヘッダー＆フルブリード宇宙ヒーロー構成（レッド `#F64137`、ダークテーマ、宇宙軌道 `<canvas>` 除外保護）
-  4. `showcase/sites/nodejs/` — Node.js ダーク 2 カラム＆コードエディタ構成（グリーン `#417E38`、ダークテーマ、六角形グリッド `<canvas>` 除外保護）
+- **収録 4 サイト**（いずれも実サイトの DOM・CSS 計測値＋本物の公式ロゴ／パブリックドメイン写真を用いた忠実クローン）:
+  1. `showcase/sites/wikipedia/` — 日本語版 Wikipedia Vector 2022 3 カラム構成（ブルー `#3366CC`、公式パズル地球儀・日本語ワードマーク・Wikimedia ロゴ）
+  2. `showcase/sites/hacker-news/` — Hacker News 24px オレンジ帯・2 行番号リスト構成（オレンジ `#FF6600`、公式 `y18.svg`）
+  3. `showcase/sites/nasa/` — NASA 86px 黒ヘッダー＆実写宇宙ヒーロー構成（レッド `#F64137`、公式 Meatball SVG・ISS 船外活動＆観測実写写真 5 枚）
+  4. `showcase/sites/nodejs/` — Node.js ダーク 2 カラム＆コードエディタ構成（グリーン `#417E38`、公式 Node.js ロゴ SVG・六角形グリッド `<canvas>` 除外保護）
 
 ```bash
 # 本物の @googlize/core パイプラインでショーケースを再生成
