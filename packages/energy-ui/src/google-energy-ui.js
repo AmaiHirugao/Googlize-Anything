@@ -159,6 +159,7 @@ export class EnergyOrb extends BaseHTMLElement {
     this._t = 0;
     this._lastTs = 0;
     this._respondProgress = 0;
+    this._listenElapsed = 0;
 
     this.shadowRoot.innerHTML = `
       <style>
@@ -184,7 +185,12 @@ export class EnergyOrb extends BaseHTMLElement {
   connectedCallback() {
     this._syncAttributes();
     this._resizeCanvas();
-    this._start();
+    // 待機状態（idle）ではアニメーションループを回さず静止フレームのみ描画する
+    if (this._state === 'idle') {
+      this._render(0);
+    } else {
+      this._start();
+    }
   }
 
   disconnectedCallback() {
@@ -196,6 +202,14 @@ export class EnergyOrb extends BaseHTMLElement {
     if (name === 'state') {
       this._state = newVal || 'idle';
       if (this._state === 'responding') this._respondProgress = 0;
+      if (this._state === 'listening') this._listenElapsed = 0;
+      if (this._state === 'idle') {
+        this._stop();
+        this._render(0);
+      } else {
+        this._start();
+      }
+      return;
     } else if (name === 'mode') {
       this._mode = newVal || 'dialogue';
     } else if (name === 'palette') {
@@ -207,14 +221,24 @@ export class EnergyOrb extends BaseHTMLElement {
       this._resizeCanvas();
     } else if (name === 'audio-level') {
       this._targetAudio = Math.max(0, Math.min(1, parseFloat(newVal) || 0));
+      if (this._state === 'listening' && this._targetAudio > 0.02 && !this._raf) {
+        this._start();
+        return;
+      }
     }
+    if (!this._raf) this._render(0);
   }
 
   setState(state) { this.setAttribute('state', state); }
   setMode(mode) { this.setAttribute('mode', mode); }
   setPalette(name) { this.removeAttribute('key-color'); this.setAttribute('palette', name); }
   setKeyColor(hex) { this.setAttribute('key-color', hex); }
-  setAudioLevel(level) { this._targetAudio = Math.max(0, Math.min(1, Number(level) || 0)); }
+  setAudioLevel(level) {
+    this._targetAudio = Math.max(0, Math.min(1, Number(level) || 0));
+    if (this._state === 'listening' && this._targetAudio > 0.02 && !this._raf) {
+      this._start();
+    }
+  }
 
   _syncAttributes() {
     this._state = this.getAttribute('state') || 'idle';
@@ -239,8 +263,12 @@ export class EnergyOrb extends BaseHTMLElement {
     const tick = (now) => {
       const dt = Math.min(0.05, (now - this._lastTs) / 1000);
       this._lastTs = now;
-      this._render(dt);
-      this._raf = requestAnimationFrame(tick);
+      const shouldContinue = this._render(dt);
+      if (shouldContinue) {
+        this._raf = requestAnimationFrame(tick);
+      } else {
+        this._raf = null;
+      }
     };
     this._raf = requestAnimationFrame(tick);
   }
@@ -254,13 +282,19 @@ export class EnergyOrb extends BaseHTMLElement {
 
   _render(dt) {
     const reduced = prefersReducedMotion();
-    const speedMap = { idle: 0.75, listening: 1.85, thinking: 2.8, responding: 1.3 };
-    const speed = reduced ? 0.15 : (speedMap[this._state] || 1.0);
+    const speedMap = { idle: 0, listening: 1.85, thinking: 2.8, responding: 1.3 };
+    const speed = (reduced || this._state === 'idle') ? 0 : (speedMap[this._state] || 0);
     this._t += dt * speed;
     this._audioLevel += (this._targetAudio - this._audioLevel) * Math.min(1, dt * 10);
 
+    if (this._state === 'listening') {
+      this._listenElapsed += dt;
+    } else {
+      this._listenElapsed = 0;
+    }
+
     if (this._state === 'responding') {
-      this._respondProgress = Math.min(1, this._respondProgress + dt * 0.65);
+      this._respondProgress = Math.min(1, this._respondProgress + dt * 0.9);
     } else {
       this._respondProgress = 0;
     }
@@ -283,10 +317,14 @@ export class EnergyOrb extends BaseHTMLElement {
       ? 1 - 0.58 * (1 - Math.pow(1 - this._respondProgress, 2))
       : 1;
 
+    // 待機状態（idle）では呼吸・回転を行わず静かに静止する
+    const listenPulseEnv = this._state === 'listening'
+      ? Math.sin(Math.min(1, this._listenElapsed / 1.45) * Math.PI)
+      : 0;
     const breath = this._state === 'idle'
-      ? 1 + 0.045 * Math.sin(this._t * 1.8)
+      ? 1
       : this._state === 'listening'
-        ? 0.94 + 0.18 * this._audioLevel + 0.05 * Math.sin(this._t * 3.5)
+        ? 1 + 0.14 * this._audioLevel + 0.06 * listenPulseEnv
         : this._state === 'thinking'
           ? 1.02 + 0.06 * Math.sin(this._t * 2.6)
           : 1;
@@ -294,7 +332,7 @@ export class EnergyOrb extends BaseHTMLElement {
     const R = S * 0.27 * breath * recedeScale;
 
     // 1. Soft outer ambient aura
-    const auraR = R * (this._state === 'listening' ? 1.85 + this._audioLevel * 0.35 : 1.65);
+    const auraR = R * (this._state === 'listening' ? 1.65 + 0.2 * listenPulseEnv + this._audioLevel * 0.35 : 1.65);
     const aura = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, auraR);
     aura.addColorStop(0, this._rgba(pal.primary, 0.32 * baseOpacity * recedeAlpha));
     aura.addColorStop(0.55, this._rgba(pal.shift, 0.14 * baseOpacity * recedeAlpha));
@@ -305,20 +343,18 @@ export class EnergyOrb extends BaseHTMLElement {
     ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
     ctx.fill();
 
-    // 2. Listening ripples (gathering presence)
-    if (this._state === 'listening' && !reduced) {
-      const waveCount = 2;
-      for (let i = 0; i < waveCount; i++) {
-        const phase = (this._t * 0.65 + i / waveCount) % 1;
-        // Inward gathering ring + subtle outward resonance
-        const ringR = R * (1.75 - phase * 0.82) + this._audioLevel * 8;
-        const ringAlpha = Math.sin(phase * Math.PI) * (0.28 + 0.32 * this._audioLevel) * baseOpacity;
-        ctx.strokeStyle = this._rgba(pal.glow, ringAlpha);
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+    // 2. Listening ripple (アクション直後のワンショット波紋、または実音声入力中のみ)
+    if (this._state === 'listening' && !reduced && (this._listenElapsed < 1.45 || this._audioLevel > 0.02)) {
+      const phase = this._audioLevel > 0.02
+        ? (this._t * 0.65) % 1
+        : Math.min(1, this._listenElapsed / 1.45);
+      const ringR = R * (1.75 - phase * 0.82) + this._audioLevel * 8;
+      const ringAlpha = Math.sin(phase * Math.PI) * (0.26 + 0.32 * this._audioLevel) * baseOpacity;
+      ctx.strokeStyle = this._rgba(pal.glow, ringAlpha);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+      ctx.stroke();
     }
 
     // 3. Layered translucent lobes with "1 + 1 = 3" additive luminance ('lighter')
@@ -329,7 +365,7 @@ export class EnergyOrb extends BaseHTMLElement {
       ? R * 0.36
       : this._state === 'listening'
         ? R * (0.14 + this._audioLevel * 0.14)
-        : R * 0.16;
+        : R * 0.14;
 
     const lobes = [
       { color: pal.primary, angle: this._t * 0.9, dist: orbit * 0.9, rad: R * 0.95, alpha: 0.72 },
@@ -364,6 +400,15 @@ export class EnergyOrb extends BaseHTMLElement {
     ctx.fill();
 
     ctx.restore();
+
+    if (reduced || this._state === 'idle') return false;
+    if (this._state === 'listening' && this._listenElapsed >= 1.45 && this._targetAudio <= 0.02 && this._audioLevel <= 0.02) {
+      return false;
+    }
+    if (this._state === 'responding' && this._respondProgress >= 1) {
+      return false;
+    }
+    return true;
   }
 
   _rgba(hex, a) {
@@ -464,36 +509,64 @@ export class EnergyBar extends BaseHTMLElement {
           pointer-events: none;
         }
 
-        /* Idle: Content is always king — 待機時は静かで落ち着いたピル面のみ（常時ネオン発光しない） */
-        :host([mode="dialogue"]) .energy-ring { opacity: 0; }
-        :host([mode="dialogue"]) .energy-halo { opacity: 0; }
-        :host([mode="utility"]) .energy-ring  { opacity: 0; }
-        :host([mode="utility"]) .energy-halo  { opacity: 0; }
+        /* Idle: Content is always king — 待機時は静かで落ち着いたピル面のみ（常時発光・無限ループなし） */
+        :host([mode="dialogue"]) .energy-ring { opacity: 0; animation: none; }
+        :host([mode="dialogue"]) .energy-halo { opacity: 0; animation: none; }
+        :host([mode="utility"]) .energy-ring  { opacity: 0; animation: none; }
+        :host([mode="utility"]) .energy-halo  { opacity: 0; animation: none; }
 
-        /* Listening: ユーザー入力・発話に呼応する「ほのかな輝き」 */
-        :host([state="listening"]) .energy-ring { opacity: 0.62; animation: flow 5.2s ease infinite; }
-        :host([state="listening"]) .energy-halo { opacity: 0.14; animation: flow 5.2s ease infinite; }
-        :host([mode="utility"][state="listening"]) .energy-ring { opacity: 0.48; }
-        :host([mode="utility"][state="listening"]) .energy-halo { opacity: 0.09; }
+        /* Listening: フォーカス・起動アクションの瞬間だけ 1 回流れて即退潮するワンショット応答（放置時に光り続けない） */
+        :host([state="listening"]) .energy-ring {
+          animation: energyBarListenRing 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        :host([state="listening"]) .energy-halo {
+          animation: energyBarListenHalo 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        :host([mode="utility"][state="listening"]) .energy-ring {
+          animation: energyBarListenRingUtility 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        :host([mode="utility"][state="listening"]) .energy-halo {
+          animation: energyBarListenHaloUtility 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
 
-        /* Thinking: AI が思考中であることを明瞭かつ上品に伝える内部シマー＋穏やかな輪郭光 */
+        /* Thinking: AI が実際に処理中であることを上品に伝える内部シマー＋穏やかな輪郭光 */
         :host([state="thinking"]) .energy-ring { opacity: 0.85; animation: flow 2.8s ease-in-out infinite; }
         :host([state="thinking"]) .energy-halo { opacity: 0.22; animation: flow 2.8s ease-in-out infinite; }
         :host([mode="utility"][state="thinking"]) .energy-halo { opacity: 0.13; }
         :host([state="thinking"]) .inner::after { opacity: 1; animation: sweep 1.85s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
-        /* Responding: 回答の準備ができた瞬間にスッと静かに後退（recede） */
-        :host([state="responding"]) .energy-ring { opacity: 0.14; transition: opacity 0.8s ease; }
-        :host([state="responding"]) .energy-halo { opacity: 0.02; transition: opacity 0.8s ease; }
+        /* Responding: 回答の準備ができた瞬間にスッと完全退潮（recede） */
+        :host([state="responding"]) .energy-ring { opacity: 0; transition: opacity 0.65s ease; }
+        :host([state="responding"]) .energy-halo { opacity: 0; transition: opacity 0.65s ease; }
 
+        @keyframes energyBarListenRing {
+          0%   { opacity: 0; background-position: 0% 50%; }
+          24%  { opacity: 0.72; background-position: 38% 50%; }
+          62%  { opacity: 0.44; background-position: 80% 50%; }
+          100% { opacity: 0; background-position: 100% 50%; }
+        }
+        @keyframes energyBarListenRingUtility {
+          0%   { opacity: 0; background-position: 0% 50%; }
+          24%  { opacity: 0.56; background-position: 38% 50%; }
+          62%  { opacity: 0.34; background-position: 80% 50%; }
+          100% { opacity: 0; background-position: 100% 50%; }
+        }
+        @keyframes energyBarListenHalo {
+          0%   { opacity: 0; background-position: 0% 50%; }
+          24%  { opacity: 0.2; background-position: 38% 50%; }
+          62%  { opacity: 0.09; background-position: 80% 50%; }
+          100% { opacity: 0; background-position: 100% 50%; }
+        }
+        @keyframes energyBarListenHaloUtility {
+          0%   { opacity: 0; background-position: 0% 50%; }
+          24%  { opacity: 0.14; background-position: 38% 50%; }
+          62%  { opacity: 0.06; background-position: 80% 50%; }
+          100% { opacity: 0; background-position: 100% 50%; }
+        }
         @keyframes flow {
           0%   { background-position: 0% 50%; }
           50%  { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
-        }
-        @keyframes breathe {
-          0%, 100% { transform: scale(1); }
-          50%      { transform: scale(1.015); }
         }
         @keyframes sweep {
           0%   { transform: translateX(-100%); }
@@ -578,11 +651,13 @@ export class EnergyPulse extends BaseHTMLElement {
           transform: translate(18%, 10%) rotate(-12deg);
         }
 
-        :host([state="idle"]) .a { animation: idleA 3.6s ease-in-out infinite; opacity: 0.75; }
-        :host([state="idle"]) .b { animation: idleB 3.6s ease-in-out infinite; opacity: 0.65; }
+        /* Idle: 待機状態ではアニメーションを完全停止し、静かに静止する */
+        :host([state="idle"]) .a { animation: none; opacity: 0.72; }
+        :host([state="idle"]) .b { animation: none; opacity: 0.62; }
 
-        :host([state="listening"]) .a { animation: listenA 1.4s ease-in-out infinite; opacity: 0.95; }
-        :host([state="listening"]) .b { animation: listenB 1.4s ease-in-out infinite; opacity: 0.9; }
+        /* Listening: アクション直後に 1 回だけ反応して静止へ戻るワンショット動作 */
+        :host([state="listening"]) .a { animation: listenOnceA 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0.92; }
+        :host([state="listening"]) .b { animation: listenOnceB 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0.86; }
 
         :host([state="thinking"]) .a { animation: thinkA 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; opacity: 1; }
         :host([state="thinking"]) .b { animation: thinkB 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; opacity: 1; }
@@ -590,21 +665,15 @@ export class EnergyPulse extends BaseHTMLElement {
         :host([state="responding"]) .a { transform: translate(0, 0) scale(0.75) rotate(45deg); opacity: 0.45; }
         :host([state="responding"]) .b { transform: translate(0, 0) scale(0.75) rotate(45deg); opacity: 0.35; }
 
-        @keyframes idleA {
-          0%, 100% { transform: translate(-16%, -8%) rotate(10deg) scale(0.96); }
-          50%      { transform: translate(-10%, -4%) rotate(18deg) scale(1.04); }
+        @keyframes listenOnceA {
+          0%   { transform: translate(-18%, -10%) rotate(12deg) scale(1); }
+          42%  { transform: translate(-4%, -2%) rotate(22deg) scale(1.1); }
+          100% { transform: translate(-18%, -10%) rotate(12deg) scale(1); }
         }
-        @keyframes idleB {
-          0%, 100% { transform: translate(16%, 8%) rotate(-10deg) scale(0.96); }
-          50%      { transform: translate(10%, 4%) rotate(-18deg) scale(1.04); }
-        }
-        @keyframes listenA {
-          0%, 100% { transform: translate(-20%, -10%) scale(0.92); }
-          50%      { transform: translate(-4%, -2%) scale(1.12); }
-        }
-        @keyframes listenB {
-          0%, 100% { transform: translate(20%, 10%) scale(0.92); }
-          50%      { transform: translate(4%, 2%) scale(1.12); }
+        @keyframes listenOnceB {
+          0%   { transform: translate(18%, 10%) rotate(-12deg) scale(1); }
+          42%  { transform: translate(4%, 2%) rotate(-22deg) scale(1.1); }
+          100% { transform: translate(18%, 10%) rotate(-12deg) scale(1); }
         }
         @keyframes thinkA {
           0%   { transform: translate(-20%, -10%) rotate(0deg) scale(1); }

@@ -111,7 +111,7 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
   assert.ok(contrastRatio('#FFFFFF', '#000000') >= 20);
 });
 
-test('Step 2: @googlize/energy-ui が外部依存ゼロの ES Module として読み込める', () => {
+test('Step 2: @googlize/energy-ui が外部依存ゼロの ES Module として読み込め、待機・放置で無限アニメーションしない', () => {
   assert.equal(typeof EnergyUI.EnergyOrb, 'function');
   assert.equal(typeof EnergyUI.EnergyBar, 'function');
   assert.equal(typeof EnergyUI.EnergyPulse, 'function');
@@ -119,6 +119,16 @@ test('Step 2: @googlize/energy-ui が外部依存ゼロの ES Module として�
   assert.ok(EnergyUI.ENERGY_PALETTES.blue);
   assert.ok(EnergyUI.ENERGY_PALETTES.green);
   assert.equal(EnergyUI.resolvePalette('blue', '#34A853').primary, '#34A853');
+
+  const energySrc = fs.readFileSync(
+    path.resolve(import.meta.dirname, '../packages/energy-ui/src/google-energy-ui.js'),
+    'utf8',
+  );
+  // 待機状態（idle）やフォーカス直後（listening）に無限ループ（infinite）アニメーションを使わないこと
+  assert.doesNotMatch(energySrc, /:host\(\[state="idle"\]\)[^\n]*infinite/);
+  assert.doesNotMatch(energySrc, /:host\(\[state="listening"\]\)[^\n]*infinite/);
+  assert.match(energySrc, /energyBarListenRing 1\.45s[^\n]*forwards/);
+  assert.match(energySrc, /:host\(\[state="idle"\]\)\s*\.a\s*\{\s*animation:\s*none;/);
 });
 
 test('Step 3: SVG と PNG（4x スーパーサンプリング + Lanczos）の変換と冪等性', () => {
