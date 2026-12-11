@@ -1,303 +1,490 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Node.js — Open-Source JavaScript Runtime（UI Demo）</title>
+  <title>Node.js — Run JavaScript Everywhere</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #ffffff;
-      color: #0f172a;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
-      font-size: 14px;
+      background: #0d121c;
+      color: #f6f7f9;
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
       line-height: 1.6;
     }
-    a { color: #339933; text-decoration: none; }
+    a { color: inherit; text-decoration: none; }
 
+    /* ── Top Amber Security Release Banner (40px) ── */
+    .security-banner {
+      width: 100%;
+      height: 40px;
+      background: #9c621d;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 0 40px;
+    }
+    .security-banner a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .banner-close {
+      position: absolute;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* ── 64px Dark Navbar ── */
     header.node-header {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 12px 28px;
+      width: 100%;
+      height: 64px;
+      padding: 0 32px;
+      background: #0d121c;
+      border-bottom: 1px solid #2c3437;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-    }
-    .header-left {
-      display: flex;
-      align-items: center;
       gap: 20px;
     }
-    .brand {
+    .nav-left {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 16px;
+      gap: 24px;
+    }
+    .node-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-weight: 800;
-      color: #0f172a;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      color: #ffffff;
     }
     nav.node-nav {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 500;
+      gap: 18px;
+      font-size: 14px;
+      color: #d9e1e4;
     }
     nav.node-nav a {
-      color: #334155;
+      color: #d9e1e4;
       padding: 6px 8px;
+      white-space: nowrap;
     }
-    .header-actions {
+    .beta-pill {
+      border: 1px solid #2c3437;
+      border-radius: 6px;
+      padding: 5px 10px !important;
+      color: #f6f7f9 !important;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .search-wrap {
+      width: 248px;
+    }
+    form.prompt-bar {
       display: flex;
       align-items: center;
       gap: 8px;
+      width: 100%;
+      height: 40px;
+      padding: 0 10px 0 12px;
+      background: #0d121c;
+      border: 1px solid #2c3437;
+      border-radius: 6px;
+    }
+    form.prompt-bar input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #f6f7f9;
+      font-size: 13.5px;
+    }
+    form.prompt-bar input::placeholder { color: #929fa5; }
+    .kbd-shortcut {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #929fa5;
+      background: #1b2230;
+      border: 1px solid #2c3437;
+      border-radius: 4px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      background: transparent;
+      border: none;
+      color: #d9e1e4;
+      cursor: pointer;
+    }
+
+    /* ── Main Hero 2-Column Layout (1056px: 400px | 112px gap | 544px) ── */
+    section.node-hero {
+      position: relative;
+      padding: 58px 32px 48px;
+      overflow: hidden;
+    }
+    #node-hex-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1056px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 400px minmax(0, 544px);
+      justify-content: space-between;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero-left h1 {
+      margin: 0 0 20px;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.8) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-left p.lead {
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #d9e1e4;
+    }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
     }
     .btn-primary {
-      background: #339933;
+      width: 100%;
+      height: 46px;
+      background: #14261a;
       color: #ffffff;
-      border: 1px solid #2b822b;
+      border: 1px solid #417e38;
       border-radius: 6px;
-      padding: 8px 16px;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
     }
     .btn-secondary {
-      background: #f8fafc;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+      width: 100%;
+      min-height: 68px;
+      padding: 12px 16px;
+      background: rgba(17, 24, 39, 0.65);
+      color: #f6f7f9;
+      border: 1px solid #2c3437;
       border-radius: 6px;
-      padding: 7px 14px;
-      font-size: 12.5px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .btn-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: #929fa5;
     }
 
-    /* 方眼紙グリッド＋広い同色縦余白（compactNav 自動発動の検証ケース） */
-    section.node-hero {
-      background-color: #ffffff;
-      background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-      background-size: 28px 28px;
-      padding: 40px 28px 34px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .hero-grid {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      color: #339933;
-      margin: 0 0 8px;
-    }
-    .hero-grid h1 {
-      margin: 0 0 10px;
-      font-size: 34px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      color: #0f172a;
-    }
-    .hero-lead {
-      margin: 0 0 18px;
-      color: #475569;
-      font-size: 14.5px;
-    }
-    .prompt-wrap {
-      max-width: 560px;
-      margin-bottom: 14px;
-    }
-    .prompt-bar {
+    /* Partner tile grid (6 + 2 centered) */
+    .partner-grid {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .partner-tile {
+      width: 58px;
+      height: 36px;
       border-radius: 6px;
-      padding: 5px 6px 5px 14px;
+      background: #111827;
+      border: 1px solid #2c3437;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #929fa5;
     }
-    .prompt-bar input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 13.5px;
-      color: #0f172a;
-      min-width: 0;
+    .partner-caption {
+      text-align: center;
+      font-size: 12px;
+      color: #929fa5;
+      margin: 0;
     }
-    .chip-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .chip {
-      padding: 4px 10px;
-      font-size: 11.5px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #334155;
-      border-radius: 4px;
+    .partner-caption a,
+    .learn-link a {
+      color: #84ba64;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
-    .runtime-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+    /* Right Column: Tabbed Code Box Widget (544px) */
+    .code-widget {
+      background: #0d121c;
+      border: 1px solid #2c3437;
       border-radius: 8px;
-      padding: 14px;
+      overflow: hidden;
     }
-    .runtime-head {
+    .code-tabs {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 12px;
+      gap: 16px;
+      border-bottom: 1px solid #2c3437;
+      font-size: 13px;
+      color: #929fa5;
+      overflow: hidden;
+    }
+    .code-tab {
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .code-tab.active {
+      color: #84ba64;
+      border-bottom-color: #84ba64;
+      font-weight: 600;
+    }
+    pre.code-body {
+      margin: 0;
+      padding: 18px 20px;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+    .ln { color: #556171; display: inline-block; width: 22px; text-align: right; margin-right: 14px; user-select: none; }
+    .c-cm { color: #6e7f91; }
+    .c-kw { color: #c792ea; }
+    .c-fn { color: #82aaff; }
+    .c-st { color: #c3e88d; }
+    .c-nu { color: #f78c6c; }
+
+    .code-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      padding: 10px 14px;
+      border-top: 1px solid #2c3437;
+      font-size: 12.5px;
+      color: #d9e1e4;
+    }
+    .copy-btn {
+      background: #111827;
+      color: #d9e1e4;
+      border: 1px solid #2c3437;
+      border-radius: 5px;
+      padding: 5px 10px;
       font-size: 12px;
-      font-weight: 600;
-      color: #475569;
+      cursor: pointer;
     }
-    .live-badge {
-      padding: 2px 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-      background: #dcfce7;
-      color: #166534;
-      border-radius: 4px;
-    }
-    #eventloop-canvas {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 4px;
-    }
-
-    main.node-main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 28px 36px;
-    }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    article.feature-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 16px 18px;
-    }
-    .feature-card h3 {
-      margin: 0 0 6px;
-      font-size: 15.5px;
-      color: #0f172a;
-    }
-    .feature-card p {
-      margin: 0;
+    .learn-link {
+      text-align: center;
       font-size: 13px;
-      color: #475569;
+      color: #d9e1e4;
+      margin: 16px 0 0;
     }
 
-    footer.demo-footer {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 28px 28px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 11.5px;
-      color: #64748b;
+    /* Footer Release Pills */
+    footer.node-footer {
+      max-width: 1056px;
+      margin: 8px auto 0;
+      padding: 16px 0 28px;
+      border-top: 1px solid #1e2633;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: #929fa5;
+    }
+    .release-pills {
+      display: flex;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rel-lts {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+    }
+    .rel-alpha {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fcd34d;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
     }
   </style>
 </head>
 <body>
+  <div class="security-banner">
+    <a href="#security">December Security Release is available ↗</a>
+    <button type="button" class="banner-close" aria-label="Close">×</button>
+  </div>
+
   <header class="node-header" role="banner">
-    <div class="header-left">
-      <div class="brand">
-        <!-- オリジナル六角形ランタイムエンブレム（#339933 アンカー、公式ロゴ非使用） -->
-        <svg id="node-brand-logo" width="32" height="32" viewBox="0 0 36 36" aria-label="JS Runtime Emblem">
-          <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#339933" />
-          <polygon points="18,9 26,13.6 26,22.4 18,27 10,22.4 10,13.6" fill="#ffffff" />
-          <polygon points="18,13 22.5,15.6 22.5,20.4 18,23 13.5,20.4 13.5,15.6" fill="#339933" />
+    <div class="nav-left">
+      <a class="node-brand" href="#top">
+        <span>node</span>
+        <!-- オリジナル緑六角形 JS ランタイムマーク（#417E38 アンカー・公式ロゴ非複製） -->
+        <svg id="node-hex-logo" width="22" height="24" viewBox="0 0 24 26" aria-label="JS Runtime Hex Emblem">
+          <polygon points="12,1 23,7.2 23,18.8 12,25 1,18.8 1,7.2" fill="#417E38" />
+          <polygon points="12,6 18,9.5 18,16.5 12,20 6,16.5 6,9.5" fill="#0d121c" />
+          <circle cx="12" cy="13" r="2.6" fill="#84BA64" />
         </svg>
-        <span>Node.js</span>
-      </div>
+      </a>
       <nav class="node-nav" role="navigation">
         <a href="#learn">Learn</a>
         <a href="#about">About</a>
         <a href="#download">Download</a>
-        <a href="#docs">Docs</a>
         <a href="#blog">Blog</a>
+        <a href="#docs">Docs</a>
+        <a class="beta-pill" href="#beta">Beta Docs ↗</a>
+        <a href="#contribute">Contribute ↗</a>
       </nav>
     </div>
-    <div class="header-actions">
-      <button type="button" class="btn-secondary">v22 LTS</button>
-      <button type="button" class="btn-primary">Download</button>
+
+    <div class="nav-right">
+      <div class="search-wrap">
+        <form class="prompt-bar" onsubmit="return false;" aria-label="Search Node.js docs">
+          <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="#929fa5" stroke-width="1.8" />
+            <line x1="12.8" y1="12.8" x2="17.5" y2="17.5" stroke="#929fa5" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input type="text" placeholder="Start typing..." />
+          <span class="kbd-shortcut">⌘ K</span>
+        </form>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Theme">◐</button>
+      <button type="button" class="icon-btn" aria-label="Language">文A</button>
     </div>
   </header>
 
   <section class="node-hero">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">Open-Source Cross-Platform Runtime — MIT</p>
-        <h1>Run JavaScript Everywhere</h1>
-        <p class="hero-lead">方眼紙グリッドと広い白縦余白を持つ開発者向けポータルで、適応型コンパクトナビ（compactNav）と &lt;canvas&gt; 保護を実証します。</p>
+    <canvas id="node-hex-canvas" width="1280" height="600"></canvas>
 
-        <div class="prompt-wrap">
-          <form class="prompt-bar" onsubmit="return false;" aria-label="API ドキュメント検索">
-            <input type="text" placeholder="API・ガイドを検索（例: node:test, ESM imports, Streams）" />
-            <button type="submit" class="btn-primary">Docs 検索</button>
-          </form>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <h1>Run JavaScript<br />Everywhere</h1>
+        <p class="lead">
+          Node.js® is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts.
+        </p>
+
+        <div class="cta-stack">
+          <button type="button" class="btn-primary">Get Node.js®</button>
+          <button type="button" class="btn-secondary">
+            <span>Get security support</span>
+            <span class="btn-sub">for EOL Node.js versions</span>
+          </button>
         </div>
 
-        <div class="chip-row">
-          <span class="chip">v22 LTS</span>
-          <span class="chip">Zero Dependencies</span>
-          <span class="chip">node:test</span>
-          <span class="chip">ESM Native</span>
+        <div class="partner-grid" aria-label="Ecosystem supporters">
+          <span class="partner-tile">■</span>
+          <span class="partner-tile">◆</span>
+          <span class="partner-tile">◎</span>
+          <span class="partner-tile">⬡</span>
+          <span class="partner-tile">☁</span>
+          <span class="partner-tile">▲</span>
+          <span class="partner-tile">●</span>
+          <span class="partner-tile">✦</span>
         </div>
+        <p class="partner-caption">
+          Node.js is proudly supported by<br />the partners above <a href="#partners">and more</a>.
+        </p>
       </div>
 
-      <div class="runtime-card">
-        <div class="runtime-head">
-          <span>EVENT LOOP · LIVE CANVAS (EXCLUDED)</span>
-          <span class="live-badge">ACTIVE</span>
+      <div class="hero-right">
+        <div class="code-widget">
+          <div class="code-tabs">
+            <span class="code-tab active">Create an HTTP Server</span>
+            <span class="code-tab">Write Tests</span>
+            <span class="code-tab">Read and Hash a File</span>
+            <span class="code-tab">Streams Pipeline</span>
+          </div>
+          <pre class="code-body"><code><span class="ln">1</span><span class="c-cm">// server.mjs</span>
+<span class="ln">2</span><span class="c-kw">import</span> { createServer } <span class="c-kw">from</span> <span class="c-st">'node:http'</span>;
+<span class="ln">3</span>
+<span class="ln">4</span><span class="c-kw">const</span> server = <span class="c-fn">createServer</span>((req, res) =&gt; {
+<span class="ln">5</span>  res.<span class="c-fn">writeHead</span>(<span class="c-nu">200</span>, { <span class="c-st">'Content-Type'</span>: <span class="c-st">'text/plain'</span> });
+<span class="ln">6</span>  res.<span class="c-fn">end</span>(<span class="c-st">'Hello World!\n'</span>);
+<span class="ln">7</span>});
+<span class="ln">8</span>
+<span class="ln">9</span><span class="c-cm">// starts a simple http server locally on port 3000</span>
+<span class="ln">10</span>server.<span class="c-fn">listen</span>(<span class="c-nu">3000</span>, <span class="c-st">'127.0.0.1'</span>, () =&gt; {
+<span class="ln">11</span>  console.<span class="c-fn">log</span>(<span class="c-st">'Listening on 127.0.0.1:3000'</span>);
+<span class="ln">12</span>});
+<span class="ln">13</span>
+<span class="ln">14</span><span class="c-cm">// run with `node server.mjs`</span></code></pre>
+          <div class="code-footer">
+            <span>JavaScript</span>
+            <button type="button" class="copy-btn">&lt;/&gt; Copy to clipboard</button>
+          </div>
         </div>
-        <canvas id="eventloop-canvas" width="380" height="210"></canvas>
+        <p class="learn-link">
+          Learn more what Node.js is able to offer with our <a href="#materials">Learning materials</a>.
+        </p>
       </div>
     </div>
+
+    <footer class="node-footer">
+      <div class="release-pills">
+        <span class="rel-lts">v26.15.0 Latest LTS</span>
+        <span class="rel-alpha">v27.0.0-alpha Latest Alpha</span>
+      </div>
+      <span>Unofficial UI Redesign Demo (Googlize-Anything Showcase) — Not affiliated with OpenJS Foundation.</span>
+    </footer>
   </section>
-
-  <main class="node-main" id="learn">
-    <div class="feature-grid">
-      <article class="feature-card">
-        <h3>組み込みテストランナー</h3>
-        <p>外部ライブラリに頼らず <code>node:test</code> と <code>node:assert</code> だけで高速にユニット・統合テストを実行できます。</p>
-      </article>
-      <article class="feature-card">
-        <h3>非同期イベント駆動 I/O</h3>
-        <p>ノンブロッキングなイベントループにより、多数の同時接続とファイル処理を軽量にさばきます。</p>
-      </article>
-      <article class="feature-card">
-        <h3>標準 ES Modules 対応</h3>
-        <p>ブラウザと共通の <code>import</code> / <code>export</code> 構文で、モノレポや CLI ツールをクリーンに構成できます。</p>
-      </article>
-    </div>
-  </main>
-
-  <footer class="demo-footer">
-    <span>非公式 UI 変換デモンストレーション（Googlize-Anything Showcase）— OpenJS Foundation とは提携していません。</span>
-    <span>Open-source runtime portal layout demo (MIT ecosystem showcase)</span>
-  </footer>
 
   <script src="./engine.js"></script>
 

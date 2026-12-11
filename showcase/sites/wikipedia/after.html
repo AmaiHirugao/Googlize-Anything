@@ -3,60 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wikipedia — フリー百科事典（UI Demo）</title>
+  <title>ウィキメディア財団 - Wikipedia</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: #ffffff;
       color: #202122;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
       font-size: 14px;
       line-height: 1.65;
     }
     a { color: #3366cc; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    header.wiki-header {
+    /* ── Vector 2022 Top Header (66px) ── */
+    header.vector-header {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 66px;
+      padding: 0 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 10px 24px;
+      gap: 20px;
       background: #ffffff;
-      border-bottom: 1px solid #a2a9b1;
     }
-    .brand {
+    .header-start {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .menu-btn {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: #202122;
+      cursor: pointer;
+      padding: 0;
+    }
+    .mw-logo {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-family: 'Linux Libertine', Georgia, 'Hiragino Mincho ProN', serif;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
       color: #202122;
-      line-height: 1.1;
     }
-    .brand-sub {
+    .mw-logo:hover { text-decoration: none; }
+    .mw-logo-wordmark {
+      font-family: 'Linux Libertine', 'Georgia', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      color: #000000;
+    }
+    .mw-logo-tagline {
       font-size: 11px;
-      color: #54595d;
+      color: #202122;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
     }
-    .prompt-bar {
+
+    .header-search-wrap {
+      flex: 1;
+      max-width: 474px;
+      margin-left: 28px;
+      margin-right: auto;
+    }
+    form.prompt-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex: 1;
-      max-width: 520px;
+      width: 100%;
+      height: 32px;
       background: #ffffff;
       border: 1px solid #a2a9b1;
       border-radius: 2px;
-      padding: 3px 4px 3px 10px;
+      overflow: hidden;
     }
-    .prompt-bar input {
+    .search-icon {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 8px 0 10px;
+      color: #72777d;
+      flex-shrink: 0;
+    }
+    form.prompt-bar input {
       flex: 1;
+      height: 100%;
       border: none;
       outline: none;
       background: transparent;
@@ -64,232 +102,333 @@
       color: #202122;
       min-width: 0;
     }
-    .btn-primary {
-      background: #3366cc;
-      color: #ffffff;
-      border: 1px solid #3366cc;
-      border-radius: 2px;
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-secondary {
+    form.prompt-bar input::placeholder { color: #72777d; }
+    .wiki-search-btn {
+      height: 100%;
+      padding: 0 12px;
       background: #f8f9fa;
       color: #202122;
-      border: 1px solid #a2a9b1;
-      border-radius: 2px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
+      border: none;
+      border-left: 1px solid #a2a9b1;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-    }
-    nav.header-nav {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12.5px;
       flex-shrink: 0;
     }
-    nav.header-nav a {
+    .wiki-search-btn:hover { background: #ffffff; }
+
+    nav.vector-user-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    nav.vector-user-links a {
       color: #3366cc;
-      padding: 4px 6px;
+      white-space: nowrap;
     }
 
-    .wiki-shell {
-      max-width: 1180px;
+    /* ── Vector 2022 3-Column Layout (208px | 752px | 196px) ── */
+    .mw-page-container-inner {
+      max-width: 1280px;
       margin: 0 auto;
+      padding: 20px 32px 48px;
       display: grid;
-      grid-template-columns: 200px 1fr;
+      grid-template-columns: 208px minmax(0, 752px) 196px;
       gap: 24px;
-      padding: 20px 24px 36px;
+      justify-content: center;
+      align-items: start;
     }
-    aside.sidebar {
-      background: #f8f9fa;
-      border: 1px solid #eaecf0;
-      padding: 14px;
-      align-self: start;
-    }
-    .side-heading {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #54595d;
-      border-bottom: 1px solid #eaecf0;
-      padding-bottom: 5px;
-      margin: 0 0 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .side-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 16px;
-    }
-    .nav-item {
-      display: block;
-      padding: 5px 8px;
+
+    /* Left Sidebar: TOC (no box border, pure white Vector 2022) */
+    aside.vector-toc {
       font-size: 13px;
-      color: #3366cc;
-      border-radius: 2px;
+      line-height: 1.5;
+      padding-top: 28px;
     }
-    .nav-item.active {
-      background: #eaf3ff;
+    .pinnable-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #eaecf0;
+    }
+    .pinnable-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #202122;
+    }
+    .hide-btn {
+      background: #eaecf0;
+      border: none;
+      border-radius: 2px;
+      color: #202122;
+      font-size: 11px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-list li {
+      margin: 0;
+      padding: 4px 0;
+    }
+    .toc-list a {
+      color: #3366cc;
+      display: block;
+    }
+    .toc-list a.toc-top {
       color: #202122;
       font-weight: 700;
     }
+    .toc-sub {
+      list-style: none;
+      margin: 2px 0 4px 14px;
+      padding: 0;
+    }
+    .toc-sub li { padding: 3px 0; }
+    .toc-caret {
+      display: inline-block;
+      width: 12px;
+      color: #54595d;
+      font-size: 10px;
+      margin-left: -14px;
+    }
 
-    main.wiki-main {
+    /* Center Column: Main Article (752px) */
+    main.mw-body {
       min-width: 0;
     }
-    .page-tabs {
+    .mw-first-heading-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 4px;
+    }
+    h1.firstHeading {
+      margin: 0;
+      font-family: 'Linux Libertine', 'Georgia', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      font-size: 29px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #101418;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #3366cc;
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .vector-page-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #a2a9b1;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
+      border-bottom: 1px solid #eaecf0;
+      height: 36px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .toolbar-tabs {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 100%;
+    }
+    .toolbar-tab {
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      color: #3366cc;
+      border-bottom: 2px solid transparent;
+    }
+    .toolbar-tab.selected {
+      color: #202122;
+      border-bottom-color: #202122;
+    }
+    .toolbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .site-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #202122;
+      margin-bottom: 12px;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+    .coords {
+      font-size: 11.5px;
+      color: #54595d;
+    }
+
+    .hatnote {
+      padding: 6px 0 6px 22px;
+      font-size: 13px;
+      color: #202122;
+      border-bottom: 1px solid #eaecf0;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
       gap: 8px;
     }
-    .tab-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .hatnote-mark {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: #202122;
+      flex-shrink: 0;
     }
-    .chip {
-      display: inline-block;
-      padding: 4px 10px;
-      font-size: 12px;
+
+    /* Ambox (80% width centered orange-left citation notice) */
+    .ambox {
+      width: 82%;
+      margin: 12px auto 16px;
+      background: #fbfbfb;
+      border: 1px solid #a2a9b1;
+      border-left: 10px solid #f28500;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .ambox-small {
+      font-size: 11px;
+      color: #54595d;
+      margin-top: 3px;
+    }
+
+    /* Article Content + Right-Floated Infobox */
+    .mw-parser-output::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+    .infobox {
+      float: right;
+      width: 300px;
+      margin: 0 0 16px 20px;
       background: #f8f9fa;
       border: 1px solid #a2a9b1;
-      color: #202122;
-      border-radius: 2px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
     }
-    .article-title {
-      font-family: 'Linux Libertine', Georgia, 'Hiragino Mincho ProN', serif;
-      font-size: 28px;
-      font-weight: 500;
-      margin: 0 0 4px;
-      border-bottom: 1px solid #a2a9b1;
-      padding-bottom: 6px;
+    .infobox-caption {
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.35;
       color: #000000;
+      margin-bottom: 10px;
     }
-    .article-tagline {
-      font-size: 12px;
-      color: #54595d;
-      margin: 0 0 16px;
-    }
-
-    .article-layout {
-      display: grid;
-      grid-template-columns: 1fr 270px;
-      gap: 20px;
-      align-items: start;
-    }
-    .lead-card {
-      background: #ffffff;
-      border: 1px solid #c8ccd1;
-      padding: 16px 18px;
-      margin-bottom: 18px;
-    }
-    .lead-card p {
-      margin: 0 0 10px;
-    }
-    .lead-card p:last-child { margin-bottom: 0; }
-
-    .section-h2 {
-      font-family: 'Linux Libertine', Georgia, 'Hiragino Mincho ProN', serif;
-      font-size: 20px;
-      font-weight: 500;
-      border-bottom: 1px solid #c8ccd1;
-      padding-bottom: 4px;
-      margin: 18px 0 12px;
-    }
-
-    .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .topic-card {
-      background: #f8f9fa;
-      border: 1px solid #c8ccd1;
+    .infobox-logo {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      padding: 6px 0 12px;
     }
-    .topic-thumb {
-      height: 112px;
-      display: flex;
-      align-items: flex-end;
-      padding: 10px 12px;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+    .infobox-wordmark {
+      margin-top: 8px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      color: #101418;
+      line-height: 1.1;
     }
-    .thumb-blue {
-      background: linear-gradient(135deg, #1d3f85 0%, #3366cc 55%, #6699ee 100%);
-    }
-    .thumb-teal {
-      background: linear-gradient(135deg, #145369 0%, #2a7f9e 58%, #6cb4c8 100%);
-    }
-    .topic-body {
-      padding: 12px 14px;
-    }
-    .topic-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      margin: 0 0 5px;
+    .infobox-subword {
+      font-size: 11px;
+      letter-spacing: 0.28em;
       color: #202122;
+      margin-top: 2px;
     }
-    .topic-desc {
-      margin: 0;
-      font-size: 12.5px;
-      color: #54595d;
-    }
-
-    .infobox-card {
-      background: #f8f9fa;
-      border: 1px solid #a2a9b1;
-      padding: 12px;
-      font-size: 12.5px;
-    }
-    .infobox-title {
-      background: #eaf3ff;
-      color: #202122;
-      font-weight: 700;
-      text-align: center;
-      padding: 7px 8px;
-      margin: 0 0 10px;
-      font-size: 14px;
-    }
-    table.info-table {
+    .infobox table {
       width: 100%;
       border-collapse: collapse;
     }
-    table.info-table th {
+    .infobox th {
       text-align: left;
-      color: #54595d;
-      font-weight: 600;
-      padding: 6px 4px;
-      border-bottom: 1px solid #eaecf0;
-      width: 42%;
+      vertical-align: top;
+      width: 34%;
+      padding: 5px 6px 5px 0;
+      font-weight: 700;
+      color: #202122;
     }
-    table.info-table td {
-      padding: 6px 4px;
-      border-bottom: 1px solid #eaecf0;
+    .infobox td {
+      vertical-align: top;
+      padding: 5px 0;
       color: #202122;
     }
 
-    footer.demo-footer {
-      max-width: 1180px;
+    .mw-parser-output p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+    sup.ref {
+      font-size: 10.5px;
+      color: #3366cc;
+    }
+
+    /* Right Sidebar: Appearance Widget */
+    aside.vector-appearance {
+      font-size: 13px;
+      padding-top: 28px;
+    }
+    .appearance-group {
+      padding: 10px 0;
+      border-bottom: 1px solid #eaecf0;
+    }
+    .appearance-group:last-child { border-bottom: none; }
+    .appearance-label {
+      font-size: 12.5px;
+      color: #54595d;
+      margin-bottom: 8px;
+    }
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 13px;
+      color: #202122;
+      cursor: pointer;
+    }
+    .radio-row input {
+      accent-color: #3366cc;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+
+    footer.wiki-footer {
+      max-width: 1192px;
       margin: 0 auto;
-      padding: 14px 24px 28px;
-      border-top: 1px solid #eaecf0;
+      padding: 16px 32px 28px;
+      border-top: 1px solid #c8ccd1;
       font-size: 11.5px;
-      color: #72777d;
+      color: #54595d;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -440,26 +579,43 @@ html[data-googlize-theme="true"] .insight-banner {
 }
 
 /* 4. Flat by Default — Neutral Secondary Controls + Pinpoint Primary Color with Slow One-Shot Sweep */
-html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn) {
+html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn):not([class*="close" i]) {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+}
+html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn) {
   font-family: var(--googlize-font-sans) !important;
   border-radius: var(--googlize-radius-pill) !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em;
   transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.36s ease, background-color 0.24s ease, border-color 0.24s ease;
 }
-/* セカンダリボタン: パステル塗りを廃止し、清潔な無彩色＋繊細ヘアラインへ */
-html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn) {
+/* セカンダリボタン: パステル塗りを廃止し、清潔な無彩色＋繊細ヘアラインへ（アイコン・閉じる・小型ユーティリティボタンは除外） */
+html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn):not([class*="icon" i]):not([class*="close" i]):not([class*="menu" i]):not([class*="hide" i]):not([class*="lang" i]):not([class*="explore" i]):not([class*="slide" i]):not([class*="toggle" i]) {
   background: var(--googlize-secondary-bg) !important;
   color: var(--googlize-text-primary) !important;
   border: 1px solid var(--googlize-control-border) !important;
   padding: 9px 18px !important;
 }
-html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn):hover {
+html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn):not([class*="icon" i]):not([class*="close" i]):not([class*="menu" i]):not([class*="hide" i]):not([class*="lang" i]):not([class*="explore" i]):not([class*="slide" i]):not([class*="toggle" i]):hover {
   background: var(--googlize-secondary-hover) !important;
   transform: translateY(-1.5px) scale(1.022);
+}
+/* アイコン・閉じる・インラインテキストボタン: Google Workspace 調の透明＋ホバー時のみ控えめな丸ハイライト */
+html[data-googlize-theme="true"] button:is([class*="icon" i], [class*="close" i], [class*="menu" i], [class*="explore" i], [class*="lang" i]) {
+  background: transparent !important;
+  border: none !important;
+}
+html[data-googlize-theme="true"] button:is([class*="icon" i], [class*="close" i], [class*="menu" i], [class*="explore" i], [class*="lang" i]):hover {
+  background: var(--googlize-surface-muted) !important;
+}
+html[data-googlize-theme="true"] button[class*="hide" i] {
+  background: var(--googlize-surface-muted) !important;
+  color: var(--googlize-text-secondary) !important;
+  border: none !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
 }
 /* プライマリ CTA: 普段は 100% クリーンなマット単色 */
 html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]) {
@@ -551,9 +707,9 @@ html[data-googlize-theme="true"] .knob-dial {
   border-top-color: var(--googlize-primary) !important;
   border-right-color: var(--googlize-shift) !important;
 }
-html[data-googlize-theme="true"] :is(th, td) {
-  border-bottom: 1px solid var(--googlize-hairline) !important;
-  padding: 11px 8px !important;
+html[data-googlize-theme="true"] table:not(.itemlist) :is(th, td) {
+  border-bottom: 1px solid var(--googlize-hairline);
+  padding: 8px 8px;
 }
 html[data-googlize-theme="true"] .eyebrow, html[data-googlize-theme="true"] .origin {
   color: var(--googlize-primary) !important;
@@ -572,14 +728,32 @@ energy-bar[data-googlize-managed="true"] {
 energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
   width: 100% !important;
   max-width: 100% !important;
+  height: auto !important;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   background: transparent !important;
   border: none !important;
   border-radius: var(--googlize-radius-pill) !important;
-  padding: 6px 8px 6px 18px !important;
+  padding: 4px 6px 4px 14px !important;
 }
 energy-bar[data-googlize-managed="true"] :is(input, textarea) {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  border: none !important;
+  background: transparent !important;
+  outline: none !important;
   font-family: var(--googlize-font-sans) !important;
   color: var(--googlize-text-primary) !important;
+}
+energy-bar[data-googlize-managed="true"] button[type="submit"] {
+  height: auto !important;
+  padding: 6px 16px !important;
+  line-height: 1.25 !important;
+  flex-shrink: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -593,10 +767,10 @@ energy-bar[data-googlize-managed="true"] :is(input, textarea) {
 </style>
 </head>
 <body>
-  <header class="wiki-header" role="banner">
-    <div class="brand">
-      <!-- オリジナル幾何学オープン百科事典エンブレム（#3366CC アンカー） -->
-      <svg id="wiki-brand-logo" width="38" height="38" viewBox="0 0 40 40" aria-label="Open Encyclopedia Emblem" data-googlize-managed="true" data-googlize-key-color="#3366CC">
+  <header class="vector-header" role="banner">
+    <div class="header-start">
+      <button type="button" class="menu-btn" aria-label="メインメニュー">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" data-googlize-managed="true" data-googlize-key-color="#3366CC">
 <defs data-googlize-managed="true">
   <linearGradient id="googlize-svg-1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#3366CC" />
@@ -609,113 +783,261 @@ energy-bar[data-googlize-managed="true"] :is(input, textarea) {
     <stop offset="100%" stop-color="#A288F2" stop-opacity="0" />
   </radialGradient>
 </defs>
-        <circle cx="20" cy="20" r="18" fill="url(#googlize-svg-1-grad)" />
-        <ellipse cx="20" cy="20" rx="8.5" ry="17" fill="none" stroke="#ffffff" stroke-width="2" />
-        <line x1="3.5" y1="15" x2="36.5" y2="15" stroke="#ffffff" stroke-width="1.8" />
-        <line x1="3.5" y1="25" x2="36.5" y2="25" stroke="#ffffff" stroke-width="1.8" />
-        <path d="M12 13 L16.2 26.5 L20 17.5 L23.8 26.5 L28 13" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <div>
-        <div class="brand-title">Wikipedia</div>
-        <div class="brand-sub">フリー百科事典 — UI Redesign Demo</div>
-      </div>
+          <path d="M2 4h16v2H2zm0 5h16v2H2zm0 5h16v2H2z" fill="url(#googlize-svg-1-grad)" />
+        </svg>
+      </button>
+      <a class="mw-logo" href="#top">
+        <!-- Vector 2022 地球儀風オリジナル幾何学 SVG（#3366CC ブランドリンクアンカー） -->
+        <svg id="wiki-globe-logo" width="44" height="44" viewBox="0 0 48 48" aria-label="Open Encyclopedia Globe" data-googlize-managed="true" data-googlize-key-color="#3366CC">
+<defs data-googlize-managed="true">
+  <linearGradient id="googlize-svg-2-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#3366CC" />
+    <stop offset="68%" stop-color="#3366CC" />
+    <stop offset="86%" stop-color="#4F57EE" />
+    <stop offset="100%" stop-color="#A288F2" />
+  </linearGradient>
+  <radialGradient id="googlize-svg-2-bloom" cx="78%" cy="22%" r="60%">
+    <stop offset="0%" stop-color="#8241F1" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#A288F2" stop-opacity="0" />
+  </radialGradient>
+</defs>
+          <circle cx="24" cy="24" r="21" fill="url(#googlize-svg-2-grad)" />
+          <ellipse cx="24" cy="24" rx="10" ry="20" fill="none" stroke="#ffffff" stroke-width="1.6" />
+          <ellipse cx="24" cy="24" rx="18" ry="8" fill="none" stroke="#ffffff" stroke-width="1.4" />
+          <line x1="3" y1="24" x2="45" y2="24" stroke="#ffffff" stroke-width="1.4" />
+          <path d="M13 15 L18 32 L24 19 L30 32 L35 15" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <div class="mw-logo-wordmark">ウィキペディア</div>
+          <div class="mw-logo-tagline">フリー百科事典</div>
+        </div>
+      </a>
     </div>
 
-    <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#3366CC" data-googlize-converge="responding">
-<form class="prompt-bar" onsubmit="return false;" aria-label="百科事典を検索または要約">
-      <input type="text" placeholder="記事を検索・要約を質問（例: デザインシステムの歴史と原則）" />
-      <button type="submit" class="btn-primary">検索</button>
-    </form>
+    <div class="header-search-wrap">
+      <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#3366CC" data-googlize-converge="responding">
+<form class="prompt-bar" onsubmit="return false;" aria-label="Wikipedia内を検索">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 20 20" data-googlize-managed="true" data-googlize-key-color="#3366CC">
+<defs data-googlize-managed="true">
+  <linearGradient id="googlize-svg-3-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#3366CC" />
+    <stop offset="68%" stop-color="#3366CC" />
+    <stop offset="86%" stop-color="#4F57EE" />
+    <stop offset="100%" stop-color="#A288F2" />
+  </linearGradient>
+  <radialGradient id="googlize-svg-3-bloom" cx="78%" cy="22%" r="60%">
+    <stop offset="0%" stop-color="#8241F1" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#A288F2" stop-opacity="0" />
+  </radialGradient>
+</defs>
+            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="#72777d" stroke-width="1.8" />
+            <line x1="12.8" y1="12.8" x2="17.5" y2="17.5" stroke="#72777d" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <input type="text" placeholder="Wikipedia内を検索" />
+        <button type="submit" class="wiki-search-btn">検索</button>
+      </form>
 </energy-bar>
+    </div>
 
-    <nav class="header-nav" role="navigation">
-      <a href="#featured">秀逸な記事</a>
-      <a href="#portal">ポータル</a>
-      <a href="#edit">編集履歴</a>
-      <button type="button" class="btn-secondary">ログイン</button>
+    <nav class="vector-user-links" role="navigation">
+      <a href="#donate">寄付</a>
+      <a href="#create">アカウント作成</a>
+      <a href="#login">ログイン</a>
     </nav>
   </header>
 
-  <div class="wiki-shell">
-    <aside class="sidebar">
-      <h3 class="side-heading">目次</h3>
-      <div class="side-nav">
-        <a class="nav-item active" href="#lead" aria-current="page">概要</a>
-        <a class="nav-item" href="#history">設計思想の変遷</a>
-        <a class="nav-item" href="#featured">関連する注目記事</a>
-        <a class="nav-item" href="#references">出典とライセンス</a>
+  <div class="mw-page-container-inner">
+    <!-- 左サイドバー: 目次 -->
+    <aside class="vector-toc" aria-label="目次">
+      <div class="pinnable-header">
+        <span class="pinnable-title">目次</span>
+        <button type="button" class="hide-btn">非表示</button>
       </div>
-      <h3 class="side-heading">言語</h3>
-      <div class="side-nav">
-        <a class="nav-item" href="#ja">日本語</a>
-        <a class="nav-item" href="#en">English</a>
-        <a class="nav-item" href="#de">Deutsch</a>
-      </div>
+      <ul class="toc-list">
+        <li><a class="toc-top" href="#top">ページ先頭</a></li>
+        <li><a href="#projects">財団のプロジェクト</a></li>
+        <li>
+          <span class="toc-caret">⌄</span><a href="#org">組織</a>
+          <ul class="toc-sub">
+            <li><a href="#board">理事会</a></li>
+            <li><a href="#members">会員資格</a></li>
+            <li><a href="#affiliates">提携団体</a>
+              <ul class="toc-sub">
+                <li><a href="#chapters">ローカル・チャプター</a></li>
+                <li><a href="#thematic">テーマ別組織</a></li>
+                <li><a href="#groups">利用者グループ</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <span class="toc-caret">⌄</span><a href="#staff">職員</a>
+          <ul class="toc-sub">
+            <li><a href="#directors">歴代の事務長</a></li>
+          </ul>
+        </li>
+        <li><a href="#history">歴史</a></li>
+        <li><a href="#other">サイト運営以外の活動</a></li>
+        <li>
+          <span class="toc-caret">⌄</span><a href="#finance">財務</a>
+          <ul class="toc-sub">
+            <li><a href="#general">全般</a></li>
+            <li><a href="#expense">支出</a></li>
+            <li><a href="#donations">寄付</a></li>
+          </ul>
+        </li>
+      </ul>
     </aside>
 
-    <main class="wiki-main">
-      <div class="page-tabs">
-        <div class="tab-group">
-          <span class="chip">本文</span>
-          <span class="chip">ノート</span>
-          <span class="chip">閲覧</span>
-          <span class="chip">ソースを編集</span>
+    <!-- 中央カラム: 記事本体 -->
+    <main class="mw-body" id="top">
+      <div class="mw-first-heading-row">
+        <h1 class="firstHeading">ウィキメディア財団</h1>
+        <button type="button" class="lang-btn">文A 185 個の言語版 ⌄</button>
+      </div>
+
+      <div class="vector-page-toolbar">
+        <div class="toolbar-tabs">
+          <a class="toolbar-tab selected" href="#article">ページ</a>
+          <a class="toolbar-tab" href="#talk">ノート</a>
         </div>
-        <div class="tab-group">
-          <button type="button" class="btn-secondary">PDF 書き出し</button>
+        <div class="toolbar-tools">
+          <a class="toolbar-tab selected" href="#read">閲覧</a>
+          <a class="toolbar-tab" href="#edit">編集</a>
+          <a class="toolbar-tab" href="#history">履歴を表示</a>
+          <a class="toolbar-tab" href="#tools">ツール ⌄</a>
         </div>
       </div>
 
-      <h1 class="article-title">デザインシステム</h1>
-      <p class="article-tagline">出典: フリー百科事典『ウィキペディア（Wikipedia）』レイアウト再現デモ</p>
+      <div class="site-sub-row">
+        <span>出典: フリー百科事典『ウィキペディア（Wikipedia）』</span>
+        <span class="coords">座標: <a href="#geo">北緯37度47分13秒 西経122度23分59秒</a></span>
+      </div>
 
-      <div class="article-layout">
+      <div class="hatnote">
+        <span class="hatnote-mark">W</span>
+        <span>ウィキペディアが公開している情報については、<a href="#wmf">Wikipedia:ウィキメディア財団</a>をご覧ください。</span>
+      </div>
+      <div class="hatnote">
+        <span class="hatnote-mark">⇄</span>
+        <span>本項で解説する財団が運営する百科事典プロジェクト「<a href="#wiki">ウィキペディア</a>」あるいは本項で解説する財団が制作したソフトウェア「<a href="#mw">MediaWiki</a>」とは異なります。</span>
+      </div>
+
+      <div class="ambox" role="note">
+        <svg width="42" height="36" viewBox="0 0 44 36" aria-hidden="true" style="flex-shrink:0;" data-googlize-managed="true" data-googlize-key-color="#3366CC">
+<defs data-googlize-managed="true">
+  <linearGradient id="googlize-svg-4-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#3366CC" />
+    <stop offset="68%" stop-color="#3366CC" />
+    <stop offset="86%" stop-color="#4F57EE" />
+    <stop offset="100%" stop-color="#A288F2" />
+  </linearGradient>
+  <radialGradient id="googlize-svg-4-bloom" cx="78%" cy="22%" r="60%">
+    <stop offset="0%" stop-color="#8241F1" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#A288F2" stop-opacity="0" />
+  </radialGradient>
+</defs>
+          <g stroke="#8a6d3b" stroke-width="1.5">
+            <path d="M4 9 Q13 5 22 9 L22 31 Q13 27 4 31 Z" fill="url(#googlize-svg-4-grad)" />
+            <path d="M40 9 Q31 5 22 9 L22 31 Q31 27 40 31 Z" fill="url(#googlize-svg-4-grad)" />
+          </g>
+          <text x="19" y="24" font-size="14" font-weight="700" fill="#54595d">?</text>
+        </svg>
         <div>
-          <article class="lead-card" id="lead">
-            <p>
-              <strong>デザインシステム</strong>（Design System）とは、デジタル製品やウェブサイト群において一貫したユーザー体験を提供するために定義される、デザイン原則・色トークン・タイポグラフィ・再利用可能な UI コンポーネントおよびガイドラインの総称である。
-            </p>
-            <p>
-              従来の静的なスタイルガイドとは異なり、現代のデザインシステムはコードベースやアクセシビリティ基準（WCAG AA 以上のコントラスト比、<code>prefers-reduced-motion</code> 対応）と密接に統合され、コンテンツの可読性を最優先とする静謐なサーフェス階層を重視する。
-            </p>
-          </article>
-
-          <h2 class="section-h2" id="featured">関連する注目記事</h2>
-          <div class="featured-grid">
-            <article class="topic-card">
-              <div class="topic-thumb thumb-blue">TYPOGRAPHY &amp; READABILITY</div>
-              <div class="topic-body">
-                <h3 class="topic-title">アクセシブルなタイポグラフィ</h3>
-                <p class="topic-desc">可変フォントと十分な行間、等幅数字（tabular-nums）を用いて長文とデータ表の判読性を両立する設計手法。</p>
-              </div>
-            </article>
-            <article class="topic-card">
-              <div class="topic-thumb thumb-teal">COLOR TOKENS &amp; CONTRAST</div>
-              <div class="topic-body">
-                <h3 class="topic-title">ヒューシフトとセマンティック配色</h3>
-                <p class="topic-desc">ブランド固有のキーカラーを保持しつつ、明度変化に応じて色相を微調整することで濁りのない発光表現を作る技術。</p>
-              </div>
-            </article>
-          </div>
+          <div>この記事は<strong>検証可能な参考文献や出典</strong>が全く示されていないか、不十分です。<a href="#add-ref">出典を追加</a>して記事の信頼性向上にご協力ください。（<a href="#tpl">このテンプレートの使い方</a>）</div>
+          <div class="ambox-small">出典検索?: <a href="#s1">"ウィキメディア財団"</a> — <a href="#s2">ニュース</a> · <a href="#s3">書籍</a> · <a href="#s4">スカラー</a> · <a href="#s5">CiNii</a> · <a href="#s6">J-STAGE</a> · <a href="#s7">NDL</a>（2022年1月）</div>
         </div>
+      </div>
 
-        <aside class="infobox-card">
-          <div class="infobox-title">デザインシステム概要</div>
-          <table class="info-table">
-            <tr><th>分類</th><td>ヒューマンインターフェース</td></tr>
-            <tr><th>主な構成要素</th><td>トークン / コンポーネント / 規約</td></tr>
-            <tr><th>推奨コントラスト</th><td>4.5:1 以上（WCAG AA）</td></tr>
-            <tr><th>配布形式</th><td>CSS 変数 / Web Components</td></tr>
-            <tr><th>記事ライセンス</th><td>CC BY-SA 4.0（デモ用要約）</td></tr>
+      <div class="mw-parser-output">
+        <aside class="infobox">
+          <div class="infobox-caption">ウィキメディア財団<br />Wikimedia Foundation, Inc</div>
+          <div class="infobox-logo">
+            <!-- 抽象化された幾何学コミュニティエンブレム（公式商標ロゴ非複製） -->
+            <svg width="78" height="72" viewBox="0 0 80 74" aria-label="Foundation Emblem" data-googlize-managed="true" data-googlize-key-color="#3366CC">
+<defs data-googlize-managed="true">
+  <linearGradient id="googlize-svg-5-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#3366CC" />
+    <stop offset="68%" stop-color="#3366CC" />
+    <stop offset="86%" stop-color="#4F57EE" />
+    <stop offset="100%" stop-color="#A288F2" />
+  </linearGradient>
+  <radialGradient id="googlize-svg-5-bloom" cx="78%" cy="22%" r="60%">
+    <stop offset="0%" stop-color="#8241F1" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#A288F2" stop-opacity="0" />
+  </radialGradient>
+</defs>
+              <circle cx="40" cy="18" r="9.5" fill="url(#googlize-svg-5-grad)" />
+              <path d="M22 25 A22 22 0 1 0 58 25 L52 31 A14 14 0 1 1 28 31 Z" fill="url(#googlize-svg-5-grad)" />
+              <path d="M31 32 L31 54 A11 11 0 0 0 38 56 L38 35 Z" fill="url(#googlize-svg-5-grad)" />
+              <path d="M49 32 L49 54 A11 11 0 0 1 42 56 L42 35 Z" fill="url(#googlize-svg-5-grad)" />
+            </svg>
+            <div class="infobox-wordmark">WIKIMEDIA</div>
+            <div class="infobox-subword">FOUNDATION</div>
+          </div>
+          <table>
+            <tr>
+              <th>創立者</th>
+              <td><a href="#jw">ジミー・ウェールズ</a>（ウィキペディア共同創立者、現ウィキメディア財団コミュニティ創立者理事）<sup class="ref">[1][2][3]</sup></td>
+            </tr>
+            <tr>
+              <th>団体種類</th>
+              <td>米国内国歳入法501条(c)(3)認定を受けた慈善団体<sup class="ref">[4]</sup></td>
+            </tr>
+            <tr>
+              <th>設立</th>
+              <td>2003年6月20日</td>
+            </tr>
+            <tr>
+              <th>本部所在地</th>
+              <td>アメリカ合衆国・カリフォルニア州サンフランシスコ</td>
+            </tr>
           </table>
         </aside>
+
+        <p>
+          <strong>ウィキメディア財団</strong>（ウィキメディアざいだん、英: Wikimedia Foundation, Inc.、略語: WMF）は、<a href="#wp">ウィキペディア</a>を運営し、その母体となる<a href="#fd">財団</a>である。ウィキペディアの創立者の一人<a href="#jw">ジミー・ウェールズ</a>によって設立され、2003年に<a href="#fl">アメリカ合衆国・フロリダ州</a>法による<a href="#npo">非営利組織</a>（非営利<a href="#corp">コーポレーション</a>）になった<sup class="ref">[3][10][11]</sup>。
+        </p>
+        <p>
+          名称の「ウィキメディア」は英語版ウィキペディアの参加者シェルドン・ランプトンが命名したもので、ウィキ（wiki）とマルチメディア（multimedia）を組み合わせた造語である<sup class="ref">[12]</sup>。「ウィキペディア財団」は誤りである。
+        </p>
+        <p>
+          同財団の目的は、ウィキを用いたオープンコンテンツの知的資源を開発するプロジェクトの促進、およびその資源を無料で広告を用いずに広く公衆に提供することにある。多言語百科事典ウィキペディアの運営に加え、多言語辞書兼シソーラスである<a href="#wt">ウィクショナリー</a>、主に学生向けの電子書籍集<a href="#wb">ウィキブックス</a>のサポートなども行っている。
+        </p>
       </div>
     </main>
+
+    <!-- 右サイドバー: 表示設定 -->
+    <aside class="vector-appearance" aria-label="表示">
+      <div class="pinnable-header">
+        <span class="pinnable-title">表示</span>
+        <button type="button" class="hide-btn">非表示</button>
+      </div>
+      <div class="appearance-group">
+        <div class="appearance-label">テキスト</div>
+        <label class="radio-row"><input type="radio" name="text-size" /> 小</label>
+        <label class="radio-row"><input type="radio" name="text-size" checked /> 標準</label>
+        <label class="radio-row"><input type="radio" name="text-size" /> 大</label>
+      </div>
+      <div class="appearance-group">
+        <div class="appearance-label">幅</div>
+        <label class="radio-row"><input type="radio" name="page-width" checked /> 標準</label>
+        <label class="radio-row"><input type="radio" name="page-width" /> 広め</label>
+      </div>
+      <div class="appearance-group">
+        <div class="appearance-label">色 (ベータ)</div>
+        <label class="radio-row"><input type="radio" name="color-mode" /> 自動</label>
+        <label class="radio-row"><input type="radio" name="color-mode" checked /> ライト</label>
+        <label class="radio-row"><input type="radio" name="color-mode" /> ダーク</label>
+      </div>
+    </aside>
   </div>
 
-  <footer class="demo-footer">
-    <span>非公式 UI 変換デモンストレーション（Googlize-Anything Showcase）— Wikimedia Foundation とは提携していません。</span>
-    <span>Layout inspired by MediaWiki open-source skin (GPLv2+ / CC BY-SA 4.0 concept)</span>
+  <footer class="wiki-footer">
+    <span>テキストはクリエイティブ・コモンズ 表示-継承ライセンス（CC BY-SA 4.0）のもとで利用可能です。</span>
+    <span>Unofficial UI Redesign Demo (Googlize-Anything Showcase) — Not affiliated with Wikimedia Foundation.</span>
   </footer>
 <script data-googlize-managed="true">
 (function(){/**

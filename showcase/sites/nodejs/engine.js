@@ -1,88 +1,63 @@
 /**
- * Node.js Async Event Loop & Throughput Visualizer (Excluded Canvas Loop)
- * Googlize パイプラインによって 1 バイトも変更されず保護されるリアルタイム描画ループ
+ * Node.js Hero Hexagonal Grid & Soft Green Glow Canvas (Excluded Real-Time Loop)
+ * Googlize パイプラインによって 1 バイトも改変されず保護される背景キャンバス
  */
-(function initEventLoopCanvas() {
-  const canvas = document.getElementById('eventloop-canvas');
+(function initNodeHexCanvas() {
+  const canvas = document.getElementById('node-hex-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  let phase = 0;
-  const stages = ['Timers', 'I/O Poll', 'Check', 'Close'];
+  let t = 0;
 
-  function draw() {
-    phase += 0.02;
-    const w = canvas.width;
-    const h = canvas.height;
-    const cx = w * 0.5;
-    const cy = h * 0.52;
-    const r = Math.min(w, h) * 0.32;
-
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(0, 0, w, h);
-
-    // 淡いグリッド
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
-    ctx.lineWidth = 1;
-    for (let x = 20; x < w; x += 24) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
-    }
-    for (let y = 20; y < h; y += 24) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
-
-    // イベントループリング
-    ctx.strokeStyle = 'rgba(51, 153, 51, 0.35)';
-    ctx.lineWidth = 5;
+  function drawHex(cx, cy, r) {
     ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 3) * i - Math.PI / 6;
+      const x = cx + r * Math.cos(a);
+      const y = cy + r * Math.sin(a);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
     ctx.stroke();
-
-    // アクティブアーク
-    ctx.strokeStyle = '#4ade80';
-    ctx.lineWidth = 5;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, phase, phase + 1.15);
-    ctx.stroke();
-
-    // 4 フェーズノード
-    ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.textAlign = 'center';
-    stages.forEach((label, idx) => {
-      const ang = (idx * Math.PI) / 2 - Math.PI / 2;
-      const nx = cx + Math.cos(ang) * r;
-      const ny = cy + Math.sin(ang) * r;
-
-      ctx.fillStyle = '#1e293b';
-      ctx.strokeStyle = '#339933';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(nx, ny, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      const lx = cx + Math.cos(ang) * (r + 28);
-      const ly = cy + Math.sin(ang) * (r + 22) + 4;
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillText(label, lx, ly);
-    });
-
-    // 中央ラベル
-    ctx.fillStyle = '#86efac';
-    ctx.font = '700 12px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText('libuv loop', cx, cy + 4);
-
-    requestAnimationFrame(draw);
   }
 
-  requestAnimationFrame(draw);
+  function render() {
+    t += 0.01;
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // 中央の柔らかなブランドグリーン光彩（nodejs.org 実サイト準拠）
+    const gx = w * 0.48 + Math.sin(t * 0.7) * 14;
+    const gy = h * 0.48 + Math.cos(t * 0.5) * 10;
+    const glow = ctx.createRadialGradient(gx, gy, 10, gx, gy, 280);
+    glow.addColorStop(0, 'rgba(132, 186, 100, 0.22)');
+    glow.addColorStop(0.55, 'rgba(65, 126, 56, 0.09)');
+    glow.addColorStop(1, 'rgba(13, 18, 28, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // 淡い六角形ハニカムグリッド
+    const r = 34;
+    const dx = Math.sqrt(3) * r;
+    const dy = 1.5 * r;
+    ctx.lineWidth = 1;
+    for (let row = -1; row < h / dy + 2; row++) {
+      for (let col = -1; col < w / dx + 2; col++) {
+        const cx = col * dx + (row % 2 === 0 ? 0 : dx / 2);
+        const cy = row * dy;
+        const dist = Math.hypot(cx - gx, cy - gy);
+        if (dist > 360) continue;
+        const alpha = Math.max(0, (1 - dist / 360) * 0.14);
+        ctx.strokeStyle = `rgba(153, 204, 125, ${alpha.toFixed(3)})`;
+        drawHex(cx, cy, r - 2);
+      }
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
 })();

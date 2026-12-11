@@ -143,11 +143,11 @@ const verified = await plugin.invokeTool('googlize_verify', {
 誰もが知るオープンプロジェクト・パブリックドメイン系の 4 サイト（非公式レイアウト再構成デモ・独自幾何学アイコン・権利者非提携の免責表記付き）に対して、本物の `@googlize/core` パイプラインを適用した **Before / After 比較ショーケース** を同梱しています。
 
 - **入口 HTML**: `showcase/index.html`（ローカル直開き／HTTP サーバー両対応）
-- **収録 4 サイト**:
-  1. `showcase/sites/wikipedia/` — Wikipedia 調フリー百科事典（ブルー `#3366CC`、ライトテーマ、CC BY-SA / MediaWiki GPL 題材）
-  2. `showcase/sites/hacker-news/` — Hacker News 調開発者ニュース（オレンジ `#FF6600`、ライトテーマ、適応型 `compactNav` 自動適用）
-  3. `showcase/sites/nasa/` — NASA 調宇宙ミッションポータル（レッド `#E63946`、ダーク・濃いヒーロー面直結型、60fps 軌道 `<canvas>` 除外保護、米国連邦パブリックドメイン題材）
-  4. `showcase/sites/nodejs/` — Node.js 調オープンソースランタイム公式（グリーン `#339933`、ライト・方眼紙縦余白 `compactNav` 自動適用、libuv イベントループ `<canvas>` 除外保護、MIT 題材）
+- **収録 4 サイト**（いずれも実サイトの DOM・CSS 実測設計図に基づくクローン構成）:
+  1. `showcase/sites/wikipedia/` — 日本語版 Wikipedia Vector 2022 3 カラム構成（ブルー `#3366CC`、ライトテーマ、CC BY-SA / MediaWiki）
+  2. `showcase/sites/hacker-news/` — Hacker News 24px オレンジ帯・2 行番号リスト構成（オレンジ `#FF6600`、ライトテーマ）
+  3. `showcase/sites/nasa/` — NASA 86px 黒ヘッダー＆フルブリード宇宙ヒーロー構成（レッド `#F64137`、ダークテーマ、宇宙軌道 `<canvas>` 除外保護）
+  4. `showcase/sites/nodejs/` — Node.js ダーク 2 カラム＆コードエディタ構成（グリーン `#417E38`、ダークテーマ、六角形グリッド `<canvas>` 除外保護）
 
 ```bash
 # 本物の @googlize/core パイプラインでショーケースを再生成
