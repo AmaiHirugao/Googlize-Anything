@@ -440,6 +440,7 @@ html[data-googlize-theme="true"] .eyebrow, html[data-googlize-theme="true"] .ori
 energy-bar[data-googlize-managed="true"] {
   flex: 1 1 auto;
   min-width: 0;
+  overflow: visible;
   --e-surface: #202124;
   --e-border: var(--googlize-control-border);
   --e-radius: var(--googlize-radius-pill);
@@ -1008,6 +1009,7 @@ class EnergyBar extends BaseHTMLElement {
       <style>
         :host {
           display: block;
+          overflow: visible;
           --e-primary: #2B7FFF;
           --e-shift: #78A6FF;
           --e-glow: #B5B8FF;
@@ -1020,49 +1022,66 @@ class EnergyBar extends BaseHTMLElement {
         .wrap {
           position: relative;
           border-radius: var(--e-radius);
-          padding: 1.5px;
+          padding: 1px;
           background: var(--e-border);
           box-shadow: var(--e-shadow);
-          transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                      background 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+          transition: box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                      background 0.55s cubic-bezier(0.22, 1, 0.36, 1);
           isolation: isolate;
         }
+        /* ピル外周をくっきり縁取る 2.5px〜3px の発光エッジリング */
         .energy-ring {
           position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          background: linear-gradient(
-            120deg,
-            var(--e-primary),
-            var(--e-shift),
-            var(--e-glow),
-            var(--e-primary)
-          );
-          background-size: 260% 260%;
+          inset: -2px;
+          border-radius: calc(var(--e-radius) + 2px);
+          overflow: hidden;
           opacity: 0;
-          transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+          transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
           z-index: -1;
+          pointer-events: none;
         }
+        /* 外側へふっくらと幅（約 22px）を持って広がる鮮やかなブルームオーラ */
         .energy-halo {
           position: absolute;
-          inset: -3px;
-          border-radius: calc(var(--e-radius) + 3px);
-          background: linear-gradient(
-            120deg,
-            var(--e-primary),
-            var(--e-shift),
-            var(--e-glow)
-          );
-          background-size: 260% 260%;
-          filter: blur(12px);
+          inset: -9px;
+          border-radius: calc(var(--e-radius) + 9px);
+          filter: blur(18px) saturate(1.25);
           opacity: 0;
-          transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+          transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
           z-index: -2;
           pointer-events: none;
         }
+        .halo-clip {
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          overflow: hidden;
+        }
+        /* ピル外周を駆け巡る回転スペクトル光帯（Shadow DOM 完全互換） */
+        .ring-spin,
+        .halo-spin {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 150%;
+          min-width: 560px;
+          aspect-ratio: 1 / 1;
+          transform: translate(-50%, -50%) rotate(-25deg);
+          background: conic-gradient(
+            from 0deg,
+            color-mix(in srgb, var(--e-primary) 18%, transparent) 0deg,
+            var(--e-primary) 52deg,
+            var(--e-spark) 118deg,
+            var(--e-shift) 188deg,
+            var(--e-glow) 252deg,
+            var(--e-primary) 312deg,
+            color-mix(in srgb, var(--e-primary) 18%, transparent) 360deg
+          );
+          will-change: transform;
+        }
         .inner {
           position: relative;
-          border-radius: calc(var(--e-radius) - 1.5px);
+          border-radius: calc(var(--e-radius) - 1px);
           background: var(--e-surface);
           overflow: hidden;
         }
@@ -1073,8 +1092,8 @@ class EnergyBar extends BaseHTMLElement {
           background: linear-gradient(
             90deg,
             transparent 0%,
-            color-mix(in srgb, var(--e-glow) 18%, transparent) 48%,
-            color-mix(in srgb, var(--e-shift) 12%, transparent) 60%,
+            color-mix(in srgb, var(--e-glow) 22%, transparent) 46%,
+            color-mix(in srgb, var(--e-shift) 16%, transparent) 60%,
             transparent 100%
           );
           transform: translateX(-100%);
@@ -1083,75 +1102,92 @@ class EnergyBar extends BaseHTMLElement {
         }
 
         /* Idle: Content is always king — 待機時は静かで落ち着いたピル面のみ（常時発光・無限ループなし） */
-        :host([mode="dialogue"]) .energy-ring { opacity: 0; animation: none; }
-        :host([mode="dialogue"]) .energy-halo { opacity: 0; animation: none; }
+        :host([mode="dialogue"]) .energy-ring,
         :host([mode="utility"]) .energy-ring  { opacity: 0; animation: none; }
+        :host([mode="dialogue"]) .energy-halo,
         :host([mode="utility"]) .energy-halo  { opacity: 0; animation: none; }
+        :host([state="idle"]) .ring-spin,
+        :host([state="idle"]) .halo-spin      { animation: none; }
 
-        /* Listening: フォーカス・起動アクションの瞬間だけ 1 回流れて即退潮するワンショット応答（放置時に光り続けない） */
+        /* Listening: アクション直後に幅広いオーラと輪郭光が外周を 1 周駆け抜け、2.6s かけて余韻を残して退潮 */
         :host([state="listening"]) .energy-ring {
-          animation: energyBarListenRing 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: energyBarListenRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         :host([state="listening"]) .energy-halo {
-          animation: energyBarListenHalo 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: energyBarListenHalo 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         :host([mode="utility"][state="listening"]) .energy-ring {
-          animation: energyBarListenRingUtility 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: energyBarListenRingUtility 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         :host([mode="utility"][state="listening"]) .energy-halo {
-          animation: energyBarListenHaloUtility 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: energyBarListenHaloUtility 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        :host([state="listening"]) .ring-spin,
+        :host([state="listening"]) .halo-spin {
+          animation: energyOrbitOnce 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
         }
 
-        /* Thinking: AI が実際に処理中であることを上品に伝える内部シマー＋穏やかな輪郭光 */
-        :host([state="thinking"]) .energy-ring { opacity: 0.85; animation: flow 2.8s ease-in-out infinite; }
-        :host([state="thinking"]) .energy-halo { opacity: 0.22; animation: flow 2.8s ease-in-out infinite; }
-        :host([mode="utility"][state="thinking"]) .energy-halo { opacity: 0.13; }
+        /* Thinking: AI が実際に処理中であることを明瞭に伝える周回オーラ＋内部シマー */
+        :host([state="thinking"]) .energy-ring { opacity: 0.98; }
+        :host([state="thinking"]) .energy-halo { opacity: 0.78; }
+        :host([mode="utility"][state="thinking"]) .energy-halo { opacity: 0.64; }
+        :host([state="thinking"]) .ring-spin,
+        :host([state="thinking"]) .halo-spin {
+          animation: energyOrbitLoop 2.4s linear infinite;
+        }
         :host([state="thinking"]) .inner::after { opacity: 1; animation: sweep 1.85s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
-        /* Responding: 回答の準備ができた瞬間にスッと完全退潮（recede） */
-        :host([state="responding"]) .energy-ring { opacity: 0; transition: opacity 0.65s ease; }
-        :host([state="responding"]) .energy-halo { opacity: 0; transition: opacity 0.65s ease; }
+        /* Responding: 回答の準備ができた瞬間に優雅に完全退潮（recede） */
+        :host([state="responding"]) .energy-ring { opacity: 0; transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+        :host([state="responding"]) .energy-halo { opacity: 0; transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 
+        @keyframes energyOrbitOnce {
+          0%   { transform: translate(-50%, -50%) rotate(-25deg); }
+          100% { transform: translate(-50%, -50%) rotate(335deg); }
+        }
+        @keyframes energyOrbitLoop {
+          0%   { transform: translate(-50%, -50%) rotate(0deg); }
+          100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
         @keyframes energyBarListenRing {
-          0%   { opacity: 0; background-position: 0% 50%; }
-          24%  { opacity: 0.72; background-position: 38% 50%; }
-          62%  { opacity: 0.44; background-position: 80% 50%; }
-          100% { opacity: 0; background-position: 100% 50%; }
+          0%   { opacity: 0; }
+          12%  { opacity: 1; }
+          52%  { opacity: 0.96; }
+          78%  { opacity: 0.44; }
+          100% { opacity: 0; }
         }
         @keyframes energyBarListenRingUtility {
-          0%   { opacity: 0; background-position: 0% 50%; }
-          24%  { opacity: 0.56; background-position: 38% 50%; }
-          62%  { opacity: 0.34; background-position: 80% 50%; }
-          100% { opacity: 0; background-position: 100% 50%; }
+          0%   { opacity: 0; }
+          12%  { opacity: 0.96; }
+          52%  { opacity: 0.9; }
+          78%  { opacity: 0.38; }
+          100% { opacity: 0; }
         }
         @keyframes energyBarListenHalo {
-          0%   { opacity: 0; background-position: 0% 50%; }
-          24%  { opacity: 0.2; background-position: 38% 50%; }
-          62%  { opacity: 0.09; background-position: 80% 50%; }
-          100% { opacity: 0; background-position: 100% 50%; }
+          0%   { opacity: 0; transform: scale(0.985); }
+          12%  { opacity: 0.86; transform: scale(1.012); }
+          52%  { opacity: 0.78; transform: scale(1.006); }
+          78%  { opacity: 0.32; transform: scale(1); }
+          100% { opacity: 0; transform: scale(0.99); }
         }
         @keyframes energyBarListenHaloUtility {
-          0%   { opacity: 0; background-position: 0% 50%; }
-          24%  { opacity: 0.14; background-position: 38% 50%; }
-          62%  { opacity: 0.06; background-position: 80% 50%; }
-          100% { opacity: 0; background-position: 100% 50%; }
-        }
-        @keyframes flow {
-          0%   { background-position: 0% 50%; }
-          50%  { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
+          0%   { opacity: 0; transform: scale(0.985); }
+          12%  { opacity: 0.72; transform: scale(1.01); }
+          52%  { opacity: 0.64; transform: scale(1.005); }
+          78%  { opacity: 0.25; transform: scale(1); }
+          100% { opacity: 0; transform: scale(0.99); }
         }
         @keyframes sweep {
           0%   { transform: translateX(-100%); }
           100% { transform: translateX(100%); }
         }
         @media (prefers-reduced-motion: reduce) {
-          .energy-ring, .energy-halo, .inner::after { animation: none !important; }
+          .energy-ring, .energy-halo, .ring-spin, .halo-spin, .inner::after { animation: none !important; }
         }
       </style>
       <div class="wrap">
-        <div class="energy-halo"></div>
-        <div class="energy-ring"></div>
+        <div class="energy-halo"><div class="halo-clip"><div class="halo-spin"></div></div></div>
+        <div class="energy-ring"><div class="ring-spin"></div></div>
         <div class="inner"><slot></slot></div>
       </div>
     `;
@@ -1314,7 +1350,7 @@ registerEnergyUI();
       bar.setAttribute('state', 'responding');
       respondTimer = window.setTimeout(() => {
         if (bar.getAttribute('state') === 'responding') bar.setAttribute('state', 'idle');
-      }, 750);
+      }, 950);
     };
     const triggerListeningOnce = () => {
       if (bar.getAttribute('state') === 'thinking') return;
@@ -1324,10 +1360,10 @@ registerEnergyUI();
         void bar.offsetWidth;
       }
       bar.setAttribute('state', 'listening');
-      // フォーカスしたまま放置された待機状態では 1.5s で確実に idle へ戻す
+      // フォーカスしたまま放置された待機状態では 2.65s のワンショット退潮完了後に idle へ戻す
       listenTimer = window.setTimeout(() => {
         if (bar.getAttribute('state') === 'listening') bar.setAttribute('state', 'idle');
-      }, 1500);
+      }, 2650);
     };
     inputs.forEach((el) => {
       el.addEventListener('focus', triggerListeningOnce);
@@ -1342,7 +1378,7 @@ registerEnergyUI();
       if (bar.getAttribute('data-googlize-manual-complete') !== 'true') {
         thinkTimer = window.setTimeout(() => {
           if (bar.getAttribute('state') === 'thinking') convergeToIdle();
-        }, 2600);
+        }, 3200);
       }
     });
     bar.addEventListener('googlize:complete', convergeToIdle);
