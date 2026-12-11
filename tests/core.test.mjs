@@ -105,6 +105,8 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     // スロップ防止: 青みグレーやパステル系 tonal-accent 塗り潰しを使わない無彩色ニュートラル基調
     assert.doesNotMatch(css, /#F0F4F9/i);
     assert.doesNotMatch(css, /--googlize-tonal-accent/);
+    // 横並びナビのホバー／アクティブ領域を縦にタイト圧縮（のっぺり膨張防止）
+    assert.match(css, /nav a, nav span, nav button[\s\S]*?padding:\s*4px 12px !important;/);
   }
   assert.ok(contrastRatio('#FFFFFF', '#000000') >= 20);
 });
