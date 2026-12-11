@@ -106,7 +106,7 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     assert.doesNotMatch(css, /#F0F4F9/i);
     assert.doesNotMatch(css, /--googlize-tonal-accent/);
     // 広い同色縦余白を持つヘッダーのみナビのホバー領域を縦圧縮し、通常ヘッダーは標準維持
-    assert.match(css, /\[data-googlize-compact-nav="true"\][\s\S]*?padding:\s*4px 12px !important;/);
+    assert.match(css, /\[data-googlize-compact-nav="true"\][\s\S]*?padding:\s*6px 12px !important;/);
   }
   assert.ok(contrastRatio('#FFFFFF', '#000000') >= 20);
 });
