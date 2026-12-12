@@ -148,7 +148,11 @@ export function applyTransformPlan(plan, options = {}) {
     appliedAt: new Date().toISOString(),
     rootDir: plan.rootDir,
     mode: plan.mode,
+    colorScheme: plan.colorScheme || 'dark',
     keyColor: plan.palette?.keyColor || null,
+    shiftColor: plan.palette?.shiftColor || null,
+    rainbowWave: Boolean(plan.palette?.rainbowWave),
+    targetIds: plan.targetIds || null,
     files: manifestEntries,
     excludedFiles: plan.excludedFiles || [],
     excludedHashes,
@@ -223,6 +227,7 @@ export function revertProject(rootDir, options = {}) {
     cleaned = cleaned.replace(/<defs\b[^>]*data-googlize-managed="true"[^>]*>[\s\S]*?<\/defs>\n?/gi, '');
     cleaned = cleaned.replace(/\s*data-googlize-managed="true"/gi, '');
     cleaned = cleaned.replace(/\s*data-googlize-theme="true"/gi, '');
+    cleaned = cleaned.replace(/\s*data-googlize-rainbow="true"/gi, '');
     cleaned = cleaned.replace(/\s*data-googlize-key-color="[^"]*"/gi, '');
     cleaned = cleaned.replace(/^import\s+['"][^'"]+['"];\s*\/\*\s*data-googlize-managed="true"\s*\*\/\n?/gim, '');
 
@@ -444,8 +449,14 @@ export function verifyProject(rootDir, options = {}) {
   const rePlan = createTransformPlan({
     rootDir: absRoot,
     mode: options.mode || latestManifest?.mode || config.mode || 'utility',
+    colorScheme: options.colorScheme || latestManifest?.colorScheme || config.colorScheme,
     keyColor: options.keyColor || latestManifest?.keyColor || config.keyColor,
+    shiftColor: options.shiftColor || latestManifest?.shiftColor || config.shiftColor,
+    rainbowWave: options.rainbowWave !== undefined
+      ? Boolean(options.rainbowWave)
+      : (latestManifest?.rainbowWave ?? Boolean(config.rainbowWave)),
     theme: options.theme || config.theme,
+    targetIds: options.targetIds || latestManifest?.targetIds || undefined,
   });
   const idempotent = rePlan.operations.length === 0 && rePlan.unifiedDiff === '';
   if (!idempotent) {

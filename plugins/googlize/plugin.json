@@ -1,0 +1,12 @@
+{
+  "name": "googlize",
+  "displayName": "Googlize Anything",
+  "version": "1.0.0",
+  "description": "Web サイトやブラウザゲームの UI を Google AI 時代（2025–2026）のデザイン言語へ安全に変換する /googlize コマンドプラグイン。シフトカラー変更（-p #HEX）や Google 虹色ウェーブ（-p）に対応。",
+  "repository": "https://github.com/AmaiHirugao/Googlize-Anything",
+  "suggestedPrompts": [
+    "/googlize \"./my-site\"",
+    "/googlize -p #FF4D8D \"./my-site\"",
+    "/googlize -p \"./my-site\""
+  ]
+}

@@ -13,6 +13,7 @@ import {
   applyTransformPlan,
   verifyProject,
 } from '../../core/src/index.js';
+import { executeCommandString } from '../../cli/src/index.js';
 
 /**
  * 決定論的 planId から TransformPlan を参照するためのインメモリレジストリ
@@ -57,7 +58,10 @@ export function googlize_plan(input) {
   const plan = createTransformPlan({
     rootDir: path.resolve(input.rootDir),
     mode: input.mode,
+    colorScheme: input.colorScheme,
     keyColor: input.keyColor,
+    shiftColor: input.shiftColor,
+    rainbowWave: input.rainbowWave,
     theme: input.theme,
     targetIds: input.targetIds,
     extraExcludeGlobs: input.extraExcludeGlobs,
@@ -68,7 +72,10 @@ export function googlize_plan(input) {
     request: {
       rootDir: path.resolve(input.rootDir),
       mode: input.mode,
+      colorScheme: input.colorScheme,
       keyColor: input.keyColor,
+      shiftColor: input.shiftColor,
+      rainbowWave: input.rainbowWave,
       theme: input.theme,
       targetIds: input.targetIds,
       extraExcludeGlobs: input.extraExcludeGlobs,
@@ -148,7 +155,10 @@ export function googlize_verify(input) {
     planId: input.planId,
     backupDir: input.backupDir,
     mode: cached?.request?.mode,
+    colorScheme: cached?.request?.colorScheme,
     keyColor: cached?.request?.keyColor,
+    shiftColor: cached?.request?.shiftColor,
+    rainbowWave: cached?.request?.rainbowWave,
     theme: cached?.request?.theme,
   });
 
@@ -161,9 +171,21 @@ export function googlize_verify(input) {
   };
 }
 
+/**
+ * Tool 5: googlize_command
+ * `/googlize ...` スラッシュコマンド文字列を CLI と 100% 同一ロジックで実行する
+ *
+ * Input : { command: string }
+ * Output: { exitCode, command, argv, stdout, stderr, data }
+ */
+export function googlize_command(input) {
+  return executeCommandString(input.command);
+}
+
 export const TOOL_HANDLERS = {
   googlize_scan,
   googlize_plan,
   googlize_apply,
   googlize_verify,
+  googlize_command,
 };

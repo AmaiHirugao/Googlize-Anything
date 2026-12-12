@@ -67,6 +67,15 @@ export const REFERENCE_ANCHOR_PALETTES = {
     glow: '#FFCE0A',
     spark: '#FF4B55',
   },
+  rainbow: {
+    family: 'rainbow',
+    name: 'Google AI Mode Rainbow Wave',
+    primary: '#4285F4',
+    shift: '#34A853',
+    glow: '#FBBC05',
+    spark: '#EA4335',
+    accentViolet: '#A142F4',
+  },
 };
 
 const FREE_THEME_PRESETS = [
@@ -296,6 +305,50 @@ export function deriveHueShiftedPalette(hex) {
 }
 
 /**
+ * 任意のプライマリ色とユーザー指定の shift カラー（HEX）から、調和する 4 層パレットを構築する。
+ * `googlize -p #HEX <PATH>` に対応。
+ *
+ * @param {string} primaryHex
+ * @param {string} shiftHex
+ */
+export function deriveCustomShiftPalette(primaryHex, shiftHex) {
+  const normPrimary = normalizeHex(primaryHex) || '#2B7FFF';
+  const normShift = normalizeHex(shiftHex);
+  if (!normShift) {
+    throw new Error(`Invalid HEX shift color "${shiftHex}". Expected #RGB or #RRGGBB.`);
+  }
+
+  const pRgb = hexToRgb(normPrimary);
+  const sRgb = hexToRgb(normShift);
+  const pHsl = rgbToHsl(pRgb.r, pRgb.g, pRgb.b);
+  const sHsl = rgbToHsl(sRgb.r, sRgb.g, sRgb.b);
+
+  // shift カラーを明るく柔らかく拡張した glow と、primary と shift の中間加算発光色 spark を算出
+  const glow = hslToHex(
+    sHsl.h + 12,
+    Math.min(98, Math.max(sHsl.s, 72)),
+    Math.min(86, Math.max(sHsl.l + 18, 72)),
+  );
+  let deltaH = ((sHsl.h - pHsl.h + 540) % 360) - 180;
+  const sparkHue = (pHsl.h + deltaH * 0.55 + 360) % 360;
+  const spark = hslToHex(
+    sparkHue,
+    Math.min(100, Math.max(sHsl.s + 8, 82)),
+    Math.min(68, Math.max(sHsl.l + 6, 56)),
+  );
+
+  return {
+    family: classifyHueFamily(normPrimary),
+    name: `Custom Shift (${normPrimary} -> ${normShift})`,
+    primary: normPrimary,
+    shift: normShift,
+    glow,
+    spark,
+    anchorWeight: 0.7,
+  };
+}
+
+/**
  * 静的アセット（SVG fill / CSS ブランド変数 / meta theme-color）から支配色（キーカラー）を自動抽出する。
  *
  * @param {Array<{ path: string, content?: string }>} files
@@ -414,12 +467,29 @@ export function resolveFreeThemePalette(theme) {
  * }} options
  */
 export function resolveDesignPalette(options = {}) {
-  const { keyColor, theme, files = [], staticItems = [] } = options;
+  const {
+    keyColor,
+    shiftColor,
+    rainbowWave = false,
+    theme,
+    files = [],
+    staticItems = [],
+  } = options;
 
+  const isRainbow = Boolean(rainbowWave);
+  let resolvedShiftColor = null;
+  if (shiftColor !== undefined && shiftColor !== null && String(shiftColor).trim().length > 0) {
+    resolvedShiftColor = normalizeHex(String(shiftColor));
+    if (!resolvedShiftColor) {
+      throw new Error(`Invalid HEX color "${shiftColor}". Expected #RGB or #RRGGBB.`);
+    }
+  }
+
+  let base;
   // Mode 2: ユーザーが明示的にテーマを指定した場合は自由テーマモード
   if (theme && String(theme).trim().length > 0 && !keyColor) {
     const free = resolveFreeThemePalette(theme.trim());
-    return {
+    base = {
       paletteMode: 'free-theme',
       theme: theme.trim(),
       keyColor: free.primary,
@@ -434,33 +504,56 @@ export function resolveDesignPalette(options = {}) {
       family: free.family,
       name: free.name,
     };
+  } else {
+    // Mode 1: リファレンス準拠モード（デフォルト）
+    let resolvedKeyColor = normalizeHex(keyColor);
+    let keyColorSource = resolvedKeyColor ? 'explicit-key-color' : '';
+
+    if (!resolvedKeyColor) {
+      const extracted = extractKeyColorFromFiles(files, staticItems);
+      resolvedKeyColor = extracted.keyColor;
+      keyColorSource = extracted.source;
+    }
+
+    const derived = deriveHueShiftedPalette(resolvedKeyColor);
+    base = {
+      paletteMode: 'reference-anchored',
+      theme: theme || null,
+      keyColor: derived.primary,
+      keyColorSource,
+      anchorWeight: derived.anchorWeight,
+      tokens: {
+        primary: derived.primary,
+        shift: derived.shift,
+        glow: derived.glow,
+        spark: derived.spark,
+      },
+      family: derived.family,
+      name: derived.name,
+    };
   }
 
-  // Mode 1: リファレンス準拠モード（デフォルト）
-  let resolvedKeyColor = normalizeHex(keyColor);
-  let keyColorSource = resolvedKeyColor ? 'explicit-key-color' : '';
-
-  if (!resolvedKeyColor) {
-    const extracted = extractKeyColorFromFiles(files, staticItems);
-    resolvedKeyColor = extracted.keyColor;
-    keyColorSource = extracted.source;
+  // `-p #HEX` 指定時: shift color を任意の色へ変更し、調和する glow / spark を再導出
+  if (resolvedShiftColor) {
+    const customShift = deriveCustomShiftPalette(base.keyColor, resolvedShiftColor);
+    base = {
+      ...base,
+      paletteMode: base.paletteMode === 'free-theme' ? 'free-theme-custom-shift' : 'custom-shift',
+      name: customShift.name,
+      tokens: {
+        primary: customShift.primary,
+        shift: customShift.shift,
+        glow: customShift.glow,
+        spark: customShift.spark,
+      },
+    };
   }
 
-  const derived = deriveHueShiftedPalette(resolvedKeyColor);
   return {
-    paletteMode: 'reference-anchored',
-    theme: theme || null,
-    keyColor: derived.primary,
-    keyColorSource,
-    anchorWeight: derived.anchorWeight,
-    tokens: {
-      primary: derived.primary,
-      shift: derived.shift,
-      glow: derived.glow,
-      spark: derived.spark,
-    },
-    family: derived.family,
-    name: derived.name,
+    ...base,
+    shiftColor: resolvedShiftColor,
+    rainbowWave: isRainbow,
+    energyPalette: isRainbow ? 'rainbow' : null,
   };
 }
 

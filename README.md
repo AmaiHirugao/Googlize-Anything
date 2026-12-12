@@ -48,12 +48,17 @@
 │   │   └── src/google-energy-ui.js  # <energy-orb> / <energy-bar> / <energy-pulse>
 │   ├── cli/                         # @googlize/cli（bin: googlize）
 │   │   ├── bin/googlize.mjs
-│   │   └── src/commands/            # scan / plan / apply / verify / revert
+│   │   └── src/commands/            # googlize / scan / plan / diff / palette / apply / verify / revert / status / init
 │   └── harness-plugin/              # @googlize/harness-plugin（ハーネス直結）
-│       ├── plugin.manifest.json     # 公開ツール・JSON Schema・推奨ワークフロー宣言
+│       ├── plugin.manifest.json     # 公開ツール（googlize_command 含む）・JSON Schema・推奨ワークフロー宣言
 │       └── src/
-│           ├── index.js             # スキーマバリデータ・ライフサイクルフック
-│           └── tools.js             # googlize_scan / plan / apply / verify
+│           ├── index.js             # スキーマバリデータ・ライフサイクルフック・executeSlashCommand
+│           └── tools.js             # googlize_scan / plan / apply / verify / command
+├── plugins/
+│   └── googlize/                    # Antigravity ネイティブプラグイン（/googlize スラッシュコマンド）
+│       ├── plugin.json
+│       ├── skills/googlize/SKILL.md
+│       └── rules/AGENTS.md
 └── tests/
     ├── fixtures/
     │   ├── hybrid-game-ai-app/      # Three.js + Perlin + GLSL + dist/ + ロゴ + AI プロンプト混在
@@ -78,43 +83,66 @@ npm test
 ### 1. CLI ライブラリ（`@googlize/cli`）の使い方
 
 ```bash
-# 1. 解析・分類（static / dynamic / excluded）
-node packages/cli/bin/googlize.mjs scan ./my-app --json
+# ── ダイレクト Googlize（指定ディレクトリまたは単一 HTML ファイルを安全バックアップ付きで適用＆検証）──
+googlize "./my-app"
+googlize -p #FF4D8D "./my-app"   # カラーパレットの shift color を任意 HEX へ変更して Googlize
+googlize -p "./my-app"           # 入力ウィンドウ等のヒューシフト演出を Google 準拠の虹色ウェーブにして Googlize
+googlize --dry-run "./my-app"    # 非破壊プレビューのみ
 
-# 2. 非破壊の変換計画と Unified Diff プレビュー
-node packages/cli/bin/googlize.mjs plan ./my-app --mode utility
-node packages/cli/bin/googlize.mjs plan ./my-app --mode dialogue --theme "sunset energy"
-
-# 3. パッチ適用（既定は --dry-run、実書き込みは --write を明示）
-node packages/cli/bin/googlize.mjs apply ./my-app --dry-run
-node packages/cli/bin/googlize.mjs apply ./my-app --write
-
-# 4. 事後検証（除外変更 0 件・収束状態・構文・冪等性・reduced-motion）
-node packages/cli/bin/googlize.mjs verify ./my-app --strict
-
-# 5. バックアップまたは管理マーカーから復元
-node packages/cli/bin/googlize.mjs revert ./my-app --yes
+# ── サブコマンド群 ──
+googlize scan    "./my-app" --json                # 解析・分類（static / dynamic / excluded）
+googlize palette "./my-app" -p #FF4D8D            # 4層ヒューシフトトークン・WCAG コントラスト事前診断
+googlize diff    "./my-app" -p                    # ファイルを変更せず Unified Diff のみ表示
+googlize plan    "./my-app" --mode utility        # 非破壊の変換計画と Diff プレビュー
+googlize apply   "./my-app" --write               # パッチ適用（既定は --dry-run、実書き込みは --write）
+googlize verify  "./my-app" --strict              # 事後検証（除外変更 0 件・収束・構文・冪等性・reduced-motion）
+googlize status  "./my-app"                       # 適用状態・管理ファイル・バックアップ確認
+googlize revert  "./my-app" -y                    # バックアップまたは管理マーカーから完全復元
+googlize init    "./my-app"                       # googlize.config.json テンプレート生成
 ```
 
-プロジェクトルートに `googlize.config.json` を配置すると既定値を上書きできます：
+（※ グローバルリンク前は `googlize` の代わりに `node packages/cli/bin/googlize.mjs` を使用できます。）
+
+プロジェクトルートに `googlize.config.json` を配置すると既定値を上書きできます（`googlize init` で自動生成可）：
 
 ```json
 {
   "mode": "utility",
+  "colorScheme": "dark",
   "keyColor": "#34A853",
+  "shiftColor": "#FF4D8D",
+  "rainbowWave": false,
   "excludeGlobs": ["legacy/**", "src/custom-canvas/**"]
 }
 ```
 
-### 2. ハーネス直結プラグイン（`@googlize/harness-plugin`）の使い方
+### 2. プラグインツール（`/googlize ~` スラッシュコマンド & `@googlize/harness-plugin`）の使い方
+
+Antigravity プラグイン（`plugins/googlize/`）を有効にすると、チャットから CLI と同一のコマンドを `/googlize` で直接実行できます：
+
+```text
+/googlize "./my-app"
+/googlize -p #FF4D8D "./my-app"
+/googlize -p "./my-app"
+/googlize palette "./my-app"
+/googlize diff "./my-app"
+/googlize status "./my-app"
+/googlize revert "./my-app" -y
+```
+
+エージェントハーネスからプログラマティックに呼び出す場合：
 
 ```js
-import { createHarnessPlugin } from '@googlize/harness-plugin';
+import { createHarnessPlugin, executeSlashCommand } from '@googlize/harness-plugin';
 
+// スラッシュコマンド文字列をそのまま実行（CLI と 100% 同一）
+const slashRes = await executeSlashCommand('/googlize -p "./my-app"');
+
+// 個別構造化ツールとして段階実行する場合
 const plugin = createHarnessPlugin();
 
 const scan = await plugin.invokeTool('googlize_scan', { rootDir: './my-app' });
-const plan = await plugin.invokeTool('googlize_plan', { rootDir: './my-app', mode: 'utility' });
+const plan = await plugin.invokeTool('googlize_plan', { rootDir: './my-app', mode: 'utility', rainbowWave: true });
 
 // 仮想 FS / 承認フロー向けに Unified Diff のみ取得（または既定ドライラン）
 const preview = await plugin.invokeTool('googlize_apply', {

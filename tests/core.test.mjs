@@ -79,6 +79,26 @@ test('Step 1: palette 2モード原則（リファレンス準拠 vs 自由テ�
   const blueDerived = deriveHueShiftedPalette('#2B7FFF');
   assert.equal(blueDerived.family, 'blue');
   assert.ok(blueDerived.spark.startsWith('#'));
+
+  // `-p #HEX`: shift color のみ任意 HEX へ変更し primary を保持
+  const customShiftPal = resolveDesignPalette({
+    keyColor: '#1F883D',
+    shiftColor: '#FF4D8D',
+  });
+  assert.equal(customShiftPal.paletteMode, 'custom-shift');
+  assert.equal(customShiftPal.keyColor, '#1F883D');
+  assert.equal(customShiftPal.tokens.primary, '#1F883D');
+  assert.equal(customShiftPal.tokens.shift, '#FF4D8D');
+  assert.equal(customShiftPal.rainbowWave, false);
+
+  // `-p`: Google 準拠の虹色ウェーブ
+  const rainbowPal = resolveDesignPalette({
+    keyColor: '#1F883D',
+    rainbowWave: true,
+  });
+  assert.equal(rainbowPal.rainbowWave, true);
+  assert.equal(rainbowPal.energyPalette, 'rainbow');
+  assert.equal(rainbowPal.tokens.primary, '#1F883D');
 });
 
 test('Step 1: tokens がミュートなグレースケールの器を生成し WCAG AA (>= 4.5:1) と reduced-motion を保証する', () => {
@@ -100,6 +120,7 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     assert.match(css, /background:\s*var\(--googlize-primary\) !important;/);
     assert.match(css, /@keyframes googlizePressureBloom/);
     assert.match(css, /\[data-googlize-focal="true"\]::before[\s\S]*?radial-gradient\(ellipse var\(--googlize-bloom-rx/);
+    assert.match(css, /html\[data-googlize-theme="true"\]\[data-googlize-rainbow="true"\] \[data-googlize-focal="true"\]::before/);
     assert.match(css, /filter:\s*blur\(var\(--googlize-bloom-blur/);
     assert.match(css, /\[data-googlize-focal="true"\]\.googlize-bloom::before/);
     assert.match(css, /\[data-googlize-focal="true"\]:is\(:active,\s*\.googlize-press\)\s*\{[^}]*transform:\s*scale\(1\.038\) !important;/);
@@ -138,7 +159,10 @@ test('Step 2: @googlize/energy-ui が外部依存ゼロの ES Module として�
   assert.equal(typeof EnergyUI.registerEnergyUI, 'function');
   assert.ok(EnergyUI.ENERGY_PALETTES.blue);
   assert.ok(EnergyUI.ENERGY_PALETTES.green);
+  assert.ok(EnergyUI.ENERGY_PALETTES.rainbow);
   assert.equal(EnergyUI.resolvePalette('blue', '#34A853').primary, '#34A853');
+  assert.equal(EnergyUI.resolvePalette('blue', '#34A853', '#FF4D8D').shift, '#FF4D8D');
+  assert.equal(EnergyUI.resolvePalette('rainbow', '#34A853').primary, '#4285F4');
 
   const energySrc = fs.readFileSync(
     path.resolve(import.meta.dirname, '../packages/energy-ui/src/google-energy-ui.js'),

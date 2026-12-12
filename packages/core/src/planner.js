@@ -334,11 +334,26 @@ function shieldExcludedHtmlBlocks(html) {
 }
 
 /**
+ * 動的エネルギーコンポーネント（<energy-bar> / <energy-pulse> / <energy-orb>）へ渡す
+ * パレット属性文字列を生成する（Google 虹色ウェーブ / カスタム shift カラー / 通常リファレンス準拠）
+ */
+function buildEnergyPaletteAttrs(palette) {
+  if (palette.rainbowWave) {
+    return 'palette="rainbow"';
+  }
+  if (palette.shiftColor) {
+    return `key-color="${palette.keyColor}" shift-color="${palette.shiftColor}"`;
+  }
+  return `key-color="${palette.keyColor}"`;
+}
+
+/**
  * HTML ファイルに対して静的 SVG グラデーション・動的エネルギー UI ラップ・
  * サーフェストークン注入を非破壊で計算する
  */
 function transformHtmlContent(filePath, html, context) {
   const { palette, surfaceTokens, mode, energyUiImportPath, allowedIds } = context;
+  const energyPaletteAttrs = buildEnergyPaletteAttrs(palette);
   const shield = shieldExcludedHtmlBlocks(html);
   let out = shield.working;
   const appliedActions = [];
@@ -400,7 +415,7 @@ function transformHtmlContent(filePath, html, context) {
     });
 
     return [
-      `<energy-bar data-googlize-managed="true" state="idle" mode="${mode}" key-color="${palette.keyColor}" data-googlize-converge="responding">`,
+      `<energy-bar data-googlize-managed="true" state="idle" mode="${mode}" ${energyPaletteAttrs} data-googlize-converge="responding">`,
       full,
       `</energy-bar>`,
     ].join('\n');
@@ -425,7 +440,7 @@ function transformHtmlContent(filePath, html, context) {
         component: '<energy-pulse>',
       });
 
-      return `<${tag}${attrs} data-googlize-managed="true"><energy-pulse data-googlize-managed="true" state="idle" key-color="${palette.keyColor}" size="24" data-googlize-converge="responding"></energy-pulse>${inner}</${tag}>`;
+      return `<${tag}${attrs} data-googlize-managed="true"><energy-pulse data-googlize-managed="true" state="idle" ${energyPaletteAttrs} size="24" data-googlize-converge="responding"></energy-pulse>${inner}</${tag}>`;
     },
   );
 
@@ -448,14 +463,15 @@ function transformHtmlContent(filePath, html, context) {
         component: '<energy-orb>',
       });
 
-      return `<${tag}${attrs} data-googlize-managed="true"><energy-orb data-googlize-managed="true" state="idle" mode="${mode}" key-color="${palette.keyColor}" size="96" data-googlize-converge="responding"></energy-orb>${inner}</${tag}>`;
+      return `<${tag}${attrs} data-googlize-managed="true"><energy-orb data-googlize-managed="true" state="idle" mode="${mode}" ${energyPaletteAttrs} size="96" data-googlize-converge="responding"></energy-orb>${inner}</${tag}>`;
     },
   );
 
   // 5. サーフェストークン <style>・<html> テーマ属性・有界ライフサイクル <script> を 1 度だけ挿入
   if (appliedActions.length > 0) {
     if (/<html\b/i.test(out) && !/<html\b[^>]*data-googlize-theme\s*=/i.test(out)) {
-      out = out.replace(/<html\b([^>]*)>/i, '<html$1 data-googlize-theme="true">');
+      const rainbowAttr = palette.rainbowWave ? ' data-googlize-rainbow="true"' : '';
+      out = out.replace(/<html\b([^>]*)>/i, `<html$1 data-googlize-theme="true"${rainbowAttr}>`);
     }
 
     if (!/<style\b[^>]*data-googlize-managed\s*=\s*["']true["'][^>]*>/i.test(out)) {
@@ -492,6 +508,7 @@ function transformHtmlContent(filePath, html, context) {
  */
 function transformJsxContent(filePath, code, context) {
   const { palette, mode, energyUiImportPath, allowedIds } = context;
+  const energyPaletteAttrs = buildEnergyPaletteAttrs(palette);
   if (allowedIds && allowedIds.size > 0 && !allowedIds.has(filePath)) {
     return { content: code, changed: false, actions: [] };
   }
@@ -514,7 +531,7 @@ function transformJsxContent(filePath, code, context) {
       module: 'google-energy-ui',
       component: '<energy-bar>',
     });
-    return `<energy-bar data-googlize-managed="true" state="idle" mode="${mode}" key-color="${palette.keyColor}" data-googlize-converge="responding">\n${full}\n</energy-bar>`;
+    return `<energy-bar data-googlize-managed="true" state="idle" mode="${mode}" ${energyPaletteAttrs} data-googlize-converge="responding">\n${full}\n</energy-bar>`;
   });
 
   if (actions.length > 0 && !new RegExp(energyUiImportPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(out)) {
@@ -554,8 +571,10 @@ export function createTransformPlan(options = {}) {
   }
 
   const keyColor = options.keyColor || config.keyColor || undefined;
+  const shiftColor = options.shiftColor || config.shiftColor || undefined;
+  const rainbowWave = options.rainbowWave !== undefined ? Boolean(options.rainbowWave) : Boolean(config.rainbowWave);
   const theme = options.theme || config.theme || undefined;
-  const colorScheme = options.colorScheme || 'dark';
+  const colorScheme = options.colorScheme || config.colorScheme || 'dark';
   const includeEmbedded = options.includeEmbedded !== false;
   const extraExcludeGlobs = [
     ...(Array.isArray(config.excludeGlobs) ? config.excludeGlobs : []),
@@ -581,6 +600,8 @@ export function createTransformPlan(options = {}) {
   // Stage 2: Palette & Surface Token Resolution
   const palette = resolveDesignPalette({
     keyColor,
+    shiftColor,
+    rainbowWave,
     theme,
     files,
     staticItems: scanReport.static,
@@ -753,6 +774,8 @@ export function createTransformPlan(options = {}) {
   const fingerprintPayload = JSON.stringify({
     mode,
     keyColor: palette.keyColor,
+    shiftColor: palette.shiftColor || null,
+    rainbowWave: Boolean(palette.rainbowWave),
     theme: theme || null,
     colorScheme,
     targetIds: allowedIds ? Array.from(allowedIds).sort() : null,
@@ -767,12 +790,17 @@ export function createTransformPlan(options = {}) {
     planId,
     rootDir: absRoot,
     mode,
+    colorScheme,
+    targetIds: allowedIds ? Array.from(allowedIds).sort() : null,
     palette,
     paletteTokens: {
       ...palette.tokens,
       paletteMode: palette.paletteMode,
       keyColor: palette.keyColor,
       keyColorSource: palette.keyColorSource,
+      shiftColor: palette.shiftColor || null,
+      rainbowWave: Boolean(palette.rainbowWave),
+      energyPalette: palette.energyPalette || null,
       surface: surfaceTokens.tokens,
       contrastCheck: surfaceTokens.contrastCheck,
     },

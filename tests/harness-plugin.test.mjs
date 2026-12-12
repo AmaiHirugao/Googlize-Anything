@@ -14,12 +14,13 @@ import {
   PLUGIN_MANIFEST,
   TOOL_DEFINITIONS,
   createHarnessPlugin,
+  executeSlashCommand,
 } from '../packages/harness-plugin/src/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURE_PROD = path.resolve(__dirname, './fixtures/productivity-webapp');
 
-test('Step 5: plugin.manifest.json が 4 ツールと推奨ワークフローを宣言している', () => {
+test('Step 5: plugin.manifest.json が 5 ツール（/googlize コマンド含む）と推奨ワークフローを宣言している', () => {
   assert.equal(PLUGIN_MANIFEST.name, '@googlize/harness-plugin');
   assert.equal(PLUGIN_MANIFEST.capabilities.dryRunByDefault, true);
   assert.equal(PLUGIN_MANIFEST.capabilities.virtualFsDiffOnly, true);
@@ -31,6 +32,7 @@ test('Step 5: plugin.manifest.json が 4 ツールと推奨ワークフローを
     'googlize_plan',
     'googlize_apply',
     'googlize_verify',
+    'googlize_command',
   ]);
 });
 
@@ -128,6 +130,36 @@ test('Step 5: ドライラン既定強制・emitDiffOnly・決定論的 planId�
     assert.equal(verified.checks.syntaxValid, true);
     assert.equal(verified.checks.idempotent, true);
     assert.equal(verified.checks.reducedMotionSupported, true);
+  } finally {
+    fs.rmSync(workDir, { recursive: true, force: true });
+  }
+});
+
+test('Step 5b: プラグイン `/googlize ...` スラッシュコマンドが CLI と同一仕様で実行できる', async () => {
+  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'googlize-slash-cmd-'));
+  fs.cpSync(FIXTURE_PROD, workDir, { recursive: true });
+  const originalHtml = fs.readFileSync(path.join(workDir, 'index.html'), 'utf8');
+
+  try {
+    // `/googlize -p #FF4D8D "<PATH>"`
+    const shiftOut = await executeSlashCommand(`/googlize -p #FF4D8D "${workDir}" --json`);
+    assert.equal(shiftOut.exitCode, 0);
+    assert.equal(shiftOut.data.paletteTokens.shift, '#FF4D8D');
+    assert.equal(shiftOut.data.verify.passed, true);
+
+    // `/googlize revert "<PATH>" -y`
+    const revOut = await executeSlashCommand(`/googlize revert "${workDir}" -y --json`);
+    assert.equal(revOut.exitCode, 0);
+    assert.equal(fs.readFileSync(path.join(workDir, 'index.html'), 'utf8'), originalHtml);
+
+    // `/googlize -p "<PATH>"`（Google 虹色ウェーブ）
+    const rainbowOut = await executeSlashCommand(`/googlize -p "${workDir}" --json`);
+    assert.equal(rainbowOut.exitCode, 0);
+    assert.equal(rainbowOut.data.paletteTokens.rainbowWave, true);
+    assert.equal(rainbowOut.data.verify.passed, true);
+    const updatedHtml = fs.readFileSync(path.join(workDir, 'index.html'), 'utf8');
+    assert.match(updatedHtml, /data-googlize-rainbow="true"/);
+    assert.match(updatedHtml, /palette="rainbow"/);
   } finally {
     fs.rmSync(workDir, { recursive: true, force: true });
   }

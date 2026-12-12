@@ -5,19 +5,34 @@
 
 import path from 'node:path';
 import { verifyProject } from '../../../core/src/index.js';
+import { resolveTarget } from '../target.js';
 
 /**
  * プロジェクトの事後検証を実行する
  *
  * @param {string} [dir='.']
- * @param {{ strict?: boolean, backupDir?: string, mode?: 'utility'|'dialogue', keyColor?: string, theme?: string }} [options]
+ * @param {{
+ *   strict?: boolean,
+ *   backupDir?: string,
+ *   mode?: 'utility'|'dialogue',
+ *   colorScheme?: 'dark'|'light',
+ *   keyColor?: string,
+ *   shiftColor?: string,
+ *   rainbowWave?: boolean,
+ *   theme?: string,
+ * }} [options]
  */
 export function runVerify(dir = '.', options = {}) {
-  return verifyProject(path.resolve(dir), {
+  const target = resolveTarget(dir);
+  return verifyProject(target.rootDir, {
     backupDir: options.backupDir,
     mode: options.mode,
+    colorScheme: options.colorScheme,
     keyColor: options.keyColor,
+    shiftColor: options.shiftColor,
+    rainbowWave: options.rainbowWave,
     theme: options.theme,
+    targetIds: target.targetIds,
   });
 }
 

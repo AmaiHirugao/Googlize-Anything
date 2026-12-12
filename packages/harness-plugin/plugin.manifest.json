@@ -76,6 +76,22 @@
             "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
             "description": "リファレンス準拠モードで固定するキーカラー HEX（例: #34A853）"
           },
+          "shiftColor": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "description": "カラーパレットの shift color を任意 HEX に変更（-p #HEX 相当）"
+          },
+          "rainbowWave": {
+            "type": "boolean",
+            "default": false,
+            "description": "true の場合、入力ウィンドウ等のヒューシフト準拠コンポーネントを Google 準拠の虹色ウェーブにする（-p 相当）"
+          },
+          "colorScheme": {
+            "type": "string",
+            "enum": ["dark", "light"],
+            "default": "dark",
+            "description": "サーフェスの明暗テーマ（dark / light）"
+          },
           "theme": {
             "type": "string",
             "description": "自由テーマモードを有効化するテーマ・ムード指定（例: sunset energy）"
@@ -148,6 +164,22 @@
           "backupDir": {
             "type": "string",
             "description": "バックアップディレクトリパス（任意）"
+          }
+        }
+      }
+    },
+    {
+      "name": "googlize_command",
+      "description": "CLI と 100% 同一の構文で `/googlize ...` スラッシュコマンドを実行する（例: `/googlize \"./site\"`, `/googlize -p #FF4D8D \"./site\"`, `/googlize -p \"./site\"`, `/googlize diff \"./site\"`, `/googlize palette \"./site\"`, `/googlize revert \"./site\" -y`）。",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command"],
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1,
+            "description": "`/googlize ...` または `googlize ...` 形式のコマンド文字列"
           }
         }
       }

@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Kit that makes your Websites / Games UI design with Google AI-Era (2025-2026) Design System.",
+  "bin": {
+    "googlize": "./packages/cli/bin/googlize.mjs"
+  },
   "workspaces": [
     "packages/*"
   ],

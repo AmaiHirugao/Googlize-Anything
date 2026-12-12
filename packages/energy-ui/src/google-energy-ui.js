@@ -48,6 +48,13 @@ export const ENERGY_PALETTES = {
     glow: '#FFCE0A',
     spark: '#FF4B55',
   },
+  rainbow: {
+    name: 'Google AI Mode Rainbow Wave',
+    primary: '#4285F4',
+    shift: '#34A853',
+    glow: '#FBBC05',
+    spark: '#EA4335',
+  },
 };
 
 function hexToRgb(hex) {
@@ -105,11 +112,24 @@ function hslToHex(h, s, l) {
  * Derive a hue-shifted luminous palette from any key HEX color.
  * Rotates hue into a neighboring spectrum as luminance rises (avoiding chalky tints).
  */
-export function derivePaletteFromHex(hex) {
+export function derivePaletteFromHex(hex, shiftHex) {
   const { r, g, b } = hexToRgb(hex);
   const { h, s, l } = rgbToHsl(r, g, b);
   const baseSat = Math.max(s, 72);
   const baseLum = Math.max(44, Math.min(58, l));
+  if (shiftHex && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(shiftHex.trim())) {
+    const cleanShift = shiftHex.trim();
+    const sRgb = hexToRgb(cleanShift);
+    const sHsl = rgbToHsl(sRgb.r, sRgb.g, sRgb.b);
+    const deltaH = ((sHsl.h - h + 540) % 360) - 180;
+    return {
+      name: `Custom Shift (${hex.toUpperCase()} -> ${cleanShift.toUpperCase()})`,
+      primary: hex,
+      shift: cleanShift,
+      glow: hslToHex(sHsl.h + 12, Math.min(98, Math.max(sHsl.s, 72)), Math.min(86, Math.max(sHsl.l + 18, 72))),
+      spark: hslToHex(h + deltaH * 0.55, Math.min(100, Math.max(sHsl.s + 8, 82)), Math.min(68, Math.max(sHsl.l + 6, 56))),
+    };
+  }
   // Hue-shift direction tailored per spectral region
   const shiftDeg = (h >= 180 && h <= 270) ? 28 : (h < 70 ? -24 : 34);
   return {
@@ -121,11 +141,18 @@ export function derivePaletteFromHex(hex) {
   };
 }
 
-export function resolvePalette(paletteName, keyColor) {
-  if (keyColor && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(keyColor.trim())) {
-    return derivePaletteFromHex(keyColor.trim());
+export function resolvePalette(paletteName, keyColor, shiftColor) {
+  if (paletteName === 'rainbow') {
+    return ENERGY_PALETTES.rainbow;
   }
-  return ENERGY_PALETTES[paletteName] || ENERGY_PALETTES.blue;
+  if (keyColor && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(keyColor.trim())) {
+    return derivePaletteFromHex(keyColor.trim(), shiftColor);
+  }
+  const base = ENERGY_PALETTES[paletteName] || ENERGY_PALETTES.blue;
+  if (shiftColor && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(shiftColor.trim())) {
+    return derivePaletteFromHex(base.primary, shiftColor);
+  }
+  return base;
 }
 
 const prefersReducedMotion = () =>
@@ -142,7 +169,7 @@ const BaseHTMLElement = typeof HTMLElement !== 'undefined' ? HTMLElement : class
 
 export class EnergyOrb extends BaseHTMLElement {
   static get observedAttributes() {
-    return ['state', 'mode', 'palette', 'key-color', 'size', 'audio-level'];
+    return ['state', 'mode', 'palette', 'key-color', 'shift-color', 'size', 'audio-level'];
   }
 
   constructor() {
@@ -152,6 +179,7 @@ export class EnergyOrb extends BaseHTMLElement {
     this._mode = 'dialogue';
     this._paletteName = 'blue';
     this._keyColor = '';
+    this._shiftColor = '';
     this._size = 160;
     this._audioLevel = 0;
     this._targetAudio = 0;
@@ -216,6 +244,8 @@ export class EnergyOrb extends BaseHTMLElement {
       this._paletteName = newVal || 'blue';
     } else if (name === 'key-color') {
       this._keyColor = newVal || '';
+    } else if (name === 'shift-color') {
+      this._shiftColor = newVal || '';
     } else if (name === 'size') {
       this._size = Math.max(48, parseInt(newVal, 10) || 160);
       this._resizeCanvas();
@@ -245,6 +275,7 @@ export class EnergyOrb extends BaseHTMLElement {
     this._mode = this.getAttribute('mode') || 'dialogue';
     this._paletteName = this.getAttribute('palette') || 'blue';
     this._keyColor = this.getAttribute('key-color') || '';
+    this._shiftColor = this.getAttribute('shift-color') || '';
     this._size = Math.max(48, parseInt(this.getAttribute('size'), 10) || 160);
     this._targetAudio = Math.max(0, Math.min(1, parseFloat(this.getAttribute('audio-level')) || 0));
   }
@@ -305,7 +336,7 @@ export class EnergyOrb extends BaseHTMLElement {
     const cy = S / 2;
     ctx.clearRect(0, 0, S, S);
 
-    const pal = resolvePalette(this._paletteName, this._keyColor);
+    const pal = resolvePalette(this._paletteName, this._keyColor, this._shiftColor);
     const isUtility = this._mode === 'utility';
     const baseOpacity = isUtility ? 0.78 : 1.0;
 
@@ -425,7 +456,7 @@ export class EnergyOrb extends BaseHTMLElement {
  * ========================================================================== */
 export class EnergyBar extends BaseHTMLElement {
   static get observedAttributes() {
-    return ['state', 'mode', 'palette', 'key-color'];
+    return ['state', 'mode', 'palette', 'key-color', 'shift-color'];
   }
 
   constructor() {
@@ -533,6 +564,40 @@ export class EnergyBar extends BaseHTMLElement {
           transform: translateX(-100%);
           opacity: 0;
           pointer-events: none;
+        }
+
+        /* Google AI Mode 準拠の虹色ウェーブ（googlize -p PATH） */
+        :host([palette="rainbow"]) .ring-comet,
+        :host([palette="rainbow"]) .halo-comet {
+          width: 56%;
+          min-width: 170px;
+          max-width: 340px;
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(66, 133, 244, 0.86) 14%,
+            #4285F4 26%,
+            #34A853 42%,
+            #FBBC05 56%,
+            #EA4335 72%,
+            #A142F4 86%,
+            transparent 100%
+          );
+        }
+        :host([palette="rainbow"]) .energy-halo {
+          filter: blur(10px) saturate(1.32);
+        }
+        :host([palette="rainbow"]) .inner::after {
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(66, 133, 244, 0.16) 22%,
+            rgba(52, 168, 83, 0.14) 40%,
+            rgba(251, 188, 5, 0.14) 56%,
+            rgba(234, 67, 53, 0.15) 72%,
+            rgba(161, 66, 244, 0.16) 86%,
+            transparent 100%
+          );
         }
 
         /* Idle: Content is always king — 待機時は静かで落ち着いたピル面のみ（常時発光・無限ループなし） */
@@ -683,7 +748,11 @@ export class EnergyBar extends BaseHTMLElement {
   setKeyColor(hex) { this.setAttribute('key-color', hex); }
 
   _applyPalette() {
-    const pal = resolvePalette(this.getAttribute('palette') || 'blue', this.getAttribute('key-color'));
+    const pal = resolvePalette(
+      this.getAttribute('palette') || 'blue',
+      this.getAttribute('key-color'),
+      this.getAttribute('shift-color'),
+    );
     this.style.setProperty('--e-primary', pal.primary);
     this.style.setProperty('--e-shift', pal.shift);
     this.style.setProperty('--e-glow', pal.glow);
@@ -699,7 +768,7 @@ export class EnergyBar extends BaseHTMLElement {
  * ========================================================================== */
 export class EnergyPulse extends BaseHTMLElement {
   static get observedAttributes() {
-    return ['state', 'palette', 'key-color', 'size'];
+    return ['state', 'palette', 'key-color', 'shift-color', 'size'];
   }
 
   constructor() {
@@ -794,7 +863,11 @@ export class EnergyPulse extends BaseHTMLElement {
   setKeyColor(hex) { this.setAttribute('key-color', hex); }
 
   _sync() {
-    const pal = resolvePalette(this.getAttribute('palette') || 'blue', this.getAttribute('key-color'));
+    const pal = resolvePalette(
+      this.getAttribute('palette') || 'blue',
+      this.getAttribute('key-color'),
+      this.getAttribute('shift-color'),
+    );
     this.style.setProperty('--p-primary', pal.primary);
     this.style.setProperty('--p-shift', pal.shift);
     this.style.setProperty('--p-spark', pal.spark);

@@ -135,11 +135,13 @@ export function generateSurfaceTokens(options) {
     '--googlize-radius-pill': radius.pill,
     '--googlize-font-sans': typography.fontFamily,
     '--googlize-mode': mode,
+    '--googlize-palette-wave': palette.rainbowWave ? 'rainbow' : 'hue-shift',
   };
 
   return {
     colorScheme,
     mode,
+    rainbowWave: Boolean(palette.rainbowWave),
     surface,
     radius,
     typography,
@@ -352,6 +354,10 @@ export function renderSurfaceTokensCss(surfaceTokenSet) {
     '  transform: scale(0.32);',
     '  filter: blur(var(--googlize-bloom-blur, 6px));',
     '  pointer-events: none;',
+    '}',
+    '/* Google 準拠の虹色ウェーブ指定時（`googlize -p <PATH>`）は押下中央ブルームも柔らかな 4 色スペクトラムへ切替 */',
+    'html[data-googlize-theme="true"][data-googlize-rainbow="true"] [data-googlize-focal="true"]::before {',
+    '  background: radial-gradient(ellipse var(--googlize-bloom-rx, 46%) var(--googlize-bloom-ry, 54%) at 50% 28%, rgba(168, 210, 255, 0.92) 0%, rgba(52, 168, 83, 0.56) 24%, rgba(251, 188, 5, 0.52) 44%, rgba(234, 67, 53, 0.44) 60%, rgba(161, 66, 244, 0.36) 72%, transparent 86%);',
     '}',
     'html[data-googlize-theme="true"] [data-googlize-focal="true"].googlize-bloom::before {',
     '  animation: googlizePressureBloom 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;',

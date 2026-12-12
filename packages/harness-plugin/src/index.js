@@ -12,6 +12,7 @@ export {
   googlize_plan,
   googlize_apply,
   googlize_verify,
+  googlize_command,
   TOOL_HANDLERS,
   clearPlanRegistry,
 } from './tools.js';
@@ -150,3 +151,11 @@ export function createHarnessPlugin(options = {}) {
  */
 const defaultPlugin = createHarnessPlugin();
 export const invokeTool = defaultPlugin.invokeTool;
+
+/**
+ * `/googlize ...` スラッシュコマンドをそのまま呼び出すショートカット API
+ * @param {string} command
+ */
+export function executeSlashCommand(command) {
+  return defaultPlugin.invokeTool('googlize_command', { command });
+}

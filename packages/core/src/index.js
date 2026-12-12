@@ -21,6 +21,7 @@ export {
   hslToHex,
   classifyHueFamily,
   deriveHueShiftedPalette,
+  deriveCustomShiftPalette,
   extractKeyColorFromFiles,
   resolveFreeThemePalette,
   resolveDesignPalette,

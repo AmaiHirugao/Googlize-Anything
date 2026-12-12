@@ -5,6 +5,7 @@
 
 import path from 'node:path';
 import { createTransformPlan, applyTransformPlan } from '../../../core/src/index.js';
+import { resolveTarget } from '../target.js';
 
 /**
  * 変換計画を適用する（既定はドライラン）
@@ -15,18 +16,26 @@ import { createTransformPlan, applyTransformPlan } from '../../../core/src/index
  *   write?: boolean,
  *   backupDir?: string,
  *   mode?: 'utility'|'dialogue',
+ *   colorScheme?: 'dark'|'light',
  *   keyColor?: string,
+ *   shiftColor?: string,
+ *   rainbowWave?: boolean,
  *   theme?: string,
  *   targetIds?: string[],
+ *   extraExcludeGlobs?: string[],
  * }} [options]
  */
 export function runApply(dir = '.', options = {}) {
+  const target = resolveTarget(dir);
   const plan = createTransformPlan({
-    rootDir: path.resolve(dir),
+    rootDir: target.rootDir,
     mode: options.mode,
+    colorScheme: options.colorScheme,
     keyColor: options.keyColor,
+    shiftColor: options.shiftColor,
+    rainbowWave: options.rainbowWave,
     theme: options.theme,
-    targetIds: options.targetIds,
+    targetIds: options.targetIds || target.targetIds,
     extraExcludeGlobs: options.extraExcludeGlobs,
   });
 

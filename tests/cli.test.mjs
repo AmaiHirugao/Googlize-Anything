@@ -90,3 +90,92 @@ test('Step 4: googlize CLI が productivity-webapp フィクスチャ上で全�
     fs.rmSync(workDir, { recursive: true, force: true });
   }
 });
+
+test('Step 4b: ダイレクト実行 `googlize "PATH"`, `-p #HEX`, `-p`（虹色ウェーブ）, 単一ファイル指定 & 新規コマンド群', () => {
+  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'googlize-cli-direct-'));
+  fs.cpSync(FIXTURE_PROD, workDir, { recursive: true });
+  const originalIndex = fs.readFileSync(path.join(workDir, 'index.html'), 'utf8');
+
+  try {
+    // 1. --version
+    const verOut = runCliBin(['--version']).trim();
+    assert.match(verOut, /^googlize v\d+\.\d+\.\d+$/);
+
+    // 2. palette 診断（通常・-p #HEX・-p 虹色）
+    const palCustom = JSON.parse(runCliBin(['palette', '-p', '#FF4D8D', workDir, '--json']));
+    assert.equal(palCustom.paletteMode, 'custom-shift');
+    assert.equal(palCustom.tokens.primary, '#2B7FFF');
+    assert.equal(palCustom.tokens.shift, '#FF4D8D');
+    assert.equal(palCustom.rainbowWave, false);
+
+    const palRainbow = JSON.parse(runCliBin(['palette', '-p', workDir, '--json']));
+    assert.equal(palRainbow.rainbowWave, true);
+    assert.equal(palRainbow.energyPalette, 'rainbow');
+
+    // 3. diff（非破壊）
+    const diffOut = runCliBin(['diff', '-p', workDir]);
+    assert.ok(diffOut.includes('data-googlize-rainbow="true"'));
+    assert.ok(diffOut.includes('palette="rainbow"'));
+    assert.equal(fs.readFileSync(path.join(workDir, 'index.html'), 'utf8'), originalIndex);
+
+    // 4. ダイレクト実行 `googlize -p #FF4D8D "<PATH>"`（shift color 変更して適用＆検証）
+    const shiftRes = JSON.parse(runCliBin(['-p', '#FF4D8D', workDir, '--json']));
+    assert.equal(shiftRes.status, 'applied');
+    assert.equal(shiftRes.paletteTokens.shift, '#FF4D8D');
+    assert.equal(shiftRes.verify.passed, true);
+    const shiftHtml = fs.readFileSync(path.join(workDir, 'index.html'), 'utf8');
+    assert.match(shiftHtml, /--googlize-shift:\s*#FF4D8D;/);
+    assert.match(shiftHtml, /<energy-bar\b[^>]*shift-color="#FF4D8D"/);
+
+    // 5. status 確認 -> revert -y
+    const stApplied = JSON.parse(runCliBin(['status', workDir, '--json']));
+    assert.equal(stApplied.googlized, true);
+    assert.equal(stApplied.latestBackup.shiftColor, '#FF4D8D');
+    runCliBin(['revert', workDir, '-y']);
+    assert.equal(fs.readFileSync(path.join(workDir, 'index.html'), 'utf8'), originalIndex);
+
+    // 6. ダイレクト実行 `googlize -p "<PATH>"`（Google 虹色ウェーブ適用＆検証）
+    const rainbowRes = JSON.parse(runCliBin(['-p', workDir, '--json']));
+    assert.equal(rainbowRes.status, 'applied');
+    assert.equal(rainbowRes.paletteTokens.rainbowWave, true);
+    assert.equal(rainbowRes.verify.passed, true);
+    const rainbowHtml = fs.readFileSync(path.join(workDir, 'index.html'), 'utf8');
+    assert.match(rainbowHtml, /<html\b[^>]*data-googlize-rainbow="true"/);
+    assert.match(rainbowHtml, /<energy-bar\b[^>]*palette="rainbow"/);
+    const stRainbow = JSON.parse(runCliBin(['status', workDir, '--json']));
+    assert.equal(stRainbow.rainbowWave, true);
+
+    runCliBin(['revert', workDir, '-y']);
+
+    // 7. ダイレクト実行 `googlize "<SINGLE_FILE_PATH>"`（単一 HTML ファイル指定）
+    const singleFilePath = path.join(workDir, 'index.html');
+    const singleRes = JSON.parse(runCliBin([singleFilePath, '--json']));
+    assert.equal(singleRes.isFile, true);
+    assert.equal(singleRes.status, 'applied');
+    assert.deepEqual(singleRes.appliedFiles, ['index.html']);
+    assert.equal(singleRes.verify.passed, true);
+    runCliBin(['revert', workDir, '-y']);
+
+    // 8. init（既存保護 & --force 上書き）
+    const initDir = fs.mkdtempSync(path.join(os.tmpdir(), 'googlize-cli-init-'));
+    try {
+      const initCreated = JSON.parse(runCliBin(['init', initDir, '-p', '--json']));
+      assert.equal(initCreated.status, 'created');
+      assert.equal(initCreated.config.rainbowWave, true);
+      assert.equal(fs.existsSync(path.join(initDir, 'googlize.config.json')), true);
+      const initForced = JSON.parse(runCliBin(['init', initDir, '--force', '-p', '#00D2FF', '--json']));
+      assert.equal(initForced.status, 'created');
+      assert.equal(initForced.config.shiftColor, '#00D2FF');
+    } finally {
+      fs.rmSync(initDir, { recursive: true, force: true });
+    }
+
+    // 9. 不正 HEX エラーハンドリング
+    assert.throws(
+      () => runCliBin(['-p', '#ZZZZZZ', workDir]),
+      (err) => err.status === 1 && /Invalid HEX color/i.test(String(err.stderr)),
+    );
+  } finally {
+    fs.rmSync(workDir, { recursive: true, force: true });
+  }
+});
