@@ -470,6 +470,7 @@
   --googlize-secondary-bg: #FFFFFF;
   --googlize-secondary-hover: #F2F2F4;
   --googlize-neutral-active: #EFEFF1;
+  --googlize-nav-hover: rgba(0, 0, 0, 0.06);
   --googlize-selected-bg: #18181B;
   --googlize-selected-text: #FFFFFF;
   --googlize-elevation: 0 1px 2px rgba(0, 0, 0, 0.04);
@@ -492,26 +493,21 @@ html[data-googlize-theme="true"] :is(.kpi-value, .knob-val, .price, .res-item st
   font-variant-numeric: tabular-nums;
 }
 
-/* 2. Header, Sidebar & Navigation — Clean Chrome + Pill Active Indicator */
-html[data-googlize-theme="true"] :is(header, [role="banner"], .topbar) {
-  background: var(--googlize-bg) !important;
-  border-bottom: 1px solid var(--googlize-hairline) !important;
-}
+/* 2. Header, Sidebar & Navigation — Preserve Brand/Pitch-Black Header Chrome + Pill Hover */
 html[data-googlize-theme="true"] :is(aside.sidebar, .sidebar) {
   background: var(--googlize-surface) !important;
   border-right: 1px solid var(--googlize-hairline) !important;
 }
-html[data-googlize-theme="true"] :is(nav a, nav span, nav button, [role="navigation"] a) {
+html[data-googlize-theme="true"] :is(nav a, nav > span, nav button, [role="navigation"] a) {
   display: inline-flex;
   align-items: center;
   border-radius: var(--googlize-radius-pill) !important;
   padding: 8px 14px !important;
-  color: var(--googlize-text-secondary) !important;
   font-weight: 500 !important;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 /* ヘッダー直後に同色の広い縦余白があるレイアウト（GitHub/Stripe等）のみナビピルを縦圧縮 */
-html[data-googlize-theme="true"] :is(header, [role="banner"])[data-googlize-compact-nav="true"] :is(nav a, nav span, nav button, [role="navigation"] a) {
+html[data-googlize-theme="true"] :is(header, [role="banner"])[data-googlize-compact-nav="true"] :is(nav a, nav > span, nav button, [role="navigation"] a) {
   padding: 6px 12px !important;
   line-height: 1.3 !important;
 }
@@ -529,8 +525,7 @@ html[data-googlize-theme="true"] .nav-item {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 html[data-googlize-theme="true"] :is(nav a, nav button, [role="navigation"] a):hover {
-  background: var(--googlize-surface-muted) !important;
-  color: var(--googlize-text-primary) !important;
+  background: var(--googlize-nav-hover) !important;
 }
 html[data-googlize-theme="true"] :is(.nav-item.active, [aria-current="page"]) {
   background: var(--googlize-neutral-active) !important;
@@ -661,24 +656,21 @@ html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i
   68%  { opacity: 0.22; }
   100% { transform: translateX(120%); opacity: 0; }
 }
+/* バッジ・ステータス・タグ・チップ: 元コンポーネントのセマンティック配色（赤枠 LIVE・ブランド紫タグ等）を保持し、角丸とフォントのみ洗練 */
 html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):not([class*="tagline" i]):not([class*="stage" i]) {
   border-radius: var(--googlize-radius-xs) !important;
-  background: var(--googlize-secondary-bg) !important;
-  border: 1px solid var(--googlize-control-border) !important;
-  color: var(--googlize-text-secondary) !important;
   font-family: var(--googlize-font-sans) !important;
-  font-weight: 500 !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
+html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="badge" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
   cursor: pointer;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):hover {
+html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="badge" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):hover {
   background: var(--googlize-secondary-hover) !important;
   color: var(--googlize-text-primary) !important;
   border-color: var(--googlize-control-border) !important;
 }
-html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.active, .live-badge):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
+html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.active):not([class*="badge" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
   border-radius: var(--googlize-radius-xs) !important;
   background: var(--googlize-selected-bg) !important;
   color: var(--googlize-selected-text) !important;

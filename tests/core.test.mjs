@@ -107,8 +107,10 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     assert.doesNotMatch(css, /--googlize-tonal-accent/);
     // 広い同色縦余白を持つヘッダーのみナビのホバー領域を縦圧縮し、通常ヘッダーは標準維持
     assert.match(css, /\[data-googlize-compact-nav="true"\][\s\S]*?padding:\s*6px 12px !important;/);
-    // チップ・タグセレクタが親コンテナや tagline に誤爆しないこと
+    // チップ・タグセレクタが親コンテナや tagline に誤爆せず、セマンティックなライブ／ステータス色も奪わないこと
     assert.match(css, /:not\(\[class\*="tagline" i\]\)/);
+    assert.doesNotMatch(css, /\.live-badge[^}]*background:\s*var\(--googlize-secondary-bg\)/);
+    assert.doesNotMatch(css, /:is\(header, \[role="banner"\], \.topbar\)\s*\{\s*background:/);
     assert.match(css, /energy-bar\[data-googlize-managed="true"\]\s*:is\(form, \.prompt-bar, \.ai-prompt-bar\)\s*\{\s*width:\s*100% !important;/);
   }
   assert.ok(contrastRatio('#FFFFFF', '#000000') >= 20);
