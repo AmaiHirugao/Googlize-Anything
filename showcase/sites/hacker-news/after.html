@@ -352,11 +352,11 @@ html[data-googlize-theme="true"] [data-googlize-focal="true"]::before {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(ellipse 46% 54% at 50% 28%, color-mix(in srgb, var(--googlize-glow) 82%, #FFFFFF 18%) 0%, color-mix(in srgb, var(--googlize-shift) 56%, transparent) 34%, transparent 66%);
+  background: radial-gradient(ellipse var(--googlize-bloom-rx, 46%) var(--googlize-bloom-ry, 54%) at 50% 28%, color-mix(in srgb, var(--googlize-glow) 82%, #FFFFFF 18%) 0%, color-mix(in srgb, var(--googlize-shift) 56%, transparent) 34%, transparent 66%);
   opacity: 0;
   transform-origin: 50% 28%;
   transform: scale(0.32);
-  filter: blur(6px);
+  filter: blur(var(--googlize-bloom-blur, 6px));
   pointer-events: none;
 }
 html[data-googlize-theme="true"] [data-googlize-focal="true"].googlize-bloom::before {
@@ -1650,11 +1650,27 @@ registerEnergyUI();
   };
   markCardBleedMedia();
   window.addEventListener('load', markCardBleedMedia, { once: true });
-  // 押下（pointerdown）時のみ中央付近からほのかな明るい差し色がぼんやり広がって即退潮する圧力ブルーム演出（最優先 Focal CTA のみ）
+  // 押下（pointerdown）時のみ中央上寄りからほのかな明るい差し色がぼんやり広がって即退潮する圧力ブルーム演出（最優先 Focal CTA のみ）
+  // ボタンの実測高さ H を基準に rx=min(1.04H, 0.46W)・ry=0.54H・blur=0.17H を算出し、あらゆる横長/小型ボタンでも同一の相対比を保証
+  const syncFocalBloomScale = (el) => {
+    if (!el) return;
+    const w = el.offsetWidth || el.getBoundingClientRect().width;
+    const h = el.offsetHeight || el.getBoundingClientRect().height;
+    if (w <= 0 || h <= 0) return;
+    const rx = Math.min(h * 1.04, w * 0.46);
+    const ry = h * 0.54;
+    const blur = Math.max(4, h * 0.17);
+    el.style.setProperty('--googlize-bloom-rx', rx.toFixed(1) + 'px');
+    el.style.setProperty('--googlize-bloom-ry', ry.toFixed(1) + 'px');
+    el.style.setProperty('--googlize-bloom-blur', blur.toFixed(1) + 'px');
+  };
+  const initialFocal = document.querySelector('[data-googlize-focal="true"]');
+  if (initialFocal) syncFocalBloomScale(initialFocal);
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const btnSel = '[data-googlize-focal="true"]';
   const triggerPressureBloom = (el) => {
     if (reducedMotion || !el) return;
+    syncFocalBloomScale(el);
     el.classList.remove('googlize-bloom');
     void el.offsetWidth;
     el.classList.add('googlize-bloom');

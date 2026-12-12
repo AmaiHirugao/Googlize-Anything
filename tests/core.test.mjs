@@ -99,7 +99,8 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     // プライマリ CTA は静止時フラット単色、圧力ブルーム＆中央放射グラデーションは最優先 Focal CTA（最大 1 箇所）のみに限定
     assert.match(css, /background:\s*var\(--googlize-primary\) !important;/);
     assert.match(css, /@keyframes googlizePressureBloom/);
-    assert.match(css, /\[data-googlize-focal="true"\]::before[\s\S]*?radial-gradient\(/);
+    assert.match(css, /\[data-googlize-focal="true"\]::before[\s\S]*?radial-gradient\(ellipse var\(--googlize-bloom-rx/);
+    assert.match(css, /filter:\s*blur\(var\(--googlize-bloom-blur/);
     assert.match(css, /\[data-googlize-focal="true"\]\.googlize-bloom::before/);
     assert.match(css, /\[data-googlize-focal="true"\]:is\(:active,\s*\.googlize-press\)\s*\{[^}]*transform:\s*scale\(1\.038\) !important;/);
     assert.doesNotMatch(css, /\[data-googlize-focal="true"\]:hover\s*\{[^}]*transform:/);
