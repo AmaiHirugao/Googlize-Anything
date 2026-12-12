@@ -624,8 +624,9 @@ html[data-googlize-theme="true"] [data-googlize-focal="true"]::before {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(ellipse 46% 54% at 50% 45%, color-mix(in srgb, var(--googlize-glow) 82%, #FFFFFF 18%) 0%, color-mix(in srgb, var(--googlize-shift) 56%, transparent) 34%, transparent 66%);
+  background: radial-gradient(ellipse 46% 54% at 50% 28%, color-mix(in srgb, var(--googlize-glow) 82%, #FFFFFF 18%) 0%, color-mix(in srgb, var(--googlize-shift) 56%, transparent) 34%, transparent 66%);
   opacity: 0;
+  transform-origin: 50% 28%;
   transform: scale(0.32);
   filter: blur(6px);
   pointer-events: none;
