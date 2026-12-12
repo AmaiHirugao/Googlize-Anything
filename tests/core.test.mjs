@@ -96,9 +96,14 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     assert.match(css, /prefers-reduced-motion:\s*reduce/);
     assert.match(css, /overflow:\s*hidden;/);
     assert.match(css, /\[data-googlize-media="bleed"\][\s\S]*?border-radius:\s*0 !important;/);
-    // プライマリ CTA は静止時フラット単色、アクション時のみ 1 回流れて即退潮するワンショット演出
+    // プライマリ CTA は静止時フラット単色、アニメーション＆ワンショット光スウィープは最優先 Focal CTA（最大 1 箇所）のみに限定
     assert.match(css, /background:\s*var\(--googlize-primary\) !important;/);
     assert.match(css, /@keyframes googlizeOneShotSweep/);
+    assert.match(css, /\[data-googlize-focal="true"\]:hover\s*\{[\s\S]*?transform:\s*translateY/);
+    assert.match(css, /\[data-googlize-focal="true"\]\.googlize-sweep::before/);
+    assert.doesNotMatch(css, /\[data-googlize-btn="secondary"\]:hover\s*\{[^}]*transform:/);
+    assert.doesNotMatch(css, /\[data-googlize-btn="primary"\]:hover\s*\{[^}]*transform:/);
+    assert.doesNotMatch(css, /\[class\$="Card"\][^}]*:hover\s*\{[^}]*transform:/);
     assert.doesNotMatch(css, /mix-blend-mode:\s*screen;/);
     // 普遍原則: 特定サイトのクラス名特例パッチや position 強制上書きに依存せず、実測ロール属性で制御すること
     assert.doesNotMatch(css, /\[class\*="badge" i\][^}]*position:\s*relative;/);

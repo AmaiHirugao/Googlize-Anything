@@ -273,10 +273,9 @@ html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$
   border-radius: var(--googlize-radius-md) !important;
   box-shadow: var(--googlize-elevation) !important;
   overflow: hidden;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.2s ease;
 }
 html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]):hover {
-  transform: translateY(-2px);
   border-color: var(--googlize-control-border) !important;
 }
 /* 独立した単体写真のみ 16px 角丸 */
@@ -294,12 +293,10 @@ html[data-googlize-theme="true"] [data-googlize-pos="rel"] {
   position: relative;
 }
 html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"]) {
-  overflow: hidden;
-  isolation: isolate;
   font-family: var(--googlize-font-sans) !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em;
-  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.36s ease, background-color 0.24s ease, border-color 0.24s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
 }
 html[data-googlize-theme="true"] [data-googlize-shape="pill"] {
   border-radius: var(--googlize-radius-pill) !important;
@@ -312,7 +309,7 @@ html[data-googlize-theme="true"] [data-googlize-shape="rounded"] {
 html[data-googlize-theme="true"] [data-googlize-pad="auto"] {
   padding: 9px 18px !important;
 }
-/* セカンダリ CTA: 清潔な無彩色＋繊細ヘアライン（元の高さ・余白を維持） */
+/* セカンダリ CTA: 清潔な無彩色＋繊細ヘアライン（ホバーは静かな背景トーン変化のみ・移動アニメーションなし） */
 html[data-googlize-theme="true"] [data-googlize-btn="secondary"] {
   background: var(--googlize-secondary-bg) !important;
   color: var(--googlize-text-primary) !important;
@@ -320,9 +317,8 @@ html[data-googlize-theme="true"] [data-googlize-btn="secondary"] {
 }
 html[data-googlize-theme="true"] [data-googlize-btn="secondary"]:hover {
   background: var(--googlize-secondary-hover) !important;
-  transform: translateY(-1.5px) scale(1.02);
 }
-/* プライマリ CTA: 待機時 100% マット単色（ブランドキーカラー＋自動高コントラスト文字、元のサイズ比を維持） */
+/* 通常プライマリ CTA: 待機時 100% マット単色（非主役ボタンは移動・発光なし、静かな明度変化のみ） */
 html[data-googlize-theme="true"] [data-googlize-btn="primary"] {
   background: var(--googlize-primary) !important;
   color: var(--googlize-on-primary) !important;
@@ -330,8 +326,7 @@ html[data-googlize-theme="true"] [data-googlize-btn="primary"] {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 html[data-googlize-theme="true"] [data-googlize-btn="primary"]:hover {
-  transform: translateY(-1.5px) scale(1.024);
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--googlize-primary) 26%, transparent);
+  filter: brightness(0.93);
 }
 /* アイコン・閉じる・ゴーストボタン: 元のサイズ・配置・透明感を 100% 維持しホバー時のみ控えめな透過ハイライト */
 html[data-googlize-theme="true"] :is([data-googlize-btn="icon"], [data-googlize-btn="ghost"]) {
@@ -342,8 +337,18 @@ html[data-googlize-theme="true"] :is([data-googlize-btn="icon"], [data-googlize-
 html[data-googlize-theme="true"] :is([data-googlize-btn="icon"], [data-googlize-btn="ghost"]):hover {
   background: var(--googlize-nav-hover) !important;
 }
-/* CTA ワンショット光スウィープ（1.3s・アクション時のみ 1 回流れて即退潮） */
-html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"])::before {
+/* 最優先 CTA（Focal CTA・ページ最大 1 箇所のみ）: ホバーモーション＋ワンショット光スウィープ（1.3s）をここに集中 */
+html[data-googlize-theme="true"] [data-googlize-focal="true"] {
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.36s ease, background-color 0.24s ease;
+}
+html[data-googlize-theme="true"] [data-googlize-focal="true"]:hover {
+  filter: none;
+  transform: translateY(-1.5px) scale(1.024);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--googlize-primary) 26%, transparent);
+}
+html[data-googlize-theme="true"] [data-googlize-focal="true"]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -353,10 +358,10 @@ html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googli
   transform: translateX(-120%);
   pointer-events: none;
 }
-html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"]).googlize-sweep::before {
+html[data-googlize-theme="true"] [data-googlize-focal="true"].googlize-sweep::before {
   animation: googlizeOneShotSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"]):active {
+html[data-googlize-theme="true"] [data-googlize-focal="true"]:active {
   transform: translateY(0.5px) scale(0.96) !important;
   border-radius: 12px !important;
 }
@@ -1591,6 +1596,32 @@ registerEnergyUI();
         if (padX < 16 && !inBar) el.setAttribute('data-googlize-pad', 'auto');
       }
     });
+    // 3b. 最優先 CTA（Focal CTA）の普遍選出（ページ全体で最も重要な 1 箇所のみアニメーション許可）
+    // header / nav / footer / aside / 反復カード内のボタンは除外し、ファーストビュー内・h1 近傍・面積から Top 1 を決定
+    const h1El = document.querySelector('h1');
+    const h1Rect = h1El ? h1El.getBoundingClientRect() : null;
+    const foldY = Math.max(window.innerHeight || 900, 760);
+    let bestFocal = null;
+    let bestFocalScore = -Infinity;
+    allButtons.forEach((el) => {
+      if (el.getAttribute('data-googlize-btn') !== 'primary') return;
+      if (el.closest('header, nav, footer, aside, [role="banner"], [role="navigation"], [role="contentinfo"], table')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 48 || rect.height < 28 || rect.top > foldY) return;
+      const card = el.closest('article, .card, [class$="-card" i], [class$="Card"]');
+      if (card && card.parentElement && card.parentElement.children.length >= 2) return;
+      const area = Math.min(rect.width * rect.height, 24000);
+      let score = (area / 100) + Math.max(0, (foldY - rect.top) / 10);
+      if (h1Rect && h1Rect.height > 0) {
+        const dy = Math.abs(rect.top - h1Rect.bottom);
+        score += Math.max(0, 320 - dy) * 0.9;
+      }
+      if (score > bestFocalScore) {
+        bestFocalScore = score;
+        bestFocal = el;
+      }
+    });
+    if (bestFocal) bestFocal.setAttribute('data-googlize-focal', 'true');
     // 4. データテーブル vs レイアウトテーブルの普遍判別（th / thead を持つ構造的データ表のみ整形）
     document.querySelectorAll('table').forEach((tbl) => {
       if (tbl.querySelector('thead') || tbl.querySelectorAll('th').length >= 2) {
@@ -1613,9 +1644,9 @@ registerEnergyUI();
   };
   markCardBleedMedia();
   window.addEventListener('load', markCardBleedMedia, { once: true });
-  // アクション時に 1 度だけ控えめな光を流して即退潮するワンショット演出（CTA ボタンのみ・reduced-motion 尊重）
+  // アクション時に 1 度だけ控えめな光を流して即退潮するワンショット演出（ページ最優先の Focal CTA 1 箇所のみ・reduced-motion 尊重）
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const btnSel = '[data-googlize-btn="primary"], [data-googlize-btn="secondary"]';
+  const btnSel = '[data-googlize-focal="true"]';
   const triggerOneShotSweep = (el) => {
     if (reducedMotion || !el) return;
     el.classList.remove('googlize-sweep');
