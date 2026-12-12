@@ -73,23 +73,48 @@
 
 ## クイックスタート
 
-Node.js 18+ 標準モジュールのみで動作します（外部 npm パッケージ依存・`npm install` 不要でそのまま実行可能）。
+Node.js 18+ 標準モジュールのみで動作します（外部 npm パッケージ依存なし）。
+**CLI** と **Plugin（`/googlize` スラッシュコマンド / `@googlize/harness-plugin`）** はそれぞれ独立して導入できます。
 
 ```bash
-# 全自動テスト（単体・CLI・ハーネスプラグイン・DoD 統合テスト）の実行
+# リポジトリの取得と動作確認（全自動テスト）
+git clone https://github.com/AmaiHirugao/Googlize-Anything.git
+cd Googlize-Anything
 npm test
 ```
 
-### 1. CLI ライブラリ（`@googlize/cli`）の使い方
+---
 
+### 1. CLI クイックスタート（`@googlize/cli`）
+
+#### 導入
 ```bash
-# ── ダイレクト Googlize（指定ディレクトリまたは単一 HTML ファイルを安全バックアップ付きで適用＆検証）──
-googlize "./my-app"
-googlize -p #FF4D8D "./my-app"   # カラーパレットの shift color を任意 HEX へ変更して Googlize
-googlize -p "./my-app"           # 入力ウィンドウ等のヒューシフト演出を Google 準拠の虹色ウェーブにして Googlize
-googlize --dry-run "./my-app"    # 非破壊プレビューのみ
+# 方法 A（推奨）: グローバルに `googlize` コマンドを登録
+npm install -g .
+# ※ リポジトリをクローンせず GitHub から直接導入する場合:
+# npm install -g github:AmaiHirugao/Googlize-Anything
 
-# ── サブコマンド群 ──
+# 方法 B（インストール不要）: リポジトリ内から直接実行
+node packages/cli/bin/googlize.mjs --help
+```
+
+#### すぐ使う（ダイレクト Googlize）
+```bash
+# 指定のサイト（ディレクトリまたは単一 HTML ファイル）を安全バックアップ付きで Googlize 適用＆検証
+googlize "./my-app"
+
+# カラーパレットの shift color を任意の HEX カラーに変更して Googlize
+googlize -p #FF4D8D "./my-app"
+
+# 入力ウィンドウ等のヒューシフト準拠コンポーネントを Google 準拠の虹色ウェーブにして Googlize
+googlize -p "./my-app"
+
+# ファイルを書き換えずに差分のみプレビュー
+googlize --dry-run "./my-app"
+```
+
+#### その他のサブコマンド
+```bash
 googlize scan    "./my-app" --json                # 解析・分類（static / dynamic / excluded）
 googlize palette "./my-app" -p #FF4D8D            # 4層ヒューシフトトークン・WCAG コントラスト事前診断
 googlize diff    "./my-app" -p                    # ファイルを変更せず Unified Diff のみ表示
@@ -100,8 +125,6 @@ googlize status  "./my-app"                       # 適用状態・管理ファ�
 googlize revert  "./my-app" -y                    # バックアップまたは管理マーカーから完全復元
 googlize init    "./my-app"                       # googlize.config.json テンプレート生成
 ```
-
-（※ グローバルリンク前は `googlize` の代わりに `node packages/cli/bin/googlize.mjs` を使用できます。）
 
 プロジェクトルートに `googlize.config.json` を配置すると既定値を上書きできます（`googlize init` で自動生成可）：
 
@@ -116,24 +139,41 @@ googlize init    "./my-app"                       # googlize.config.json テン�
 }
 ```
 
-### 2. プラグインツール（`/googlize ~` スラッシュコマンド & `@googlize/harness-plugin`）の使い方
+---
 
-Antigravity プラグイン（`plugins/googlize/`）を有効にすると、チャットから CLI と同一のコマンドを `/googlize` で直接実行できます：
+### 2. Plugin クイックスタート（`/googlize` & `@googlize/harness-plugin`）
 
-```text
-/googlize "./my-app"
-/googlize -p #FF4D8D "./my-app"
-/googlize -p "./my-app"
-/googlize palette "./my-app"
-/googlize diff "./my-app"
-/googlize status "./my-app"
-/googlize revert "./my-app" -y
-```
+#### 2-A. Antigravity チャットプラグイン（`/googlize ~` スラッシュコマンド）
 
-エージェントハーネスからプログラマティックに呼び出す場合：
+1. **CLI を利用可能にする**（任意のワークスペースから `/googlize` を呼ぶ場合は `npm install -g .` 推奨）。
+2. **プラグインバンドル（`plugins/googlize/`）を配置する**：
+   ```bash
+   # 全プロジェクト共通で有効化（グローバル導入）
+   mkdir -p ~/.gemini/config/plugins
+   cp -R plugins/googlize ~/.gemini/config/plugins/googlize
+
+   # または特定プロジェクトのみ有効化（チーム共有用）
+   # mkdir -p /path/to/your-project/.agents/plugins
+   # cp -R plugins/googlize /path/to/your-project/.agents/plugins/googlize
+   ```
+3. **Antigravity チャットから CLI と同一構文で呼び出す**（再起動不要・次のターンから即利用可能）：
+   ```text
+   /googlize "./my-app"
+   /googlize -p #FF4D8D "./my-app"
+   /googlize -p "./my-app"
+   /googlize palette "./my-app"
+   /googlize diff "./my-app"
+   /googlize status "./my-app"
+   /googlize verify "./my-app" --strict
+   /googlize revert "./my-app" -y
+   ```
+
+#### 2-B. ハーネスプラグイン（`@googlize/harness-plugin` プログラマティック利用）
+
+エージェントハーネスやカスタムツールから JSON Schema 検証付きで直接呼び出す場合：
 
 ```js
-import { createHarnessPlugin, executeSlashCommand } from '@googlize/harness-plugin';
+import { createHarnessPlugin, executeSlashCommand } from './packages/harness-plugin/src/index.js';
 
 // スラッシュコマンド文字列をそのまま実行（CLI と 100% 同一）
 const slashRes = await executeSlashCommand('/googlize -p "./my-app"');

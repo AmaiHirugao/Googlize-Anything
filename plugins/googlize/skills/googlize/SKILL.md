@@ -34,21 +34,22 @@ This skill maps `/googlize <args...>` slash commands 1-to-1 to the `googlize` CL
 ## Execution Procedure
 
 1. **Locate the `googlize` executable** in this priority order:
-   1. `command -v googlize` (if installed globally or via `npm link`)
-   2. `./packages/cli/bin/googlize.mjs` or `./Drop/packages/cli/bin/googlize.mjs` in the current workspace
-   3. Fallback local path: `/Users/owner/マイドライブ/AntigravityProjects/Googlize-Anything/Drop/packages/cli/bin/googlize.mjs`
+   1. `command -v googlize` (if installed globally via `npm install -g`)
+   2. `$GOOGLIZE_BIN` (optional user-configured executable path)
+   3. `./packages/cli/bin/googlize.mjs` or `./Drop/packages/cli/bin/googlize.mjs` in the current workspace
+   4. If none found, instruct the user to install the CLI (`npm install -g github:AmaiHirugao/Googlize-Anything`) or run from a cloned Googlize-Anything repository.
 2. **Preserve the user's exact arguments** after `/googlize` (keep quotes around paths with spaces, keep `-p #HEX` vs `-p` distinction intact) and run:
    ```bash
-   GOOGLIZE_BIN="$(command -v googlize 2>/dev/null || true)"
-   if [ -z "$GOOGLIZE_BIN" ]; then
-     for cand in \
-       "./packages/cli/bin/googlize.mjs" \
-       "./Drop/packages/cli/bin/googlize.mjs" \
-       "/Users/owner/マイドライブ/AntigravityProjects/Googlize-Anything/Drop/packages/cli/bin/googlize.mjs"; do
-       if [ -f "$cand" ]; then GOOGLIZE_BIN="node \"$cand\""; break; fi
+   GOOGLIZE_CMD="$(command -v googlize 2>/dev/null || true)"
+   if [ -z "$GOOGLIZE_CMD" ] && [ -n "${GOOGLIZE_BIN:-}" ] && [ -f "$GOOGLIZE_BIN" ]; then
+     GOOGLIZE_CMD="node \"$GOOGLIZE_BIN\""
+   fi
+   if [ -z "$GOOGLIZE_CMD" ]; then
+     for cand in "./packages/cli/bin/googlize.mjs" "./Drop/packages/cli/bin/googlize.mjs"; do
+       if [ -f "$cand" ]; then GOOGLIZE_CMD="node \"$cand\""; break; fi
      done
    fi
-   eval "$GOOGLIZE_BIN <user arguments>"
+   eval "$GOOGLIZE_CMD <user arguments>"
    ```
 3. **Verify & Report**:
    - Report the resulting `Plan ID`, `Palette / Wave` mode (`Hue-Shift`, `Custom Shift (#HEX)`, or `Google Rainbow Wave`), updated files, protected excluded count, backup path (for rollback via `/googlize revert "<PATH>" -y`), and `Verify` status.
