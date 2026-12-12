@@ -337,11 +337,11 @@ html[data-googlize-theme="true"] :is([data-googlize-btn="icon"], [data-googlize-
 html[data-googlize-theme="true"] :is([data-googlize-btn="icon"], [data-googlize-btn="ghost"]):hover {
   background: var(--googlize-nav-hover) !important;
 }
-/* 最優先 CTA（Focal CTA・ページ最大 1 箇所のみ）: 押した時の圧力を感じる弾性変形＋中央付近からぼんやり広がる薄い差し色グラデーション */
+/* 最優先 CTA（Focal CTA・ページ最大 1 箇所のみ）: Z 軸押下（手前から奥へ押した時の全周膨張）＋中央付近からぼんやり広がる薄い差し色グラデーション */
 html[data-googlize-theme="true"] [data-googlize-focal="true"] {
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, background-color 0.22s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.22s ease;
 }
 html[data-googlize-theme="true"] [data-googlize-focal="true"]:hover {
   filter: brightness(0.96);
@@ -363,8 +363,8 @@ html[data-googlize-theme="true"] [data-googlize-focal="true"].googlize-bloom::be
 }
 html[data-googlize-theme="true"] [data-googlize-focal="true"]:is(:active, .googlize-press) {
   filter: none;
-  transform: translateY(1px) scale(1.018, 0.945) !important;
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--googlize-primary) 20%, transparent) !important;
+  transform: scale(1.038) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
 }
 html[data-googlize-theme="true"] [data-googlize-focal="true"]:active::before {
   opacity: 0.44;
@@ -1662,7 +1662,7 @@ registerEnergyUI();
     el.__googlizeBloomTimer = window.setTimeout(() => el.classList.remove('googlize-bloom'), 820);
     el.classList.add('googlize-press');
     window.clearTimeout(el.__googlizePressTimer);
-    el.__googlizePressTimer = window.setTimeout(() => el.classList.remove('googlize-press'), 200);
+    el.__googlizePressTimer = window.setTimeout(() => el.classList.remove('googlize-press'), 220);
   };
   document.addEventListener('pointerdown', (ev) => {
     const btn = ev.target && ev.target.closest ? ev.target.closest(btnSel) : null;

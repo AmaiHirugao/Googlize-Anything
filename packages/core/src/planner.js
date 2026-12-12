@@ -260,7 +260,7 @@ function buildBoundedLifecycleScript(energyUiImportPath) {
     `    el.__googlizeBloomTimer = window.setTimeout(() => el.classList.remove('googlize-bloom'), 820);`,
     `    el.classList.add('googlize-press');`,
     `    window.clearTimeout(el.__googlizePressTimer);`,
-    `    el.__googlizePressTimer = window.setTimeout(() => el.classList.remove('googlize-press'), 200);`,
+    `    el.__googlizePressTimer = window.setTimeout(() => el.classList.remove('googlize-press'), 220);`,
     `  };`,
     `  document.addEventListener('pointerdown', (ev) => {`,
     `    const btn = ev.target && ev.target.closest ? ev.target.closest(btnSel) : null;`,
