@@ -729,14 +729,13 @@ energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) 
   width: 100% !important;
   max-width: 100% !important;
   height: auto !important;
-  min-height: 36px;
   display: flex;
   align-items: center;
   gap: 8px;
   background: transparent !important;
   border: none !important;
   border-radius: var(--googlize-radius-pill) !important;
-  padding: 4px 6px 4px 14px !important;
+  padding: 6px 8px 6px 18px !important;
 }
 energy-bar[data-googlize-managed="true"] :is(input, textarea) {
   flex: 1 1 auto !important;
@@ -751,9 +750,16 @@ energy-bar[data-googlize-managed="true"] :is(input, textarea) {
 }
 energy-bar[data-googlize-managed="true"] button[type="submit"] {
   height: auto !important;
-  padding: 6px 16px !important;
-  line-height: 1.25 !important;
   flex-shrink: 0;
+}
+/* ヘッダー内に配置されたコンパクト検索バー（Wikipedia/NASA/Node.js等）のみスリムに収める */
+html[data-googlize-theme="true"] :is(header, [role="banner"]) energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
+  min-height: 36px;
+  padding: 3px 5px 3px 12px !important;
+}
+html[data-googlize-theme="true"] :is(header, [role="banner"]) energy-bar[data-googlize-managed="true"] button[type="submit"] {
+  padding: 5px 14px !important;
+  line-height: 1.25 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
