@@ -204,7 +204,7 @@
   --googlize-elevation: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
-/* 1. Typography & Muted Grayscale Canvas (Radical Simplicity) */
+/* 1. Typography & Muted Grayscale Canvas (Radical Simplicity — Preserve Size Hierarchy) */
 html[data-googlize-theme="true"] body {
   font-family: var(--googlize-font-sans) !important;
   background-color: var(--googlize-bg) !important;
@@ -212,16 +212,16 @@ html[data-googlize-theme="true"] body {
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
-html[data-googlize-theme="true"] :is(h1, h2, h3, .brand-name, .brand-title, .fleet-title, .kpi-value) {
+html[data-googlize-theme="true"] :is(h1, h2, h3) {
   font-family: var(--googlize-font-sans) !important;
   font-weight: 500 !important;
   letter-spacing: -0.02em !important;
 }
-html[data-googlize-theme="true"] :is(.kpi-value, .knob-val, .price, .res-item strong, td) {
+html[data-googlize-theme="true"] :is(table[data-googlize-table="data"] td, [class*="price" i], [class*="rate" i], [class*="kpi" i]) {
   font-variant-numeric: tabular-nums;
 }
 
-/* 2. Header, Sidebar & Navigation — Preserve Brand/Pitch-Black Header Chrome + Pill Hover */
+/* 2. Header, Sidebar & Navigation — Adaptive Density Without Breaking Original Chrome */
 html[data-googlize-theme="true"] :is(aside.sidebar, .sidebar) {
   background: var(--googlize-surface) !important;
   border-right: 1px solid var(--googlize-hairline) !important;
@@ -234,15 +234,20 @@ html[data-googlize-theme="true"] :is(nav a, nav > span, nav button, [role="navig
   font-weight: 500 !important;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-/* ヘッダー直後に同色の広い縦余白があるレイアウト（GitHub/Stripe等）のみナビピルを縦圧縮 */
+/* 広い同色縦余白を持つヘッダーのみナビピルを縦圧縮（色面ヒーロー直結型は標準維持） */
 html[data-googlize-theme="true"] :is(header, [role="banner"])[data-googlize-compact-nav="true"] :is(nav a, nav > span, nav button, [role="navigation"] a) {
   padding: 6px 12px !important;
   line-height: 1.3 !important;
 }
-html[data-googlize-theme="true"] :is(header, [role="banner"])[data-googlize-compact-nav="true"] :is(button, a[class*="btn" i], a[class*="cta" i]) {
+html[data-googlize-theme="true"] :is(header, [role="banner"])[data-googlize-compact-nav="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"]) {
   padding-top: 6px !important;
   padding-bottom: 6px !important;
   line-height: 1.3 !important;
+}
+/* 超薄型ヘッダー（元高さ <= 36px）では高さを膨張させない最小ピルパディング */
+html[data-googlize-theme="true"] :is(header, [role="banner"])[data-googlize-compact-nav="ultra"] :is(nav a, nav > span, nav button, [role="navigation"] a) {
+  padding: 2px 8px !important;
+  line-height: 1.2 !important;
 }
 html[data-googlize-theme="true"] .nav-item {
   border-radius: var(--googlize-radius-pill) !important;
@@ -261,103 +266,84 @@ html[data-googlize-theme="true"] :is(.nav-item.active, [aria-current="page"]) {
   font-weight: 600 !important;
 }
 
-/* 3. Muted Tonal Surface Cards & Crisp Google Contours (16px cards, 24px large hero media) */
-html[data-googlize-theme="true"] :is(article, .card, .rack-card, .ai-rack, .barista-box, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]) {
+/* 3. Muted Tonal Surface Cards & Proportional Media Contours (16px cards, Horizontal Bleed Bottom) */
+html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]) {
   background: var(--googlize-surface) !important;
   border: 1px solid var(--googlize-hairline) !important;
   border-radius: var(--googlize-radius-md) !important;
   box-shadow: var(--googlize-elevation) !important;
   overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
-/* 単体の写真要素・大型メディア枠は引き締まった 16px 角丸 */
+html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]):hover {
+  transform: translateY(-2px);
+  border-color: var(--googlize-control-border) !important;
+}
+/* 独立した単体写真のみ 16px 角丸 */
 html[data-googlize-theme="true"] :is(main > img, section > img, figure > img) {
   border-radius: var(--googlize-radius-md) !important;
 }
-/* カード内フルブリード画像・サムネイルは上側のみ親カードでクリップし、下側は水平境界（切り欠き余白防止） */
-html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]) :is(img, [class*="thumb" i]) {
+/* カード内フルブリード画像・サムネイル（幅比 >= 85% 実測 or 構造フォールバック）は下端を水平境界に保持 */
+html[data-googlize-theme="true"] :is([data-googlize-media="bleed"], :is(article, .card, [class$="-card" i], [class$="Card"]) > :is(img, [class*="thumb" i])) {
   border-radius: 0 !important;
 }
-html[data-googlize-theme="true"] :is(.hud-panel, .tactical-panel, .voice-assistant) {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid var(--googlize-hairline) !important;
-  border-radius: var(--googlize-radius-md) !important;
-  backdrop-filter: blur(18px) saturate(1.25) !important;
-  box-shadow: var(--googlize-elevation) !important;
-}
-html[data-googlize-theme="true"] .roast-visual {
-  border-radius: var(--googlize-radius-lg) !important;
-  box-shadow: var(--googlize-elevation) !important;
-}
-html[data-googlize-theme="true"] :is(.knob-box, .preset-item, .step-pad) {
-  background: var(--googlize-surface-muted) !important;
-  border: 1px solid transparent !important;
-  border-radius: var(--googlize-radius-sm) !important;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-html[data-googlize-theme="true"] .step-pad.on {
-  background: var(--googlize-selected-bg) !important;
-  color: var(--googlize-selected-text) !important;
-  border-color: transparent !important;
-}
-html[data-googlize-theme="true"] .step-pad.playing {
-  box-shadow: 0 0 0 2px var(--googlize-primary) !important;
-}
-html[data-googlize-theme="true"] .insight-banner {
-  background: var(--googlize-surface) !important;
-  border: 1px solid var(--googlize-hairline) !important;
-  border-radius: var(--googlize-radius-sm) !important;
-  color: var(--googlize-text-primary) !important;
-}
 
-/* 4. Flat by Default — Neutral Secondary Controls + Pinpoint Primary Color with Slow One-Shot Sweep */
-html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn):not([class*="close" i]) {
+/* 4. Universal Role-Based Controls — Preserve Position, Size & Semantic Nuance */
+/* 元の position が static の要素だけ relative 化（absolute / fixed / sticky の配置を絶対に壊さない） */
+html[data-googlize-theme="true"] [data-googlize-pos="rel"] {
   position: relative;
+}
+html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"]) {
   overflow: hidden;
   isolation: isolate;
-}
-html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn) {
   font-family: var(--googlize-font-sans) !important;
-  border-radius: var(--googlize-radius-pill) !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em;
   transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.28s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.36s ease, background-color 0.24s ease, border-color 0.24s ease;
 }
-/* セカンダリボタン: パステル塗りを廃止し、清潔な無彩色＋繊細ヘアラインへ（アイコン・閉じる・小型ユーティリティボタンは除外） */
-html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn):not([class*="icon" i]):not([class*="close" i]):not([class*="menu" i]):not([class*="hide" i]):not([class*="lang" i]):not([class*="explore" i]):not([class*="slide" i]):not([class*="toggle" i]) {
+html[data-googlize-theme="true"] [data-googlize-shape="pill"] {
+  border-radius: var(--googlize-radius-pill) !important;
+}
+/* 高さ >= 56px の複数行・大型ボタンは 16px 角丸にしてカプセル膨張を防ぐ */
+html[data-googlize-theme="true"] [data-googlize-shape="rounded"] {
+  border-radius: var(--googlize-radius-md) !important;
+}
+/* 元のパディングが極小（未スタイル素ボタン）のときのみ最小余白を補完し、既存デザイン済みのサイズ比は保存 */
+html[data-googlize-theme="true"] [data-googlize-pad="auto"] {
+  padding: 9px 18px !important;
+}
+/* セカンダリ CTA: 清潔な無彩色＋繊細ヘアライン（元の高さ・余白を維持） */
+html[data-googlize-theme="true"] [data-googlize-btn="secondary"] {
   background: var(--googlize-secondary-bg) !important;
   color: var(--googlize-text-primary) !important;
   border: 1px solid var(--googlize-control-border) !important;
-  padding: 9px 18px !important;
 }
-html[data-googlize-theme="true"] :is(button[type="button"]:not([class*="primary" i]), [class*="btn-secondary" i], [class*="cta-secondary" i], .buy-btn):not([class*="icon" i]):not([class*="close" i]):not([class*="menu" i]):not([class*="hide" i]):not([class*="lang" i]):not([class*="explore" i]):not([class*="slide" i]):not([class*="toggle" i]):hover {
+html[data-googlize-theme="true"] [data-googlize-btn="secondary"]:hover {
   background: var(--googlize-secondary-hover) !important;
-  transform: translateY(-1.5px) scale(1.022);
+  transform: translateY(-1.5px) scale(1.02);
 }
-/* アイコン・閉じる・インラインテキストボタン: Google Workspace 調の透明＋ホバー時のみ控えめな丸ハイライト */
-html[data-googlize-theme="true"] button:is([class*="icon" i], [class*="close" i], [class*="menu" i], [class*="explore" i], [class*="lang" i]) {
-  background: transparent !important;
-  border: none !important;
-}
-html[data-googlize-theme="true"] button:is([class*="icon" i], [class*="close" i], [class*="menu" i], [class*="explore" i], [class*="lang" i]):hover {
-  background: var(--googlize-surface-muted) !important;
-}
-html[data-googlize-theme="true"] button[class*="hide" i] {
-  background: var(--googlize-surface-muted) !important;
-  color: var(--googlize-text-secondary) !important;
-  border: none !important;
-  padding: 2px 8px !important;
-  font-size: 11px !important;
-}
-/* プライマリ CTA: 普段は 100% クリーンなマット単色 */
-html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]) {
+/* プライマリ CTA: 待機時 100% マット単色（ブランドキーカラー＋自動高コントラスト文字、元のサイズ比を維持） */
+html[data-googlize-theme="true"] [data-googlize-btn="primary"] {
   background: var(--googlize-primary) !important;
   color: var(--googlize-on-primary) !important;
   border: none !important;
-  padding: 10px 22px !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
-/* アクション時にゆったり（1.3s）1 度だけ光が流れ、ボタン本体の弾力モーションと連動して静かに退潮する */
-html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn)::before {
+html[data-googlize-theme="true"] [data-googlize-btn="primary"]:hover {
+  transform: translateY(-1.5px) scale(1.024);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--googlize-primary) 26%, transparent);
+}
+/* アイコン・閉じる・ゴーストボタン: 元のサイズ・配置・透明感を 100% 維持しホバー時のみ控えめな透過ハイライト */
+html[data-googlize-theme="true"] :is([data-googlize-btn="icon"], [data-googlize-btn="ghost"]) {
+  font-family: var(--googlize-font-sans) !important;
+  border-radius: var(--googlize-radius-pill) !important;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+html[data-googlize-theme="true"] :is([data-googlize-btn="icon"], [data-googlize-btn="ghost"]):hover {
+  background: var(--googlize-nav-hover) !important;
+}
+/* CTA ワンショット光スウィープ（1.3s・アクション時のみ 1 回流れて即退潮） */
+html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"])::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -367,14 +353,10 @@ html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i
   transform: translateX(-120%);
   pointer-events: none;
 }
-html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn).googlize-sweep::before {
+html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"]).googlize-sweep::before {
   animation: googlizeOneShotSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-html[data-googlize-theme="true"] :is(button[type="submit"], [class*="btn-primary" i], [class*="cta-primary" i]):hover {
-  transform: translateY(-1.5px) scale(1.028);
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--googlize-primary) 26%, transparent);
-}
-html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i], .buy-btn):active {
+html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"]):active {
   transform: translateY(0.5px) scale(0.96) !important;
   border-radius: 12px !important;
 }
@@ -385,7 +367,7 @@ html[data-googlize-theme="true"] :is(button, a[class*="btn" i], a[class*="cta" i
   100% { transform: translateX(120%); opacity: 0; }
 }
 /* バッジ・ステータス・タグ・チップ: 元コンポーネントのセマンティック配色（赤枠 LIVE・ブランド紫タグ等）を保持し、角丸とフォントのみ洗練 */
-html[data-googlize-theme="true"] :is(.pill, .live-badge, .ai-loading, [class*="badge" i], [class*="tag" i], [class*="chip" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):not([class*="tagline" i]):not([class*="stage" i]) {
+html[data-googlize-theme="true"] :is(.pill, .live-badge, [class*="badge" i], [class*="tag" i], [class*="chip" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):not([class*="tagline" i]):not([class*="stage" i]) {
   border-radius: var(--googlize-radius-xs) !important;
   font-family: var(--googlize-font-sans) !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
@@ -404,46 +386,16 @@ html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.
   color: var(--googlize-selected-text) !important;
   border-color: transparent !important;
 }
-html[data-googlize-theme="true"] :is([class*="badge-new" i], [class*="ribbon" i]) {
-  border-radius: var(--googlize-radius-xs) !important;
-  background: var(--googlize-primary) !important;
-  color: var(--googlize-on-primary) !important;
-  border-color: transparent !important;
-}
-html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]) {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-}
-html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]):hover {
-  transform: translateY(-2px);
-  border-color: var(--googlize-control-border) !important;
-}
-html[data-googlize-theme="true"] .track {
-  background: var(--googlize-surface-muted) !important;
-  height: 10px !important;
-  border-radius: var(--googlize-radius-pill) !important;
-}
-html[data-googlize-theme="true"] .track .fill {
-  background: var(--googlize-primary) !important;
-  border-radius: var(--googlize-radius-pill) !important;
-  transition: background-color 0.25s ease;
-}
-html[data-googlize-theme="true"] .alloc-row:hover .track .fill {
-  background: var(--googlize-shift) !important;
-}
-html[data-googlize-theme="true"] .knob-dial {
-  border-color: var(--googlize-hairline) !important;
-  border-top-color: var(--googlize-primary) !important;
-  border-right-color: var(--googlize-shift) !important;
-}
-html[data-googlize-theme="true"] table:not(.itemlist) :is(th, td) {
+/* 構造的データテーブル（<thead> / <th> を持つ表）のみ罫線と余白を整え、レイアウトテーブルは一切壊さない */
+html[data-googlize-theme="true"] table[data-googlize-table="data"] :is(th, td) {
   border-bottom: 1px solid var(--googlize-hairline);
   padding: 8px 8px;
 }
-html[data-googlize-theme="true"] .eyebrow, html[data-googlize-theme="true"] .origin {
+html[data-googlize-theme="true"] .eyebrow {
   color: var(--googlize-primary) !important;
 }
 
-/* 5. Bounded Intelligence Surfaces (Google Search / Gemini Pill — Quiet Neutral at Idle) */
+/* 5. Bounded Intelligence Surfaces (Proportional EnergyBar Sizing — No Location Hardcoding) */
 energy-bar[data-googlize-managed="true"] {
   flex: 1 1 auto;
   min-width: 0;
@@ -453,19 +405,20 @@ energy-bar[data-googlize-managed="true"] {
   --e-radius: var(--googlize-radius-pill);
   --e-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
-energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
   width: 100% !important;
   max-width: 100% !important;
   height: auto !important;
+  min-height: var(--googlize-bar-min-h, 0px);
   display: flex;
   align-items: center;
   gap: 8px;
   background: transparent !important;
   border: none !important;
   border-radius: var(--googlize-radius-pill) !important;
-  padding: 6px 8px 6px 18px !important;
+  padding: 5px 7px 5px 18px !important;
 }
-energy-bar[data-googlize-managed="true"] :is(input, textarea) {
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"] :is(input, textarea) {
   flex: 1 1 auto !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -476,16 +429,16 @@ energy-bar[data-googlize-managed="true"] :is(input, textarea) {
   font-family: var(--googlize-font-sans) !important;
   color: var(--googlize-text-primary) !important;
 }
-energy-bar[data-googlize-managed="true"] button[type="submit"] {
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"] button[type="submit"] {
   height: auto !important;
   flex-shrink: 0;
 }
-/* ヘッダー内に配置されたコンパクト検索バー（Wikipedia/NASA/Node.js等）のみスリムに収める */
-html[data-googlize-theme="true"] :is(header, [role="banner"]) energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
-  min-height: 36px;
+/* 実測元高さ <= 42px のコンパクト検索バー（場所を問わず自動判別）はスリム余白でボタン見切れを防止 */
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"][data-googlize-bar-size="compact"] :is(form, .prompt-bar, .ai-prompt-bar) {
+  min-height: 34px;
   padding: 3px 5px 3px 12px !important;
 }
-html[data-googlize-theme="true"] :is(header, [role="banner"]) energy-bar[data-googlize-managed="true"] button[type="submit"] {
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"][data-googlize-bar-size="compact"] button[type="submit"] {
   padding: 5px 14px !important;
   line-height: 1.25 !important;
 }
@@ -1534,26 +1487,135 @@ registerEnergyUI();
     });
     el.addEventListener('googlize:cancel', () => el.setAttribute('state', 'idle'));
   });
-  // 広い同色縦余白が続くヘッダーのみナビホバー領域を縦圧縮（任天堂のような色面ヒーロー直結型は標準維持）
-  document.querySelectorAll('header, [role="banner"]').forEach((hdr) => {
-    const next = hdr.nextElementSibling;
-    if (!next) return;
-    const hdrBg = window.getComputedStyle(hdr).backgroundColor;
-    const nextStyle = window.getComputedStyle(next);
-    const nextBg = nextStyle.backgroundColor;
-    const nextBgImg = nextStyle.backgroundImage || 'none';
-    const isSubtleGrid = /rgba\(0,\s*0,\s*0,\s*0\)\s*1px|transparent\s*1px/i.test(nextBgImg);
-    const hasOpaqueHeroBg = nextBgImg.includes('gradient') && !isSubtleGrid;
-    const sameSurface = !hasOpaqueHeroBg && (nextBg === hdrBg || nextBg === 'rgba(0, 0, 0, 0)' || nextBg === 'transparent');
-    const nextRect = next.getBoundingClientRect();
-    const padTop = parseFloat(nextStyle.paddingTop) || 0;
-    if (sameSurface && nextRect.height >= 220 && padTop >= 24) {
-      hdr.setAttribute('data-googlize-compact-nav', 'true');
-    }
-  });
-  // アクション時に 1 度だけ控えめな光を流して即退潮するワンショット演出（ポインタ追従なし・reduced-motion 尊重）
+  // ── 普遍的ジオメトリ＆セマンティクス計測エンジン（クラス名非依存・元レイアウト不変性保証） ──
+  // テーマ適用前の純粋な元計算済みスタイルと実測サイズを 1 パスで計測し、ロール属性を付与する
+  const parseRgba = (str) => {
+    const m = String(str || '').match(/rgba?\((\d+(?:\.\d+)?)[,\s]+(\d+(?:\.\d+)?)[,\s]+(\d+(?:\.\d+)?)(?:[,\s/]+(\d+(?:\.\d+)?))?\)/i);
+    if (!m) return { r: 0, g: 0, b: 0, a: 0 };
+    return { r: parseFloat(m[1]), g: parseFloat(m[2]), b: parseFloat(m[3]), a: m[4] === undefined ? 1 : parseFloat(m[4]) };
+  };
+  const isChromatic = (c) => c.a >= 0.25 && (Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b)) >= 28;
+  const isDarkBrandTint = (bg, bd) => bg.a >= 0.5 && (Math.max(bg.r, bg.g, bg.b) - Math.min(bg.r, bg.g, bg.b)) >= 14 && isChromatic(bd);
+  const hasBorder = (cs) => (parseFloat(cs.borderTopWidth) || 0) >= 0.5 && parseRgba(cs.borderTopColor).a >= 0.1;
+  const rootEl = document.documentElement;
+  const wasThemed = rootEl.getAttribute('data-googlize-theme') === 'true';
+  if (wasThemed) rootEl.removeAttribute('data-googlize-theme');
+  try {
+    // 1. ヘッダー密度の適応判定（超薄型 <= 36px -> ultra / 広い同色縦余白 -> true / 色面ヒーロー直結 -> 標準）
+    document.querySelectorAll('header, [role="banner"]').forEach((hdr) => {
+      const hdrRect = hdr.getBoundingClientRect();
+      if (hdrRect.height > 0 && hdrRect.height <= 36) {
+        hdr.setAttribute('data-googlize-compact-nav', 'ultra');
+        return;
+      }
+      const next = hdr.nextElementSibling;
+      if (!next) return;
+      const hdrBg = window.getComputedStyle(hdr).backgroundColor;
+      const nextStyle = window.getComputedStyle(next);
+      const nextBg = nextStyle.backgroundColor;
+      const nextBgImg = nextStyle.backgroundImage || 'none';
+      const isSubtleGrid = /rgba\(0,\s*0,\s*0,\s*0\)\s*1px|transparent\s*1px/i.test(nextBgImg);
+      const hasOpaqueHeroBg = nextBgImg.includes('gradient') && !isSubtleGrid;
+      const sameSurface = !hasOpaqueHeroBg && (nextBg === hdrBg || nextBg === 'rgba(0, 0, 0, 0)' || nextBg === 'transparent');
+      const nextRect = next.getBoundingClientRect();
+      const padTop = parseFloat(nextStyle.paddingTop) || 0;
+      if (sameSurface && nextRect.height >= 220 && padTop >= 24) {
+        hdr.setAttribute('data-googlize-compact-nav', 'true');
+      }
+    });
+    // 2. energy-bar の実測スケール適応（場所を決め打ちせず元フォームの高さ・幅・中央寄せを普遍保存）
+    managedBars.forEach((bar) => {
+      const form = bar.querySelector('form') || bar;
+      const bRect = bar.getBoundingClientRect();
+      const fRect = form.getBoundingClientRect();
+      const fCs = window.getComputedStyle(form);
+      const parent = bar.parentElement;
+      const pCs = parent ? window.getComputedStyle(parent) : null;
+      const isFlexRowParent = Boolean(pCs && pCs.display.includes('flex') && !pCs.flexDirection.startsWith('column'));
+      if (fRect.height > 0 && fRect.height <= 42) {
+        bar.setAttribute('data-googlize-bar-size', 'compact');
+      } else {
+        bar.setAttribute('data-googlize-bar-size', 'standard');
+        if (fRect.height >= 44) bar.style.setProperty('--googlize-bar-min-h', Math.round(fRect.height) + 'px');
+      }
+      // 元の max-width や固定幅（利用可能幅 bRect.width より明確に狭いフォーム）を energy-bar へ忠実に引き継ぐ
+      const fMaxW = parseFloat(fCs.maxWidth);
+      if (Number.isFinite(fMaxW) && fMaxW > 0) {
+        const wPx = Math.round(fMaxW) + 'px';
+        bar.style.maxWidth = wPx;
+        if (isFlexRowParent) bar.style.flex = '0 1 ' + wPx;
+        else bar.style.width = '100%';
+      } else if (bRect.width > 0 && fRect.width >= 120 && fRect.width < bRect.width - 12) {
+        const wPx = Math.round(fRect.width) + 'px';
+        bar.style.maxWidth = wPx;
+        if (isFlexRowParent) bar.style.flex = '0 1 ' + wPx;
+        else bar.style.width = '100%';
+      }
+      // 元フォームが左右均等マージン（margin: 0 auto 等）または center 親で中央寄せされていた場合も配置を維持
+      const ml = parseFloat(fCs.marginLeft) || 0;
+      const mr = parseFloat(fCs.marginRight) || 0;
+      if ((ml >= 8 && Math.abs(ml - mr) <= 2) || (parent && parent.tagName === 'CENTER')) {
+        bar.style.marginInline = 'auto';
+      }
+    });
+    // 3. ボタン類のクラス名非依存ロール分類（実測サイズ・位置・色・枠線・テキスト量から自動判定）
+    const allButtons = document.querySelectorAll('button, a[class*="btn" i], a[class*="cta" i], [role="button"]');
+    allButtons.forEach((el) => {
+      const cs = window.getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) return;
+      // absolute / fixed / sticky の配置は絶対に壊さない（static のみ relative 許可）
+      if (cs.position === 'static') el.setAttribute('data-googlize-pos', 'rel');
+      const txt = (el.textContent || '').trim();
+      const bg = parseRgba(cs.backgroundColor);
+      const bd = parseRgba(cs.borderTopColor);
+      const bordered = hasBorder(cs);
+      const chromaticFill = isChromatic(bg) || isDarkBrandTint(bg, bd);
+      const fontSize = parseFloat(cs.fontSize) || 14;
+      const isSmallBox = rect.width <= 58 && rect.height <= 58;
+      const hasMediaOnly = Boolean(el.querySelector('svg, img')) && txt.length === 0;
+      const isSubmit = el.tagName === 'BUTTON' && el.type === 'submit';
+      const inBar = Boolean(el.closest('energy-bar'));
+      let role = 'secondary';
+      if ((hasMediaOnly && isSmallBox) || (txt.length <= 2 && isSmallBox)) {
+        role = 'icon';
+      } else if (!chromaticFill && !isSubmit && ((bg.a < 0.08 && !bordered) || (rect.height <= 26 && fontSize <= 12.5))) {
+        role = 'ghost';
+      } else if (chromaticFill || (isSubmit && (inBar || bg.a >= 0.4))) {
+        role = 'primary';
+      }
+      el.setAttribute('data-googlize-btn', role);
+      if (role === 'primary' || role === 'secondary') {
+        el.setAttribute('data-googlize-shape', rect.height >= 56 ? 'rounded' : 'pill');
+        const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        if (padX < 16 && !inBar) el.setAttribute('data-googlize-pad', 'auto');
+      }
+    });
+    // 4. データテーブル vs レイアウトテーブルの普遍判別（th / thead を持つ構造的データ表のみ整形）
+    document.querySelectorAll('table').forEach((tbl) => {
+      if (tbl.querySelector('thead') || tbl.querySelectorAll('th').length >= 2) {
+        tbl.setAttribute('data-googlize-table', 'data');
+      }
+    });
+  } finally {
+    if (wasThemed) rootEl.setAttribute('data-googlize-theme', 'true');
+  }
+  // 5. カード内フルブリード画像の幅比判別（親カード幅の 85% 以上を占める全面画像のみ下端水平クリップ）
+  const markCardBleedMedia = () => {
+    document.querySelectorAll('article, .card, [class$="-card" i], [class$="Card"]').forEach((card) => {
+      const cRect = card.getBoundingClientRect();
+      if (cRect.width < 80) return;
+      card.querySelectorAll('img, [class*="thumb" i]').forEach((media) => {
+        const mRect = media.getBoundingClientRect();
+        if (mRect.width >= cRect.width * 0.85) media.setAttribute('data-googlize-media', 'bleed');
+      });
+    });
+  };
+  markCardBleedMedia();
+  window.addEventListener('load', markCardBleedMedia, { once: true });
+  // アクション時に 1 度だけ控えめな光を流して即退潮するワンショット演出（CTA ボタンのみ・reduced-motion 尊重）
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const btnSel = 'button, a[class*="btn" i], a[class*="cta" i], .buy-btn';
+  const btnSel = '[data-googlize-btn="primary"], [data-googlize-btn="secondary"]';
   const triggerOneShotSweep = (el) => {
     if (reducedMotion || !el) return;
     el.classList.remove('googlize-sweep');

@@ -95,19 +95,26 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     assert.match(css, /:root\s*\{/);
     assert.match(css, /prefers-reduced-motion:\s*reduce/);
     assert.match(css, /overflow:\s*hidden;/);
-    assert.match(css, /:is\(img, \[class\*="thumb" i\]\)\s*\{\s*border-radius:\s*0 !important;/);
+    assert.match(css, /\[data-googlize-media="bleed"\][\s\S]*?border-radius:\s*0 !important;/);
     // プライマリ CTA は静止時フラット単色、アクション時のみ 1 回流れて即退潮するワンショット演出
     assert.match(css, /background:\s*var\(--googlize-primary\) !important;/);
     assert.match(css, /@keyframes googlizeOneShotSweep/);
     assert.doesNotMatch(css, /mix-blend-mode:\s*screen;/);
-    // バッジ共通ルールが元サイトの position: absolute を壊さないこと
+    // 普遍原則: 特定サイトのクラス名特例パッチや position 強制上書きに依存せず、実測ロール属性で制御すること
     assert.doesNotMatch(css, /\[class\*="badge" i\][^}]*position:\s*relative;/);
+    assert.doesNotMatch(css, /table:not\(\.itemlist\)/);
+    assert.doesNotMatch(css, /:not\(\[class\*="explore" i\]\)/);
+    assert.match(css, /\[data-googlize-pos="rel"\]\s*\{\s*position:\s*relative;/);
+    assert.match(css, /table\[data-googlize-table="data"\]/);
+    assert.match(css, /\[data-googlize-bar-size="compact"\]/);
+    assert.match(css, /\[data-googlize-shape="rounded"\]/);
     // スロップ防止: 青みグレーやパステル系 tonal-accent 塗り潰しを使わない無彩色ニュートラル基調
     assert.doesNotMatch(css, /#F0F4F9/i);
     assert.doesNotMatch(css, /--googlize-tonal-accent/);
-    // 広い同色縦余白を持つヘッダーのみナビのホバー領域を縦圧縮し、通常ヘッダーは標準維持
+    // 広い同色縦余白を持つヘッダーのみナビのホバー領域を縦圧縮し、超薄型ヘッダーは ultra 圧縮
     assert.match(css, /\[data-googlize-compact-nav="true"\][\s\S]*?padding:\s*6px 12px !important;/);
-    // チップ・タグセレクタが親コンテナや tagline に誤爆せず、セマンティックなライブ／ステータス色も奪わないこと
+    assert.match(css, /\[data-googlize-compact-nav="ultra"\][\s\S]*?padding:\s*2px 8px !important;/);
+    // セマンティックなライブ／ステータス色やヘッダー背景色をグレーで奪わないこと
     assert.match(css, /:not\(\[class\*="tagline" i\]\)/);
     assert.doesNotMatch(css, /\.live-badge[^}]*background:\s*var\(--googlize-secondary-bg\)/);
     assert.doesNotMatch(css, /:is\(header, \[role="banner"\], \.topbar\)\s*\{\s*background:/);
