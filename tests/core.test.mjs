@@ -102,6 +102,7 @@ test('Step 1: tokens がミュートなグレースケールの器を生成し W
     assert.match(css, /\[data-googlize-focal="true"\]::before[\s\S]*?radial-gradient\(/);
     assert.match(css, /\[data-googlize-focal="true"\]\.googlize-bloom::before/);
     assert.match(css, /\[data-googlize-focal="true"\]:is\(:active,\s*\.googlize-press\)/);
+    assert.doesNotMatch(css, /\[data-googlize-focal="true"\]:hover\s*\{[^}]*transform:/);
     assert.doesNotMatch(css, /\[data-googlize-btn="secondary"\]:hover\s*\{[^}]*transform:/);
     assert.doesNotMatch(css, /\[data-googlize-btn="primary"\]:hover\s*\{[^}]*transform:/);
     assert.doesNotMatch(css, /\[class\$="Card"\][^}]*:hover\s*\{[^}]*transform:/);

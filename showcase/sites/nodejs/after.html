@@ -540,9 +540,8 @@ html[data-googlize-theme="true"] [data-googlize-focal="true"] {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, background-color 0.22s ease;
 }
 html[data-googlize-theme="true"] [data-googlize-focal="true"]:hover {
-  filter: none;
-  transform: translateY(-0.5px) scale(1.012);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--googlize-primary) 22%, transparent);
+  filter: brightness(0.96);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--googlize-primary) 18%, transparent);
 }
 html[data-googlize-theme="true"] [data-googlize-focal="true"]::before {
   content: "";
@@ -559,6 +558,7 @@ html[data-googlize-theme="true"] [data-googlize-focal="true"].googlize-bloom::be
   animation: googlizePressureBloom 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 html[data-googlize-theme="true"] [data-googlize-focal="true"]:is(:active, .googlize-press) {
+  filter: none;
   transform: translateY(1px) scale(1.018, 0.945) !important;
   box-shadow: 0 1px 4px color-mix(in srgb, var(--googlize-primary) 20%, transparent) !important;
 }
@@ -1823,31 +1823,23 @@ registerEnergyUI();
   };
   markCardBleedMedia();
   window.addEventListener('load', markCardBleedMedia, { once: true });
-  // アクション時に中央付近からほのかな明るい差し色がぼんやり広がって即退潮する圧力ブルーム演出（最優先 Focal CTA のみ）
+  // 押下（pointerdown）時のみ中央付近からほのかな明るい差し色がぼんやり広がって即退潮する圧力ブルーム演出（最優先 Focal CTA のみ）
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const btnSel = '[data-googlize-focal="true"]';
-  const triggerPressureBloom = (el, withPress) => {
+  const triggerPressureBloom = (el) => {
     if (reducedMotion || !el) return;
     el.classList.remove('googlize-bloom');
     void el.offsetWidth;
     el.classList.add('googlize-bloom');
     window.clearTimeout(el.__googlizeBloomTimer);
     el.__googlizeBloomTimer = window.setTimeout(() => el.classList.remove('googlize-bloom'), 820);
-    if (withPress) {
-      el.classList.add('googlize-press');
-      window.clearTimeout(el.__googlizePressTimer);
-      el.__googlizePressTimer = window.setTimeout(() => el.classList.remove('googlize-press'), 200);
-    }
+    el.classList.add('googlize-press');
+    window.clearTimeout(el.__googlizePressTimer);
+    el.__googlizePressTimer = window.setTimeout(() => el.classList.remove('googlize-press'), 200);
   };
-  document.addEventListener('pointerover', (ev) => {
-    const target = ev.target && ev.target.closest ? ev.target.closest(btnSel) : null;
-    if (!target) return;
-    if (ev.relatedTarget && target.contains(ev.relatedTarget)) return;
-    triggerPressureBloom(target, false);
-  });
   document.addEventListener('pointerdown', (ev) => {
     const btn = ev.target && ev.target.closest ? ev.target.closest(btnSel) : null;
-    if (btn) triggerPressureBloom(btn, true);
+    if (btn) triggerPressureBloom(btn);
     const chip = ev.target && ev.target.closest ? ev.target.closest('[class*="chip" i]') : null;
     if (chip && chip.parentElement) {
       chip.parentElement.querySelectorAll('[class*="chip" i]').forEach((c) => c.classList.remove('googlize-selected'));
