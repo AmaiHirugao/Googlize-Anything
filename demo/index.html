@@ -333,7 +333,7 @@
       color: var(--on-error-container);
     }
 
-    /* Comparison Viewport */
+    /* Comparison Viewport (Single Unified Scroll Container) */
     .stage-frame {
       position: relative;
       width: 100%;
@@ -341,6 +341,23 @@
       overflow: hidden;
       background-color: #131314;
       user-select: none;
+    }
+
+    .stage-scroll {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .stage-canvas {
+      position: relative;
+      width: 100%;
+      min-height: 600px;
+      height: 600px;
     }
 
     .stage-layer {
@@ -365,7 +382,7 @@
 
     .stage-layer-after {
       z-index: 2;
-      clip-path: inset(0 0 0 var(--split, 50%));
+      clip-path: inset(0 0 0 var(--split-px, 50%));
     }
 
     .stage-frame.mode-before .stage-layer-after,
@@ -393,7 +410,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: var(--split, 50%);
+      left: var(--split-px, 50%);
       width: 2px;
       margin-left: -1px;
       background-color: var(--primary);
@@ -1062,13 +1079,17 @@
             </div>
           </div>
 
-          <!-- 600px Comparison Viewport (Real Standalone Sites) -->
-          <div id="stage-wrap" class="stage-frame mode-split" style="--split: 50%;">
-            <div class="stage-layer stage-layer-before">
-              <iframe id="frame-before" title="Before Original Site"></iframe>
-            </div>
-            <div class="stage-layer stage-layer-after">
-              <iframe id="frame-after" title="After Googlized Site"></iframe>
+          <!-- 600px Comparison Viewport (Single Unified Scroll Container) -->
+          <div id="stage-wrap" class="stage-frame mode-split">
+            <div id="stage-scroll" class="stage-scroll">
+              <div id="stage-canvas" class="stage-canvas">
+                <div class="stage-layer stage-layer-before">
+                  <iframe id="frame-before" scrolling="no" title="Before Original Site"></iframe>
+                </div>
+                <div class="stage-layer stage-layer-after">
+                  <iframe id="frame-after" scrolling="no" title="After Googlized Site"></iframe>
+                </div>
+              </div>
             </div>
 
             <div id="split-divider" class="split-divider" title="左右にドラッグして Before / After を比較">
@@ -1222,13 +1243,12 @@
       let xrayEnabled = false;
       let splitPercent = 50;
       let cycleTimers = [];
-      let lastScroll = { top: 0, left: 0 };
-      let activeScrollSource = null;
-      let activeScrollUntil = 0;
-      let directSyncCleanup = [];
+      let frameHeights = { before: 600, after: 600 };
 
       const tabsEl = document.getElementById('site-tabs');
       const stageWrap = document.getElementById('stage-wrap');
+      const stageScroll = document.getElementById('stage-scroll');
+      const stageCanvas = document.getElementById('stage-canvas');
       const frameBefore = document.getElementById('frame-before');
       const frameAfter = document.getElementById('frame-after');
       const splitDivider = document.getElementById('split-divider');
@@ -1247,110 +1267,80 @@
         cycleTimers = [];
       }
 
-      function clearDirectScrollSync() {
-        directSyncCleanup.forEach((fn) => {
-          try { fn(); } catch (_) {}
-        });
-        directSyncCleanup = [];
-      }
-
       function postToFrames(msg) {
         if (frameBefore.contentWindow) frameBefore.contentWindow.postMessage(msg, '*');
         if (frameAfter.contentWindow) frameAfter.contentWindow.postMessage(msg, '*');
       }
 
-      // 指定フレームへスクロール位置を同期（同オリジンは遅延ゼロ直呼び、file:// 等は postMessage）
-      function applyScrollToFrame(frame, top, left) {
-        if (!frame || !frame.contentWindow) return;
+      // スクロールバー幅を考慮して仕切り線と clip-path の X 座標を 0px 誤差で一致させる
+      function syncSplitGeometry() {
+        const w = stageCanvas.clientWidth || stageWrap.clientWidth || 0;
+        if (w <= 0) return;
+        const px = (w * splitPercent) / 100;
+        stageWrap.style.setProperty('--split-px', `${px.toFixed(2)}px`);
+      }
+
+      // Before / After 両 iframe のコンテンツ全高に合わせて共通キャンバス高さを更新
+      function applyCanvasHeight() {
+        const minH = stageScroll.clientHeight || 600;
+        const h = Math.ceil(Math.max(minH, frameHeights.before, frameHeights.after));
+        stageCanvas.style.height = `${h}px`;
+        syncSplitGeometry();
+      }
+
+      // 同オリジン時に直接コンテンツ高さを実測（file:// 等は子側の postMessage で自動反映）
+      function measureFrameDirect(frame, key) {
         try {
-          const win = frame.contentWindow;
-          const docEl = win.document && win.document.documentElement;
-          const curTop = win.scrollY || (docEl ? docEl.scrollTop : 0) || 0;
-          const curLeft = win.scrollX || (docEl ? docEl.scrollLeft : 0) || 0;
-          if (Math.abs(curTop - top) >= 0.5 || Math.abs(curLeft - left) >= 0.5) {
-            win.scrollTo({ top, left, behavior: 'instant' });
+          const doc = frame.contentDocument;
+          if (!doc || !doc.body) return;
+          const prevHtmlH = doc.documentElement.style.height;
+          const prevBodyH = doc.body.style.height;
+          doc.documentElement.style.height = 'auto';
+          doc.body.style.height = 'auto';
+          let maxBottom = doc.body.offsetHeight || 0;
+          const children = doc.body.children;
+          for (let i = 0; i < children.length; i += 1) {
+            const el = children[i];
+            const cs = frame.contentWindow.getComputedStyle(el);
+            if (cs.position === 'fixed' || cs.display === 'none') continue;
+            const rect = el.getBoundingClientRect();
+            const mb = parseFloat(cs.marginBottom) || 0;
+            const bottom = rect.bottom + mb;
+            if (bottom > maxBottom) maxBottom = bottom;
           }
-          return;
+          doc.documentElement.style.height = prevHtmlH;
+          doc.body.style.height = prevBodyH;
+          frameHeights[key] = Math.ceil(Math.max(600, maxBottom));
+          applyCanvasHeight();
         } catch (_) {
-          // クロスオリジン（file:// 直開き等）では postMessage ブリッジを使用
-        }
-        frame.contentWindow.postMessage({ type: 'googlize:sync-scroll', top, left }, '*');
-      }
-
-      // 同オリジン iframe に対して遅延ゼロの双方向スクロール同期をバインド
-      function bindDirectScrollSync(sourceFrame, targetFrame, sourceName) {
-        try {
-          const srcWin = sourceFrame.contentWindow;
-          if (!srcWin || !srcWin.document) return;
-          srcWin.__googlizeParentScrollSync = true;
-
-          const claimSource = () => {
-            activeScrollSource = sourceName;
-            activeScrollUntil = performance.now() + 240;
-          };
-
-          const onScroll = () => {
-            const now = performance.now();
-            if (activeScrollSource && activeScrollSource !== sourceName && now < activeScrollUntil) {
-              return;
-            }
-            activeScrollSource = sourceName;
-            activeScrollUntil = now + 120;
-            const docEl = srcWin.document.documentElement;
-            const top = srcWin.scrollY || (docEl ? docEl.scrollTop : 0) || 0;
-            const left = srcWin.scrollX || (docEl ? docEl.scrollLeft : 0) || 0;
-            lastScroll = { top, left };
-            applyScrollToFrame(targetFrame, top, left);
-          };
-
-          srcWin.addEventListener('wheel', claimSource, { passive: true });
-          srcWin.addEventListener('touchstart', claimSource, { passive: true });
-          srcWin.addEventListener('pointerdown', claimSource, { passive: true });
-          srcWin.addEventListener('scroll', onScroll, { passive: true });
-
-          directSyncCleanup.push(() => {
-            srcWin.removeEventListener('wheel', claimSource);
-            srcWin.removeEventListener('touchstart', claimSource);
-            srcWin.removeEventListener('pointerdown', claimSource);
-            srcWin.removeEventListener('scroll', onScroll);
-          });
-        } catch (_) {
-          // クロスオリジン時は子側の postMessage ブリッジで自動同期される
+          // クロスオリジン（file:// 直開き等）では googlize:height メッセージに委譲
+          if (frame.contentWindow) {
+            frame.contentWindow.postMessage({ type: 'googlize:measure-height' }, '*');
+          }
         }
       }
 
-      // クロスオリジン（file:// 直開き等）からのスクロール通知を反対側フレームへ転送
       window.addEventListener('message', (ev) => {
         const data = ev.data || {};
-        if (data.type !== 'googlize:scroll' && data.type !== 'googlize:scroll-claim') return;
-        let sourceName = null;
-        let targetFrame = null;
+        if (data.type !== 'googlize:height') return;
+        const h = Number(data.height);
+        if (!Number.isFinite(h) || h < 200) return;
         if (ev.source === frameBefore.contentWindow) {
-          sourceName = 'before';
-          targetFrame = frameAfter;
+          frameHeights.before = Math.ceil(h);
+          applyCanvasHeight();
         } else if (ev.source === frameAfter.contentWindow) {
-          sourceName = 'after';
-          targetFrame = frameBefore;
+          frameHeights.after = Math.ceil(h);
+          applyCanvasHeight();
         }
-        if (!sourceName || !targetFrame) return;
-
-        if (data.type === 'googlize:scroll-claim') {
-          activeScrollSource = sourceName;
-          activeScrollUntil = performance.now() + 240;
-          return;
-        }
-
-        const now = performance.now();
-        if (activeScrollSource && activeScrollSource !== sourceName && now < activeScrollUntil) {
-          return;
-        }
-        activeScrollSource = sourceName;
-        activeScrollUntil = now + 140;
-        const top = Number(data.top) || 0;
-        const left = Number(data.left) || 0;
-        lastScroll = { top, left };
-        applyScrollToFrame(targetFrame, top, left);
       });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => {
+          syncSplitGeometry();
+          postToFrames({ type: 'googlize:measure-height' });
+        }).observe(stageScroll);
+      }
+      window.addEventListener('resize', syncSplitGeometry);
 
       function escapeHtml(str) {
         return String(str)
@@ -1390,11 +1380,7 @@
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-selected', String(active));
         });
-        // ビューモード切替時も直前のスクロール位置を両フレームへ揃える
-        window.requestAnimationFrame(() => {
-          applyScrollToFrame(frameBefore, lastScroll.top, lastScroll.left);
-          applyScrollToFrame(frameAfter, lastScroll.top, lastScroll.left);
-        });
+        syncSplitGeometry();
       }
 
       function renderTabs() {
@@ -1421,29 +1407,27 @@
 
       function selectSite(idx) {
         clearCycleTimers();
-        clearDirectScrollSync();
-        lastScroll = { top: 0, left: 0 };
-        activeScrollSource = null;
-        activeScrollUntil = 0;
+        frameHeights = { before: 600, after: 600 };
+        stageCanvas.style.height = '600px';
+        stageScroll.scrollTop = 0;
         currentIndex = idx;
         const site = sites[idx];
         const pt = site.paletteTokens;
 
         renderTabs();
         syncStateButtons('idle');
+        syncSplitGeometry();
 
         // 実機 standalone HTML を Before / After iframe に読み込み
         frameBefore.src = site.beforeSrc;
         frameAfter.src = site.afterSrc;
 
         frameBefore.onload = () => {
-          bindDirectScrollSync(frameBefore, frameAfter, 'before');
-          applyScrollToFrame(frameBefore, lastScroll.top, lastScroll.left);
+          measureFrameDirect(frameBefore, 'before');
           postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
         };
         frameAfter.onload = () => {
-          bindDirectScrollSync(frameAfter, frameBefore, 'after');
-          applyScrollToFrame(frameAfter, lastScroll.top, lastScroll.left);
+          measureFrameDirect(frameAfter, 'after');
           postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
         };
 
@@ -1612,10 +1596,10 @@
       // スプリットスライダーのドラッグ操作
       let isDragging = false;
       function updateSplit(clientX) {
-        const rect = stageWrap.getBoundingClientRect();
+        const rect = stageCanvas.getBoundingClientRect();
         const ratio = ((clientX - rect.left) / rect.width) * 100;
         splitPercent = Math.max(4, Math.min(96, ratio));
-        stageWrap.style.setProperty('--split', `${splitPercent.toFixed(1)}%`);
+        syncSplitGeometry();
       }
 
       splitDivider.addEventListener('pointerdown', (e) => {
@@ -1644,11 +1628,11 @@
           if (e.key === 'ArrowLeft') {
             e.preventDefault();
             splitPercent = Math.max(4, splitPercent - 5);
-            stageWrap.style.setProperty('--split', `${splitPercent.toFixed(1)}%`);
+            syncSplitGeometry();
           } else if (e.key === 'ArrowRight') {
             e.preventDefault();
             splitPercent = Math.min(96, splitPercent + 5);
-            stageWrap.style.setProperty('--split', `${splitPercent.toFixed(1)}%`);
+            syncSplitGeometry();
           }
         });
       }

@@ -441,42 +441,62 @@
     <span>Unofficial UI Redesign Demo (Googlize-Anything Showcase) — Not affiliated with NASA.</span>
   </footer>
 <script data-googlize-scroll-sync="true">
-(function initGooglizeScrollSyncBridge() {
+(function initGooglizeStageEmbedBridge() {
   if (window.parent === window) return;
-  let suppressUntil = 0;
-  let lastAppliedTop = -1;
-  let lastAppliedLeft = -1;
-  const claimUserScroll = () => {
-    suppressUntil = 0;
-    if (!window.__googlizeParentScrollSync) {
-      window.parent.postMessage({ type: "googlize:scroll-claim" }, "*");
+  // 比較ステージ内では単一スクロールコンテナへ完全委譲するため内部スクロールを封印
+  document.documentElement.style.overflowX = "hidden";
+  document.documentElement.style.overflowY = "clip";
+  if (document.body) {
+    document.body.style.overflowX = "hidden";
+    document.body.style.overflowY = "clip";
+  }
+
+  let lastSentHeight = 0;
+  function measureContentHeight() {
+    const body = document.body;
+    if (!body) return 600;
+    const prevHtmlH = document.documentElement.style.height;
+    const prevBodyH = body.style.height;
+    document.documentElement.style.height = "auto";
+    body.style.height = "auto";
+    let maxBottom = body.offsetHeight || 0;
+    const children = body.children;
+    for (let i = 0; i < children.length; i += 1) {
+      const el = children[i];
+      const cs = window.getComputedStyle(el);
+      if (cs.position === "fixed" || cs.display === "none") continue;
+      const rect = el.getBoundingClientRect();
+      const mb = parseFloat(cs.marginBottom) || 0;
+      const bottom = rect.bottom + mb;
+      if (bottom > maxBottom) maxBottom = bottom;
     }
-  };
-  window.addEventListener("wheel", claimUserScroll, { passive: true });
-  window.addEventListener("touchstart", claimUserScroll, { passive: true });
-  window.addEventListener("pointerdown", claimUserScroll, { passive: true });
-  window.addEventListener("scroll", () => {
-    if (window.__googlizeParentScrollSync) return;
-    const top = window.scrollY || document.documentElement.scrollTop || 0;
-    const left = window.scrollX || document.documentElement.scrollLeft || 0;
-    if (performance.now() < suppressUntil && Math.abs(top - lastAppliedTop) <= 1 && Math.abs(left - lastAppliedLeft) <= 1) {
-      return;
-    }
-    window.parent.postMessage({ type: "googlize:scroll", top, left }, "*");
-  }, { passive: true });
-  window.addEventListener("message", (ev) => {
-    const data = ev.data || {};
-    if (data.type !== "googlize:sync-scroll") return;
-    const targetTop = Number(data.top) || 0;
-    const targetLeft = Number(data.left) || 0;
-    const curTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const curLeft = window.scrollX || document.documentElement.scrollLeft || 0;
-    if (Math.abs(curTop - targetTop) < 0.5 && Math.abs(curLeft - targetLeft) < 0.5) return;
-    suppressUntil = performance.now() + 120;
-    window.scrollTo({ top: targetTop, left: targetLeft, behavior: "instant" });
-    lastAppliedTop = window.scrollY || document.documentElement.scrollTop || 0;
-    lastAppliedLeft = window.scrollX || document.documentElement.scrollLeft || 0;
+    document.documentElement.style.height = prevHtmlH;
+    body.style.height = prevBodyH;
+    return Math.ceil(Math.max(600, maxBottom));
+  }
+
+  function reportHeight(force) {
+    const h = measureContentHeight();
+    if (!force && Math.abs(h - lastSentHeight) < 1) return;
+    lastSentHeight = h;
+    window.parent.postMessage({ type: "googlize:height", height: h }, "*");
+  }
+
+  window.addEventListener("load", () => {
+    reportHeight(true);
+    window.setTimeout(() => reportHeight(false), 120);
+    window.setTimeout(() => reportHeight(false), 450);
   });
+  window.addEventListener("resize", () => reportHeight(false));
+  if (typeof ResizeObserver !== "undefined" && document.body) {
+    new ResizeObserver(() => reportHeight(false)).observe(document.body);
+  }
+  window.addEventListener("message", (ev) => {
+    if (ev.data && ev.data.type === "googlize:measure-height") {
+      reportHeight(true);
+    }
+  });
+  reportHeight(true);
 })();
 </script>
 </body>
