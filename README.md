@@ -130,9 +130,3 @@ cp -R Googlize-Anything/plugins/googlize ~/.gemini/config/plugins/googlize
 - **Hacker News** — 超高密度ニュースリスト
 - **NASA** — ダークヘッダー＆宇宙実写ヒーロー
 - **Node.js** — ダーク 2 カラム＆コードエディタ（背景 `<canvas>` 保護デモ）
-
----
-
-## ライセンス
-
-MIT License（詳細は [LICENSE](./LICENSE) を参照）
