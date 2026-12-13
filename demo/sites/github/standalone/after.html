@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="ja" data-googlize-theme="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1F883D" />
+  <title>GitHub · 常に進化し続けます。（Demo）</title>
+  <style>
+    :root {
+      --brand-color: #1F883D;
+      --ink: #1f2328;
+      --muted: #59636e;
+      --surface: #f6f8fa;
+      --line: #d1d9e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', sans-serif;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .announce {
+      background: #1f2328;
+      color: #ffffff;
+      font-size: 12px;
+      padding: 8px 20px;
+      text-align: center;
+    }
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .hdr-left { display: flex; align-items: center; gap: 18px; }
+    nav { display: flex; gap: 4px; font-size: 13px; font-weight: 600; }
+    nav a { text-decoration: none; color: var(--ink); padding: 6px 10px; }
+    .hdr-right { display: flex; align-items: center; gap: 8px; }
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(31, 35, 40, 0.15);
+      background: #1f883d;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #f6f8fa;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 28px;
+      text-align: center;
+      background-image:
+        linear-gradient(to right, rgba(209, 217, 224, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(209, 217, 224, 0.35) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    #github-activity-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .badge-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #f6f8fa;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 740px;
+      font-size: 36px;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    .hero-form-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto 18px;
+      flex-wrap: wrap;
+    }
+    .prompt-bar {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
+      gap: 8px;
+      padding: 6px 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .prompt-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: var(--ink);
+      background: transparent;
+    }
+    .tab-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .workflow-chip {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 24px 36px;
+    }
+    .spotlight-card {
+      background: #f6f8fa;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .spotlight-card h2 { margin: 0 0 6px; font-size: 20px; }
+    .spotlight-card p { margin: 0; font-size: 13px; color: var(--muted); max-width: 580px; }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .bento-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bento-card h3 { margin: 0; font-size: 18px; }
+    .bento-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .card-actions { display: flex; gap: 8px; margin-top: 6px; }
+    @media (max-width: 780px) {
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<style data-googlize-managed="true">
+/* Googlize AI-Era Design System Layer (managed — Neutral Minimalism) */
+:root {
+  --googlize-primary: #1F883D;
+  --googlize-shift: #33EBAB;
+  --googlize-glow: #6CE8EF;
+  --googlize-spark: #25D0EF;
+  --googlize-on-primary: #FFFFFF;
+  --googlize-bg: #FFFFFF;
+  --googlize-surface: #F7F7F8;
+  --googlize-surface-muted: #EFEFF1;
+  --googlize-surface-elevated: #FFFFFF;
+  --googlize-border: #E2E2E6;
+  --googlize-text-primary: #18181B;
+  --googlize-text-secondary: #52525B;
+  --googlize-radius-xs: 8px;
+  --googlize-radius-sm: 10px;
+  --googlize-radius-md: 16px;
+  --googlize-radius-lg: 24px;
+  --googlize-radius-pill: 9999px;
+  --googlize-font-sans: 'Google Sans Flex', 'Google Sans', 'Plus Jakarta Sans', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --googlize-mode: utility;
+  --googlize-palette-wave: hue-shift;
+  --googlize-hairline: rgba(24, 24, 27, 0.1);
+  --googlize-control-border: rgba(24, 24, 27, 0.14);
+  --googlize-secondary-bg: #FFFFFF;
+  --googlize-secondary-hover: #F2F2F4;
+  --googlize-neutral-active: #EFEFF1;
+  --googlize-nav-hover: rgba(0, 0, 0, 0.06);
+  --googlize-selected-bg: #18181B;
+  --googlize-selected-text: #FFFFFF;
+  --googlize-elevation: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* 1. Typography & Muted Grayscale Canvas (Radical Simplicity — Preserve Size Hierarchy) */
+html[data-googlize-theme="true"] body {
+  font-family: var(--googlize-font-sans) !important;
+  background-color: var(--googlize-bg) !important;
+  color: var(--googlize-text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+html[data-googlize-theme="true"] :is(h1, h2, h3) {
+  font-family: var(--googlize-font-sans) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+}
+html[data-googlize-theme="true"] :is(table[data-googlize-table="data"] td, [class*="price" i], [class*="rate" i], [class*="kpi" i]) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Header, Sidebar & Navigation — Adaptive Density Without Breaking Original Chrome */
+html[data-googlize-theme="true"] :is(aside.sidebar, .sidebar) {
+  background: var(--googlize-surface) !important;
+  border-right: 1px solid var(--googlize-hairline) !important;
+}
+html[data-googlize-theme="true"] :is(nav a, nav > span, nav button, [role="navigation"] a) {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--googlize-radius-pill) !important;
+  padding: 8px 14px !important;
+  font-weight: 500 !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+/* 広い同色縦余白を持つヘッダーのみナビピルを縦圧縮（色面ヒーロー直結型は標準維持） */
+html[data-googlize-theme="true"] :is(header, [role="banner"])[data-googlize-compact-nav="true"] :is(nav a, nav > span, nav button, [role="navigation"] a) {
+  padding: 6px 12px !important;
+  line-height: 1.3 !important;
+}
+html[data-googlize-theme="true"] :is(header, [role="banner"])[data-googlize-compact-nav="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"]) {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  line-height: 1.3 !important;
+}
+/* 超薄型ヘッダー（元高さ <= 36px）では高さを膨張させない最小ピルパディング */
+html[data-googlize-theme="true"] :is(header, [role="banner"])[data-googlize-compact-nav="ultra"] :is(nav a, nav > span, nav button, [role="navigation"] a) {
+  padding: 2px 8px !important;
+  line-height: 1.2 !important;
+}
+html[data-googlize-theme="true"] .nav-item {
+  border-radius: var(--googlize-radius-pill) !important;
+  padding: 7px 14px !important;
+  line-height: 1.35 !important;
+  color: var(--googlize-text-secondary) !important;
+  font-weight: 500 !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+html[data-googlize-theme="true"] :is(nav a, nav button, [role="navigation"] a):hover {
+  background: var(--googlize-nav-hover) !important;
+}
+html[data-googlize-theme="true"] :is(.nav-item.active, [aria-current="page"]) {
+  background: var(--googlize-neutral-active) !important;
+  color: var(--googlize-text-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* 3. Muted Tonal Surface Cards & Proportional Media Contours (16px cards, Horizontal Bleed Bottom) */
+html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]) {
+  background: var(--googlize-surface) !important;
+  border: 1px solid var(--googlize-hairline) !important;
+  border-radius: var(--googlize-radius-md) !important;
+  box-shadow: var(--googlize-elevation) !important;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+html[data-googlize-theme="true"] :is(article, .card, [class$="-card" i], [class$="Card"]):not([class*="grid" i]):not([class*="list" i]):not([class*="actions" i]):not([class*="body" i]):not([class*="thumb" i]):not([class*="title" i]):not([class*="header" i]):not([class*="footer" i]):hover {
+  border-color: var(--googlize-control-border) !important;
+}
+/* 独立した単体写真のみ 16px 角丸 */
+html[data-googlize-theme="true"] :is(main > img, section > img, figure > img) {
+  border-radius: var(--googlize-radius-md) !important;
+}
+/* カード内フルブリード画像・サムネイル（幅比 >= 85% 実測 or 構造フォールバック）は下端を水平境界に保持 */
+html[data-googlize-theme="true"] :is([data-googlize-media="bleed"], :is(article, .card, [class$="-card" i], [class$="Card"]) > :is(img, [class*="thumb" i])) {
+  border-radius: 0 !important;
+}
+
+/* 4. Universal Role-Based Controls — Preserve Position, Size & Semantic Nuance */
+/* 元の position が static の要素だけ relative 化（absolute / fixed / sticky の配置を絶対に壊さない） */
+html[data-googlize-theme="true"] [data-googlize-pos="rel"] {
+  position: relative;
+}
+html[data-googlize-theme="true"] :is([data-googlize-btn="primary"], [data-googlize-btn="secondary"]) {
+  font-family: var(--googlize-font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  transition: background-color 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
+}
+html[data-googlize-theme="true"] [data-googlize-shape="pill"] {
+  border-radius: var(--googlize-radius-pill) !important;
+}
+/* 高さ >= 56px の複数行・大型ボタンは 16px 角丸にしてカプセル膨張を防ぐ */
+html[data-googlize-theme="true"] [data-googlize-shape="rounded"] {
+  border-radius: var(--googlize-radius-md) !important;
+}
+/* 元のパディングが極小（未スタイル素ボタン）のときのみ最小余白を補完し、既存デザイン済みのサイズ比は保存 */
+html[data-googlize-theme="true"] [data-googlize-pad="auto"] {
+  padding: 9px 18px !important;
+}
+/* セカンダリ CTA: 清潔な無彩色＋繊細ヘアライン（ホバーは静かな背景トーン変化のみ・移動アニメーションなし） */
+html[data-googlize-theme="true"] [data-googlize-btn="secondary"] {
+  background: var(--googlize-secondary-bg) !important;
+  color: var(--googlize-text-primary) !important;
+  border: 1px solid var(--googlize-control-border) !important;
+}
+html[data-googlize-theme="true"] [data-googlize-btn="secondary"]:hover {
+  background: var(--googlize-secondary-hover) !important;
+}
+/* 通常プライマリ CTA: 待機時 100% マット単色（非主役ボタンは移動・発光なし、静かな明度変化のみ） */
+html[data-googlize-theme="true"] [data-googlize-btn="primary"] {
+  background: var(--googlize-primary) !important;
+  color: var(--googlize-on-primary) !important;
+  border: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+html[data-googlize-theme="true"] [data-googlize-btn="primary"]:hover {
+  filter: brightness(0.93);
+}
+/* アイコン・閉じる・ゴーストボタン: 元のサイズ・配置・透明感を 100% 維持しホバー時のみ控えめな透過ハイライト */
+html[data-googlize-theme="true"] :is([data-googlize-btn="icon"], [data-googlize-btn="ghost"]) {
+  font-family: var(--googlize-font-sans) !important;
+  border-radius: var(--googlize-radius-pill) !important;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+html[data-googlize-theme="true"] :is([data-googlize-btn="icon"], [data-googlize-btn="ghost"]):hover {
+  background: var(--googlize-nav-hover) !important;
+}
+/* 最優先 CTA（Focal CTA・ページ最大 1 箇所のみ）: Z 軸押下（手前から奥へ押した時の全周膨張）＋中央付近からぼんやり広がる薄い差し色グラデーション */
+html[data-googlize-theme="true"] [data-googlize-focal="true"] {
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.18s ease;
+}
+html[data-googlize-theme="true"] [data-googlize-focal="true"]:hover {
+  filter: brightness(0.96);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--googlize-primary) 18%, transparent);
+}
+html[data-googlize-theme="true"] [data-googlize-focal="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse var(--googlize-bloom-rx, 46%) var(--googlize-bloom-ry, 54%) at 50% 28%, color-mix(in srgb, var(--googlize-glow) 82%, #FFFFFF 18%) 0%, color-mix(in srgb, var(--googlize-shift) 56%, transparent) 34%, transparent 66%);
+  opacity: 0;
+  transform-origin: 50% 28%;
+  transform: scale(0.32);
+  filter: blur(var(--googlize-bloom-blur, 6px));
+  pointer-events: none;
+}
+/* Google 準拠の虹色ウェーブ指定時（`googlize -p <PATH>`）は押下中央ブルームも柔らかな 4 色スペクトラムへ切替 */
+html[data-googlize-theme="true"][data-googlize-rainbow="true"] [data-googlize-focal="true"]::before {
+  background: radial-gradient(ellipse var(--googlize-bloom-rx, 46%) var(--googlize-bloom-ry, 54%) at 50% 28%, rgba(168, 210, 255, 0.92) 0%, rgba(52, 168, 83, 0.56) 24%, rgba(251, 188, 5, 0.52) 44%, rgba(234, 67, 53, 0.44) 60%, rgba(161, 66, 244, 0.36) 72%, transparent 86%);
+}
+html[data-googlize-theme="true"] [data-googlize-focal="true"].googlize-bloom::before {
+  animation: googlizePressureBloom 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+html[data-googlize-theme="true"] [data-googlize-focal="true"]:is(:active, .googlize-press) {
+  filter: none;
+  transform: scale(1.038) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+}
+html[data-googlize-theme="true"] [data-googlize-focal="true"]:active::before {
+  opacity: 0.42;
+  transform: scale(0.78);
+  transition: opacity 0.1s ease-out, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes googlizePressureBloom {
+  0%   { transform: scale(0.32); opacity: 0; }
+  30%  { transform: scale(0.78); opacity: 0.42; }
+  100% { transform: scale(0.92); opacity: 0; }
+}
+/* バッジ・ステータス・タグ・チップ: 元コンポーネントのセマンティック配色（赤枠 LIVE・ブランド紫タグ等）を保持し、角丸とフォントのみ洗練 */
+html[data-googlize-theme="true"] :is(.pill, .live-badge, [class*="badge" i], [class*="tag" i], [class*="chip" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):not([class*="tagline" i]):not([class*="stage" i]) {
+  border-radius: var(--googlize-radius-xs) !important;
+  font-family: var(--googlize-font-sans) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="badge" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
+  cursor: pointer;
+}
+html[data-googlize-theme="true"] :is([class*="chip" i], .pill):not([class*="badge" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]):hover {
+  background: var(--googlize-secondary-hover) !important;
+  color: var(--googlize-text-primary) !important;
+  border-color: var(--googlize-control-border) !important;
+}
+html[data-googlize-theme="true"] :is([class*="chip" i].googlize-selected, .pill.active):not([class*="badge" i]):not([class*="row" i]):not([class*="group" i]):not([class*="list" i]):not([class*="bar" i]):not([class*="chips" i]) {
+  border-radius: var(--googlize-radius-xs) !important;
+  background: var(--googlize-selected-bg) !important;
+  color: var(--googlize-selected-text) !important;
+  border-color: transparent !important;
+}
+/* 構造的データテーブル（<thead> / <th> を持つ表）のみ罫線と余白を整え、レイアウトテーブルは一切壊さない */
+html[data-googlize-theme="true"] table[data-googlize-table="data"] :is(th, td) {
+  border-bottom: 1px solid var(--googlize-hairline);
+  padding: 8px 8px;
+}
+html[data-googlize-theme="true"] .eyebrow {
+  color: var(--googlize-primary) !important;
+}
+
+/* 5. Bounded Intelligence Surfaces (Proportional EnergyBar Sizing — No Location Hardcoding) */
+energy-bar[data-googlize-managed="true"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible;
+  --e-surface: #FFFFFF;
+  --e-border: var(--googlize-control-border);
+  --e-radius: var(--googlize-radius-pill);
+  --e-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: var(--googlize-bar-min-h, 0px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: var(--googlize-radius-pill) !important;
+  padding: 5px 7px 5px 18px !important;
+}
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"] :is(input, textarea) {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  border: none !important;
+  background: transparent !important;
+  outline: none !important;
+  font-family: var(--googlize-font-sans) !important;
+  color: var(--googlize-text-primary) !important;
+}
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"] button[type="submit"] {
+  height: auto !important;
+  flex-shrink: 0;
+}
+/* 実測元高さ <= 42px のコンパクト検索バー（場所を問わず自動判別）はスリム余白でボタン見切れを防止 */
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"][data-googlize-bar-size="compact"] :is(form, .prompt-bar, .ai-prompt-bar) {
+  min-height: 34px;
+  padding: 3px 5px 3px 12px !important;
+}
+html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"][data-googlize-bar-size="compact"] button[type="submit"] {
+  padding: 5px 14px !important;
+  line-height: 1.25 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-googlize-managed="true"],
+  [data-googlize-managed="true"] * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="announce">Join GitHub Copilot Day, live on December 15 — 開発者と AI エージェントの次世代ワークフロー</div>
+
+  <header>
+    <div class="hdr-left">
+      <svg id="github-octocat-logo" viewBox="0 0 24 24" width="32" height="32" fill="url(#googlize-svg-1-grad)" aria-label="GitHub Logo" data-googlize-managed="true" data-googlize-key-color="#1F883D">
+<defs data-googlize-managed="true">
+  <linearGradient id="googlize-svg-1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#1F883D" />
+    <stop offset="68%" stop-color="#1F883D" />
+    <stop offset="86%" stop-color="#33EBAB" />
+    <stop offset="100%" stop-color="#6CE8EF" />
+  </linearGradient>
+  <radialGradient id="googlize-svg-1-bloom" cx="78%" cy="22%" r="60%">
+    <stop offset="0%" stop-color="#25D0EF" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#6CE8EF" stop-opacity="0" />
+  </radialGradient>
+</defs>
+        <path fill="url(#googlize-svg-1-grad)" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" />
+      </svg>
+      <nav>
+        <a href="#products" aria-current="page">製品</a>
+        <a href="#developers">開発者</a>
+        <a href="#enterprise">ビジネス</a>
+        <a href="#resources">リソース</a>
+        <a href="#pricing">料金</a>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <button type="button" class="btn-secondary">Sign in</button>
+      <button type="button" class="btn-primary">Sign up</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <canvas id="github-activity-canvas" width="1120" height="280"></canvas>
+    <div class="hero-content">
+      <span class="badge-chip">GitHub Universe ‘26 まとめ →</span>
+      <h1>ソフトウェア開発は 今も変わらず 人から始まります</h1>
+      <div class="hero-form-wrap">
+        <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#1F883D" data-googlize-converge="responding">
+<form id="github-prompt" class="prompt-bar">
+          <input type="search" name="query" placeholder="you@domain.com または Copilot に質問..." />
+          <button type="submit" class="btn-primary">GitHub に登録</button>
+        </form>
+</energy-bar>
+        <button type="button" class="btn-secondary">Copilot アプリを入手</button>
+      </div>
+      <div class="tab-row">
+        <span class="workflow-chip">変更をレビューする</span>
+        <span class="workflow-chip">修正を導く</span>
+        <span class="workflow-chip">結果を確認する</span>
+        <span class="workflow-chip">承認してマージする</span>
+        <span class="workflow-chip">リリースまで見届ける</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <article class="spotlight-card">
+      <div>
+        <h2>モデルの管理は GitHub Copilot に任せましょう</h2>
+        <p>Copilot Fusion がタスクに合わせて、品質、スピード、費用を同時に実現するモデルを選択または組み合わせます。</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="btn-primary">無料で始める</button>
+      </div>
+    </article>
+
+    <div class="bento-grid">
+      <article class="bento-card">
+        <h3>GitHub</h3>
+        <p>リポジトリのホスト、コードレビュー、コラボレーション。0.9 億人以上の開発者が構築するプラットフォーム。</p>
+        <div class="card-actions">
+          <button type="button" class="btn-primary">詳しくはこちら</button>
+          <button type="button" class="btn-secondary">プランと価格を確認する</button>
+        </div>
+      </article>
+      <article class="bento-card">
+        <h3>GitHub Copilot</h3>
+        <p>リポジトリのコンテキストを踏まえて動作する AI コーディングエージェント。Actions・Code Quality・コードセキュリティと連携。</p>
+        <div class="card-actions">
+          <button type="button" class="btn-primary">詳しくはこちら</button>
+          <button type="button" class="btn-secondary">プランと価格を確認する</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script >
+// GitHub-style live developer activity pulse canvas (Googlize excluded protection target)
+(function runGithubActivityCanvas() {
+  const canvas = document.getElementById('github-activity-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const nodes = Array.from({ length: 28 }, (_, i) => ({
+    x: ((i * 83) % 100) / 100,
+    y: ((i * 47) % 100) / 100,
+    phase: i * 0.6,
+  }));
+  let t = 0;
+
+  function renderFrame() {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle graph links
+    ctx.strokeStyle = 'rgba(31, 136, 61, 0.14)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const a = nodes[i];
+      const b = nodes[i + 1];
+      ctx.beginPath();
+      ctx.moveTo(a.x * w, a.y * h);
+      ctx.lineTo(b.x * w, b.y * h);
+      ctx.stroke();
+    }
+
+    for (const n of nodes) {
+      const pulse = 0.45 + 0.55 * Math.sin(t * 2 + n.phase);
+      ctx.fillStyle = `rgba(31, 136, 61, ${(0.22 + pulse * 0.35).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(n.x * w, n.y * h, 2.5 + pulse * 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    t += 0.02;
+    requestAnimationFrame(renderFrame);
+  }
+  requestAnimationFrame(renderFrame);
+})();
+
+</script>
+  <script>
+    (function () {
+      const form = document.getElementById('github-prompt');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const bar = form.closest('energy-bar');
+          setTimeout(() => {
+            if (bar) bar.dispatchEvent(new CustomEvent('googlize:complete'));
+          }, 1250);
+        });
+      }
+    })();
+  </script>
+<script data-googlize-managed="true">
+(function(){/**
+ * Google AI-Era Energy UI Module (google-energy-ui.js)
+ * Zero-dependency Web Components & Canvas/CSS engine inspired by
+ * "Designing Google for the AI Era" (Designing for Intelligence).
+ *
+ * Components:
+ *  - <energy-orb>   : Model-first / dialogue ambient energy presence
+ *  - <energy-bar>   : Utility-first glowing prompt / container surface
+ *  - <energy-pulse> : Compact bioluminescent waiting / micro-interaction indicator
+ *
+ * States: "idle" | "listening" | "thinking" | "responding"
+ * Modes : "dialogue" | "utility"
+ */
+
+const ENERGY_PALETTES = {
+  blue: {
+    name: 'Blue -> Periwinkle',
+    primary: '#2B7FFF',
+    shift: '#78A6FF',
+    glow: '#B5B8FF',
+    spark: '#7B61FF', // "1 + 1 = 3" additive intersection hue
+  },
+  red: {
+    name: 'Red -> Coral Magenta',
+    primary: '#FF2E3B',
+    shift: '#FF4D8D',
+    glow: '#FF94C2',
+    spark: '#FF6B4A',
+  },
+  yellow: {
+    name: 'Yellow -> Blush Pink',
+    primary: '#FFCA0A',
+    shift: '#FFB347',
+    glow: '#FFC2E2',
+    spark: '#FF7EA8',
+  },
+  green: {
+    name: 'Green -> Mint Cyan',
+    primary: '#0FBC5F',
+    shift: '#2CE39B',
+    glow: '#7EE8FA',
+    spark: '#00D2FF',
+  },
+  platform: {
+    name: '4-Color Platform',
+    primary: '#2B7FFF',
+    shift: '#0FBC5F',
+    glow: '#FFCE0A',
+    spark: '#FF4B55',
+  },
+  rainbow: {
+    name: 'Google AI Mode Rainbow Wave',
+    primary: '#4285F4',
+    shift: '#34A853',
+    glow: '#FBBC05',
+    spark: '#EA4335',
+  },
+};
+
+function hexToRgb(hex) {
+  const clean = (hex || '#2B7FFF').replace('#', '').trim();
+  const full = clean.length === 3
+    ? clean.split('').map((c) => c + c).join('')
+    : clean.padEnd(6, '0').slice(0, 6);
+  const num = parseInt(full, 16);
+  return {
+    r: (num >> 16) & 255,
+    g: (num >> 8) & 255,
+    b: num & 255,
+  };
+}
+
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  let h = 0;
+  let s = 0;
+  const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+      case g: h = (b - r) / d + 2; break;
+      case b: h = (r - g) / d + 4; break;
+    }
+    h *= 60;
+  }
+  return { h, s: s * 100, l: l * 100 };
+}
+
+function hslToHex(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s = Math.max(0, Math.min(100, s)) / 100;
+  l = Math.max(0, Math.min(100, l)) / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60) { r = c; g = x; }
+  else if (h < 120) { r = x; g = c; }
+  else if (h < 180) { g = c; b = x; }
+  else if (h < 240) { g = x; b = c; }
+  else if (h < 300) { r = x; b = c; }
+  else { r = c; b = x; }
+  const toHex = (v) => Math.round((v + m) * 255).toString(16).padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+/**
+ * Derive a hue-shifted luminous palette from any key HEX color.
+ * Rotates hue into a neighboring spectrum as luminance rises (avoiding chalky tints).
+ */
+function derivePaletteFromHex(hex, shiftHex) {
+  const { r, g, b } = hexToRgb(hex);
+  const { h, s, l } = rgbToHsl(r, g, b);
+  const baseSat = Math.max(s, 72);
+  const baseLum = Math.max(44, Math.min(58, l));
+  if (shiftHex && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(shiftHex.trim())) {
+    const cleanShift = shiftHex.trim();
+    const sRgb = hexToRgb(cleanShift);
+    const sHsl = rgbToHsl(sRgb.r, sRgb.g, sRgb.b);
+    const deltaH = ((sHsl.h - h + 540) % 360) - 180;
+    return {
+      name: `Custom Shift (${hex.toUpperCase()} -> ${cleanShift.toUpperCase()})`,
+      primary: hex,
+      shift: cleanShift,
+      glow: hslToHex(sHsl.h + 12, Math.min(98, Math.max(sHsl.s, 72)), Math.min(86, Math.max(sHsl.l + 18, 72))),
+      spark: hslToHex(h + deltaH * 0.55, Math.min(100, Math.max(sHsl.s + 8, 82)), Math.min(68, Math.max(sHsl.l + 6, 56))),
+    };
+  }
+  // Hue-shift direction tailored per spectral region
+  const shiftDeg = (h >= 180 && h <= 270) ? 28 : (h < 70 ? -24 : 34);
+  return {
+    name: `Custom (${hex.toUpperCase()})`,
+    primary: hex,
+    shift: hslToHex(h + shiftDeg * 0.65, Math.min(98, baseSat + 6), Math.min(68, baseLum + 12)),
+    glow: hslToHex(h + shiftDeg * 1.35, Math.min(96, baseSat + 4), Math.min(82, baseLum + 24)),
+    spark: hslToHex(h - shiftDeg * 0.9, Math.min(100, baseSat + 10), Math.min(66, baseLum + 10)),
+  };
+}
+
+function resolvePalette(paletteName, keyColor, shiftColor) {
+  if (paletteName === 'rainbow') {
+    return ENERGY_PALETTES.rainbow;
+  }
+  if (keyColor && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(keyColor.trim())) {
+    return derivePaletteFromHex(keyColor.trim(), shiftColor);
+  }
+  const base = ENERGY_PALETTES[paletteName] || ENERGY_PALETTES.blue;
+  if (shiftColor && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(shiftColor.trim())) {
+    return derivePaletteFromHex(base.primary, shiftColor);
+  }
+  return base;
+}
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============================================================================
+ * 1. <energy-orb>
+ *    Canvas-driven translucent luminous orb with "1 + 1 = 3" additive blending.
+ *    Expresses the full conversational cadence: idle -> listening -> thinking -> responding.
+ * ========================================================================== */
+const BaseHTMLElement = typeof HTMLElement !== 'undefined' ? HTMLElement : class {};
+
+class EnergyOrb extends BaseHTMLElement {
+  static get observedAttributes() {
+    return ['state', 'mode', 'palette', 'key-color', 'shift-color', 'size', 'audio-level'];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this._state = 'idle';
+    this._mode = 'dialogue';
+    this._paletteName = 'blue';
+    this._keyColor = '';
+    this._shiftColor = '';
+    this._size = 160;
+    this._audioLevel = 0;
+    this._targetAudio = 0;
+    this._raf = null;
+    this._t = 0;
+    this._lastTs = 0;
+    this._respondProgress = 0;
+    this._listenElapsed = 0;
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: inline-grid;
+          place-items: center;
+          position: relative;
+          vertical-align: middle;
+          user-select: none;
+        }
+        canvas {
+          display: block;
+          width: var(--orb-size, 160px);
+          height: var(--orb-size, 160px);
+        }
+      </style>
+      <canvas aria-hidden="true"></canvas>
+    `;
+    this._canvas = this.shadowRoot.querySelector('canvas');
+    this._ctx = this._canvas.getContext('2d');
+  }
+
+  connectedCallback() {
+    this._syncAttributes();
+    this._resizeCanvas();
+    // 待機状態（idle）ではアニメーションループを回さず静止フレームのみ描画する
+    if (this._state === 'idle') {
+      this._render(0);
+    } else {
+      this._start();
+    }
+  }
+
+  disconnectedCallback() {
+    this._stop();
+  }
+
+  attributeChangedCallback(name, oldVal, newVal) {
+    if (oldVal === newVal) return;
+    if (name === 'state') {
+      this._state = newVal || 'idle';
+      if (this._state === 'responding') this._respondProgress = 0;
+      if (this._state === 'listening') this._listenElapsed = 0;
+      if (this._state === 'idle') {
+        this._stop();
+        this._render(0);
+      } else {
+        this._start();
+      }
+      return;
+    } else if (name === 'mode') {
+      this._mode = newVal || 'dialogue';
+    } else if (name === 'palette') {
+      this._paletteName = newVal || 'blue';
+    } else if (name === 'key-color') {
+      this._keyColor = newVal || '';
+    } else if (name === 'shift-color') {
+      this._shiftColor = newVal || '';
+    } else if (name === 'size') {
+      this._size = Math.max(48, parseInt(newVal, 10) || 160);
+      this._resizeCanvas();
+    } else if (name === 'audio-level') {
+      this._targetAudio = Math.max(0, Math.min(1, parseFloat(newVal) || 0));
+      if (this._state === 'listening' && this._targetAudio > 0.02 && !this._raf) {
+        this._start();
+        return;
+      }
+    }
+    if (!this._raf) this._render(0);
+  }
+
+  setState(state) { this.setAttribute('state', state); }
+  setMode(mode) { this.setAttribute('mode', mode); }
+  setPalette(name) { this.removeAttribute('key-color'); this.setAttribute('palette', name); }
+  setKeyColor(hex) { this.setAttribute('key-color', hex); }
+  setAudioLevel(level) {
+    this._targetAudio = Math.max(0, Math.min(1, Number(level) || 0));
+    if (this._state === 'listening' && this._targetAudio > 0.02 && !this._raf) {
+      this._start();
+    }
+  }
+
+  _syncAttributes() {
+    this._state = this.getAttribute('state') || 'idle';
+    this._mode = this.getAttribute('mode') || 'dialogue';
+    this._paletteName = this.getAttribute('palette') || 'blue';
+    this._keyColor = this.getAttribute('key-color') || '';
+    this._shiftColor = this.getAttribute('shift-color') || '';
+    this._size = Math.max(48, parseInt(this.getAttribute('size'), 10) || 160);
+    this._targetAudio = Math.max(0, Math.min(1, parseFloat(this.getAttribute('audio-level')) || 0));
+  }
+
+  _resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.style.setProperty('--orb-size', `${this._size}px`);
+    this._canvas.width = Math.round(this._size * dpr);
+    this._canvas.height = Math.round(this._size * dpr);
+    this._ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  _start() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    this._lastTs = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - this._lastTs) / 1000);
+      this._lastTs = now;
+      const shouldContinue = this._render(dt);
+      if (shouldContinue) {
+        this._raf = requestAnimationFrame(tick);
+      } else {
+        this._raf = null;
+      }
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+
+  _stop() {
+    if (this._raf) {
+      cancelAnimationFrame(this._raf);
+      this._raf = null;
+    }
+  }
+
+  _render(dt) {
+    const reduced = prefersReducedMotion();
+    const speedMap = { idle: 0, listening: 1.85, thinking: 2.8, responding: 1.3 };
+    const speed = (reduced || this._state === 'idle') ? 0 : (speedMap[this._state] || 0);
+    this._t += dt * speed;
+    this._audioLevel += (this._targetAudio - this._audioLevel) * Math.min(1, dt * 10);
+
+    if (this._state === 'listening') {
+      this._listenElapsed += dt;
+    } else {
+      this._listenElapsed = 0;
+    }
+
+    if (this._state === 'responding') {
+      this._respondProgress = Math.min(1, this._respondProgress + dt * 0.9);
+    } else {
+      this._respondProgress = 0;
+    }
+
+    const ctx = this._ctx;
+    const S = this._size;
+    const cx = S / 2;
+    const cy = S / 2;
+    ctx.clearRect(0, 0, S, S);
+
+    const pal = resolvePalette(this._paletteName, this._keyColor, this._shiftColor);
+    const isUtility = this._mode === 'utility';
+    const baseOpacity = isUtility ? 0.78 : 1.0;
+
+    // Recede smoothly during responding so content stays king
+    const recedeScale = this._state === 'responding'
+      ? 1 - 0.34 * (1 - Math.pow(1 - this._respondProgress, 3))
+      : 1;
+    const recedeAlpha = this._state === 'responding'
+      ? 1 - 0.58 * (1 - Math.pow(1 - this._respondProgress, 2))
+      : 1;
+
+    // 待機状態（idle）では呼吸・回転を行わず静かに静止する
+    const listenPulseEnv = this._state === 'listening'
+      ? Math.sin(Math.min(1, this._listenElapsed / 1.45) * Math.PI)
+      : 0;
+    const breath = this._state === 'idle'
+      ? 1
+      : this._state === 'listening'
+        ? 1 + 0.14 * this._audioLevel + 0.06 * listenPulseEnv
+        : this._state === 'thinking'
+          ? 1.02 + 0.06 * Math.sin(this._t * 2.6)
+          : 1;
+
+    const R = S * 0.27 * breath * recedeScale;
+
+    // 1. Soft outer ambient aura
+    const auraR = R * (this._state === 'listening' ? 1.65 + 0.2 * listenPulseEnv + this._audioLevel * 0.35 : 1.65);
+    const aura = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, auraR);
+    aura.addColorStop(0, this._rgba(pal.primary, 0.32 * baseOpacity * recedeAlpha));
+    aura.addColorStop(0.55, this._rgba(pal.shift, 0.14 * baseOpacity * recedeAlpha));
+    aura.addColorStop(1, this._rgba(pal.glow, 0));
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Listening ripple (アクション直後のワンショット波紋、または実音声入力中のみ)
+    if (this._state === 'listening' && !reduced && (this._listenElapsed < 1.45 || this._audioLevel > 0.02)) {
+      const phase = this._audioLevel > 0.02
+        ? (this._t * 0.65) % 1
+        : Math.min(1, this._listenElapsed / 1.45);
+      const ringR = R * (1.75 - phase * 0.82) + this._audioLevel * 8;
+      const ringAlpha = Math.sin(phase * Math.PI) * (0.26 + 0.32 * this._audioLevel) * baseOpacity;
+      ctx.strokeStyle = this._rgba(pal.glow, ringAlpha);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // 3. Layered translucent lobes with "1 + 1 = 3" additive luminance ('lighter')
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    const orbit = this._state === 'thinking'
+      ? R * 0.36
+      : this._state === 'listening'
+        ? R * (0.14 + this._audioLevel * 0.14)
+        : R * 0.14;
+
+    const lobes = [
+      { color: pal.primary, angle: this._t * 0.9, dist: orbit * 0.9, rad: R * 0.95, alpha: 0.72 },
+      { color: pal.shift,   angle: this._t * 1.15 + 2.1, dist: orbit * 1.05, rad: R * 0.86, alpha: 0.66 },
+      { color: pal.glow,    angle: -this._t * 0.85 + 4.2, dist: orbit * 0.95, rad: R * 0.78, alpha: 0.58 },
+      { color: pal.spark,   angle: this._t * 1.55 + 1.05, dist: orbit * (this._state === 'thinking' ? 1.15 : 0.6), rad: R * 0.62, alpha: this._state === 'thinking' ? 0.62 : 0.34 },
+    ];
+
+    for (const lobe of lobes) {
+      const lx = cx + Math.cos(lobe.angle) * lobe.dist;
+      const ly = cy + Math.sin(lobe.angle) * lobe.dist;
+      const grad = ctx.createRadialGradient(lx, ly, lobe.rad * 0.05, lx, ly, lobe.rad);
+      const a = lobe.alpha * baseOpacity * recedeAlpha;
+      grad.addColorStop(0, this._rgba(lobe.color, a));
+      grad.addColorStop(0.55, this._rgba(lobe.color, a * 0.48));
+      grad.addColorStop(1, this._rgba(lobe.color, 0));
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(lx, ly, lobe.rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 4. Crisp inner luminous core (sharp leading energy point)
+    const coreR = R * (this._state === 'thinking' ? 0.42 : 0.36);
+    const core = ctx.createRadialGradient(cx - coreR * 0.25, cy - coreR * 0.25, 1, cx, cy, coreR);
+    core.addColorStop(0, `rgba(255,255,255,${0.75 * baseOpacity * recedeAlpha})`);
+    core.addColorStop(0.5, this._rgba(pal.glow, 0.35 * baseOpacity * recedeAlpha));
+    core.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+
+    if (reduced || this._state === 'idle') return false;
+    if (this._state === 'listening' && this._listenElapsed >= 1.45 && this._targetAudio <= 0.02 && this._audioLevel <= 0.02) {
+      return false;
+    }
+    if (this._state === 'responding' && this._respondProgress >= 1) {
+      return false;
+    }
+    return true;
+  }
+
+  _rgba(hex, a) {
+    const { r, g, b } = hexToRgb(hex);
+    return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+  }
+}
+
+/* ============================================================================
+ * 2. <energy-bar>
+ *    Utility-first glowing prompt / input surface ("Content is always king").
+ *    Stays calm in idle, gathers glow on listening, sweeps smoothly while thinking,
+ *    and recedes the moment an answer is ready.
+ * ========================================================================== */
+class EnergyBar extends BaseHTMLElement {
+  static get observedAttributes() {
+    return ['state', 'mode', 'palette', 'key-color', 'shift-color'];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: block;
+          overflow: visible;
+          --e-primary: #2B7FFF;
+          --e-shift: #78A6FF;
+          --e-glow: #B5B8FF;
+          --e-spark: #7B61FF;
+          --e-surface: #1e1f20;
+          --e-border: rgba(255, 255, 255, 0.12);
+          --e-radius: 9999px;
+          --e-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+        }
+        .wrap {
+          position: relative;
+          border-radius: var(--e-radius);
+          padding: 1px;
+          background: var(--e-border);
+          box-shadow: var(--e-shadow);
+          transition: box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                      background 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+          isolation: isolate;
+        }
+        /* ピルの縁に沿って柔らかく滲む光の芯（硬い二重境界を作らず blur で溶け込ませる） */
+        .energy-ring {
+          position: absolute;
+          inset: -1.5px;
+          border-radius: calc(var(--e-radius) + 1.5px);
+          filter: blur(2.5px);
+          opacity: 0;
+          transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+          z-index: -1;
+          pointer-events: none;
+        }
+        .ring-clip {
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          overflow: hidden;
+        }
+        /* 外側へ控えめな幅（約 14px 以内）でふっくら滲むオーラ（親コンテナの左端等で切れないサイズ） */
+        .energy-halo {
+          position: absolute;
+          inset: -3px;
+          border-radius: calc(var(--e-radius) + 3px);
+          filter: blur(8px) saturate(1.24);
+          opacity: 0;
+          transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+          z-index: -2;
+          pointer-events: none;
+        }
+        .halo-clip {
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          overflow: hidden;
+        }
+        /* 上辺の左側から始まり、上辺→右カーブを流れて右下で終わる光の帯（コメット） */
+        .ring-comet,
+        .halo-comet {
+          position: absolute;
+          left: 16%;
+          top: -8%;
+          width: 44%;
+          min-width: 140px;
+          max-width: 280px;
+          height: 68%;
+          border-radius: 9999px;
+          transform: translate(-50%, -50%) rotate(0deg);
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            color-mix(in srgb, var(--e-primary) 72%, transparent) 18%,
+            var(--e-primary) 36%,
+            var(--e-spark) 56%,
+            var(--e-shift) 76%,
+            var(--e-glow) 90%,
+            transparent 100%
+          );
+          will-change: left, top, transform, opacity;
+        }
+        .inner {
+          position: relative;
+          border-radius: calc(var(--e-radius) - 1px);
+          background: var(--e-surface);
+          overflow: hidden;
+        }
+        .inner::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            color-mix(in srgb, var(--e-glow) 22%, transparent) 46%,
+            color-mix(in srgb, var(--e-shift) 16%, transparent) 60%,
+            transparent 100%
+          );
+          transform: translateX(-100%);
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        /* Google AI Mode 準拠の虹色ウェーブ（googlize -p PATH） */
+        :host([palette="rainbow"]) .ring-comet,
+        :host([palette="rainbow"]) .halo-comet {
+          width: 56%;
+          min-width: 170px;
+          max-width: 340px;
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(66, 133, 244, 0.86) 14%,
+            #4285F4 26%,
+            #34A853 42%,
+            #FBBC05 56%,
+            #EA4335 72%,
+            #A142F4 86%,
+            transparent 100%
+          );
+        }
+        :host([palette="rainbow"]) .energy-halo {
+          filter: blur(10px) saturate(1.32);
+        }
+        :host([palette="rainbow"]) .inner::after {
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(66, 133, 244, 0.16) 22%,
+            rgba(52, 168, 83, 0.14) 40%,
+            rgba(251, 188, 5, 0.14) 56%,
+            rgba(234, 67, 53, 0.15) 72%,
+            rgba(161, 66, 244, 0.16) 86%,
+            transparent 100%
+          );
+        }
+
+        /* Idle: Content is always king — 待機時は静かで落ち着いたピル面のみ（常時発光・無限ループなし） */
+        :host([mode="dialogue"]) .energy-ring,
+        :host([mode="utility"]) .energy-ring  { opacity: 0; animation: none; }
+        :host([mode="dialogue"]) .energy-halo,
+        :host([mode="utility"]) .energy-halo  { opacity: 0; animation: none; }
+        :host([state="idle"]) .ring-comet,
+        :host([state="idle"]) .halo-comet     { animation: none; }
+
+        /* Listening: ゆっくり開始→右側へ加速→右の丸で大きく減速→右下へ消える 1 本の連続物理モーション（1.75s・linear 補間） */
+        :host([state="listening"]) .energy-ring {
+          animation: energyBarListenRing 1.75s linear forwards;
+        }
+        :host([state="listening"]) .energy-halo {
+          animation: energyBarListenHalo 1.75s linear forwards;
+        }
+        :host([mode="utility"][state="listening"]) .energy-ring {
+          animation: energyBarListenRingUtility 1.75s linear forwards;
+        }
+        :host([mode="utility"][state="listening"]) .energy-halo {
+          animation: energyBarListenHaloUtility 1.75s linear forwards;
+        }
+        :host([state="listening"]) .ring-comet,
+        :host([state="listening"]) .halo-comet {
+          animation: energyEdgeSweepOnce 1.75s linear forwards;
+        }
+
+        /* Thinking: AI が実際に処理中であることを明瞭に伝える連続軌跡スイープ＋内部シマー */
+        :host([state="thinking"]) .energy-ring { opacity: 0.94; }
+        :host([state="thinking"]) .energy-halo { opacity: 0.72; }
+        :host([mode="utility"][state="thinking"]) .energy-halo { opacity: 0.6; }
+        :host([state="thinking"]) .ring-comet,
+        :host([state="thinking"]) .halo-comet {
+          animation: energyEdgeSweepLoop 1.85s linear infinite;
+        }
+        :host([state="thinking"]) .inner::after { opacity: 1; animation: sweep 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+        /* Responding: 回答の準備ができた瞬間に優雅に完全退潮（recede） */
+        :host([state="responding"]) .energy-ring { opacity: 0; transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        :host([state="responding"]) .energy-halo { opacity: 0; transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* 5% 刻み 21 点の C2 連続速度プロファイル（linear 補間によりキーフレーム間の減速・停止を完全排除） */
+        @keyframes energyEdgeSweepOnce {
+          0%   { left: 14.00%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          5%   { left: 15.79%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          10%  { left: 17.87%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          15%  { left: 20.84%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          20%  { left: 25.82%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          25%  { left: 34.21%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          30%  { left: 46.82%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          35%  { left: 62.79%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          40%  { left: 79.56%; top:  -6.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          45%  { left: 93.24%; top:  -4.01%; transform: translate(-50%, -50%) rotate( 6.9deg) scale(0.91, 1.09); }
+          50%  { left: 98.86%; top:  28.65%; transform: translate(-50%, -50%) rotate(24.0deg) scale(0.69, 1.31); }
+          55%  { left: 99.30%; top:  62.11%; transform: translate(-50%, -50%) rotate(25.4deg) scale(0.67, 1.33); }
+          60%  { left: 97.90%; top:  82.74%; transform: translate(-50%, -50%) rotate(21.1deg) scale(0.72, 1.28); }
+          65%  { left: 96.12%; top:  94.70%; transform: translate(-50%, -50%) rotate(15.7deg) scale(0.80, 1.20); }
+          70%  { left: 94.30%; top: 101.60%; transform: translate(-50%, -50%) rotate(10.1deg) scale(0.87, 1.13); }
+          75%  { left: 92.57%; top: 105.04%; transform: translate(-50%, -50%) rotate( 4.8deg) scale(0.94, 1.06); }
+          80%  { left: 91.01%; top: 106.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          85%  { left: 88.86%; top: 106.92%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          90%  { left: 87.03%; top: 107.70%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          95%  { left: 85.43%; top: 108.39%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          100% { left: 84.00%; top: 109.00%; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+        }
+        @keyframes energyEdgeSweepLoop {
+          0%   { left: 14.00%; top:  -6.00%; opacity: 0.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          5%   { left: 15.79%; top:  -6.00%; opacity: 0.45; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          10%  { left: 17.87%; top:  -6.00%; opacity: 0.85; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          15%  { left: 20.84%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          20%  { left: 25.82%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          25%  { left: 34.21%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          30%  { left: 46.82%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          35%  { left: 62.79%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          40%  { left: 79.56%; top:  -6.00%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          45%  { left: 93.24%; top:  -4.01%; opacity: 1.00; transform: translate(-50%, -50%) rotate( 6.9deg) scale(0.91, 1.09); }
+          50%  { left: 98.86%; top:  28.65%; opacity: 0.98; transform: translate(-50%, -50%) rotate(24.0deg) scale(0.69, 1.31); }
+          55%  { left: 99.30%; top:  62.11%; opacity: 0.94; transform: translate(-50%, -50%) rotate(25.4deg) scale(0.67, 1.33); }
+          60%  { left: 97.90%; top:  82.74%; opacity: 0.88; transform: translate(-50%, -50%) rotate(21.1deg) scale(0.72, 1.28); }
+          65%  { left: 96.12%; top:  94.70%; opacity: 0.78; transform: translate(-50%, -50%) rotate(15.7deg) scale(0.80, 1.20); }
+          70%  { left: 94.30%; top: 101.60%; opacity: 0.64; transform: translate(-50%, -50%) rotate(10.1deg) scale(0.87, 1.13); }
+          75%  { left: 92.57%; top: 105.04%; opacity: 0.48; transform: translate(-50%, -50%) rotate( 4.8deg) scale(0.94, 1.06); }
+          80%  { left: 91.01%; top: 106.00%; opacity: 0.34; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          85%  { left: 88.86%; top: 106.92%; opacity: 0.22; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          90%  { left: 87.03%; top: 107.70%; opacity: 0.12; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          95%  { left: 85.43%; top: 108.39%; opacity: 0.05; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+          100% { left: 84.00%; top: 109.00%; opacity: 0.00; transform: translate(-50%, -50%) rotate( 0.0deg) scale(1.00, 1.00); }
+        }
+        @keyframes energyBarListenRing {
+          0%   { opacity: 0.00; }
+          10%  { opacity: 0.72; }
+          20%  { opacity: 0.96; }
+          55%  { opacity: 0.94; }
+          70%  { opacity: 0.72; }
+          85%  { opacity: 0.30; }
+          100% { opacity: 0.00; }
+        }
+        @keyframes energyBarListenRingUtility {
+          0%   { opacity: 0.00; }
+          10%  { opacity: 0.68; }
+          20%  { opacity: 0.92; }
+          55%  { opacity: 0.88; }
+          70%  { opacity: 0.66; }
+          85%  { opacity: 0.26; }
+          100% { opacity: 0.00; }
+        }
+        @keyframes energyBarListenHalo {
+          0%   { opacity: 0.00; }
+          10%  { opacity: 0.58; }
+          20%  { opacity: 0.80; }
+          55%  { opacity: 0.76; }
+          70%  { opacity: 0.56; }
+          85%  { opacity: 0.22; }
+          100% { opacity: 0.00; }
+        }
+        @keyframes energyBarListenHaloUtility {
+          0%   { opacity: 0.00; }
+          10%  { opacity: 0.48; }
+          20%  { opacity: 0.68; }
+          55%  { opacity: 0.64; }
+          70%  { opacity: 0.46; }
+          85%  { opacity: 0.18; }
+          100% { opacity: 0.00; }
+        }
+        @keyframes sweep {
+          0%   { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .energy-ring, .energy-halo, .ring-comet, .halo-comet, .inner::after { animation: none !important; }
+        }
+      </style>
+      <div class="wrap">
+        <div class="energy-halo"><div class="halo-clip"><div class="halo-comet"></div></div></div>
+        <div class="energy-ring"><div class="ring-clip"><div class="ring-comet"></div></div></div>
+        <div class="inner"><slot></slot></div>
+      </div>
+    `;
+  }
+
+  connectedCallback() { this._applyPalette(); }
+  attributeChangedCallback() { this._applyPalette(); }
+
+  setState(state) { this.setAttribute('state', state); }
+  setMode(mode) { this.setAttribute('mode', mode); }
+  setPalette(name) { this.removeAttribute('key-color'); this.setAttribute('palette', name); }
+  setKeyColor(hex) { this.setAttribute('key-color', hex); }
+
+  _applyPalette() {
+    const pal = resolvePalette(
+      this.getAttribute('palette') || 'blue',
+      this.getAttribute('key-color'),
+      this.getAttribute('shift-color'),
+    );
+    this.style.setProperty('--e-primary', pal.primary);
+    this.style.setProperty('--e-shift', pal.shift);
+    this.style.setProperty('--e-glow', pal.glow);
+    this.style.setProperty('--e-spark', pal.spark);
+  }
+}
+
+/* ============================================================================
+ * 3. <energy-pulse>
+ *    Compact inline waiting / bioluminescent intersection indicator.
+ *    Two translucent planes intersect with screen/plus-lighter blending to spark
+ *    an unexpected luminous third hue ("1 + 1 = 3").
+ * ========================================================================== */
+class EnergyPulse extends BaseHTMLElement {
+  static get observedAttributes() {
+    return ['state', 'palette', 'key-color', 'shift-color', 'size'];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+    this.shadowRoot.innerHTML = `
+      <style>
+        :host {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          --p-size: 32px;
+          --p-primary: #2B7FFF;
+          --p-shift: #78A6FF;
+          --p-spark: #7B61FF;
+        }
+        .stage {
+          position: relative;
+          width: var(--p-size);
+          height: var(--p-size);
+          display: grid;
+          place-items: center;
+          isolation: isolate;
+        }
+        .plane {
+          position: absolute;
+          width: 58%;
+          height: 58%;
+          border-radius: 36%;
+          mix-blend-mode: screen;
+          transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .a {
+          background: linear-gradient(135deg, var(--p-primary), var(--p-shift));
+          transform: translate(-18%, -10%) rotate(12deg);
+        }
+        .b {
+          background: linear-gradient(135deg, var(--p-spark), var(--p-shift));
+          transform: translate(18%, 10%) rotate(-12deg);
+        }
+
+        /* Idle: 待機状態ではアニメーションを完全停止し、静かに静止する */
+        :host([state="idle"]) .a { animation: none; opacity: 0.72; }
+        :host([state="idle"]) .b { animation: none; opacity: 0.62; }
+
+        /* Listening: アクション直後に 1 回だけ反応して静止へ戻るワンショット動作 */
+        :host([state="listening"]) .a { animation: listenOnceA 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0.92; }
+        :host([state="listening"]) .b { animation: listenOnceB 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0.86; }
+
+        :host([state="thinking"]) .a { animation: thinkA 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; opacity: 1; }
+        :host([state="thinking"]) .b { animation: thinkB 1.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; opacity: 1; }
+
+        :host([state="responding"]) .a { transform: translate(0, 0) scale(0.75) rotate(45deg); opacity: 0.45; }
+        :host([state="responding"]) .b { transform: translate(0, 0) scale(0.75) rotate(45deg); opacity: 0.35; }
+
+        @keyframes listenOnceA {
+          0%   { transform: translate(-18%, -10%) rotate(12deg) scale(1); }
+          42%  { transform: translate(-4%, -2%) rotate(22deg) scale(1.1); }
+          100% { transform: translate(-18%, -10%) rotate(12deg) scale(1); }
+        }
+        @keyframes listenOnceB {
+          0%   { transform: translate(18%, 10%) rotate(-12deg) scale(1); }
+          42%  { transform: translate(4%, 2%) rotate(-22deg) scale(1.1); }
+          100% { transform: translate(18%, 10%) rotate(-12deg) scale(1); }
+        }
+        @keyframes thinkA {
+          0%   { transform: translate(-20%, -10%) rotate(0deg) scale(1); }
+          50%  { transform: translate(18%, 10%) rotate(180deg) scale(1.08); }
+          100% { transform: translate(-20%, -10%) rotate(360deg) scale(1); }
+        }
+        @keyframes thinkB {
+          0%   { transform: translate(20%, 10%) rotate(0deg) scale(1); }
+          50%  { transform: translate(-18%, -10%) rotate(-180deg) scale(1.08); }
+          100% { transform: translate(20%, 10%) rotate(-360deg) scale(1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .plane { animation: none !important; }
+        }
+      </style>
+      <div class="stage" aria-hidden="true">
+        <div class="plane a"></div>
+        <div class="plane b"></div>
+      </div>
+    `;
+  }
+
+  connectedCallback() { this._sync(); }
+  attributeChangedCallback() { this._sync(); }
+
+  setState(state) { this.setAttribute('state', state); }
+  setPalette(name) { this.removeAttribute('key-color'); this.setAttribute('palette', name); }
+  setKeyColor(hex) { this.setAttribute('key-color', hex); }
+
+  _sync() {
+    const pal = resolvePalette(
+      this.getAttribute('palette') || 'blue',
+      this.getAttribute('key-color'),
+      this.getAttribute('shift-color'),
+    );
+    this.style.setProperty('--p-primary', pal.primary);
+    this.style.setProperty('--p-shift', pal.shift);
+    this.style.setProperty('--p-spark', pal.spark);
+    const sz = parseInt(this.getAttribute('size'), 10);
+    if (sz) this.style.setProperty('--p-size', `${sz}px`);
+  }
+}
+
+function registerEnergyUI() {
+  if (typeof customElements === 'undefined') return false;
+  if (!customElements.get('energy-orb')) customElements.define('energy-orb', EnergyOrb);
+  if (!customElements.get('energy-bar')) customElements.define('energy-bar', EnergyBar);
+  if (!customElements.get('energy-pulse')) customElements.define('energy-pulse', EnergyPulse);
+  return true;
+}
+
+registerEnergyUI();
+})();
+(function initGooglizeBoundedLifecycle() {
+  const managedBars = document.querySelectorAll('energy-bar[data-googlize-managed="true"]');
+  managedBars.forEach((bar) => {
+    const form = bar.querySelector('form') || bar;
+    const inputs = bar.querySelectorAll('input, textarea');
+    let listenTimer = 0;
+    let thinkTimer = 0;
+    let respondTimer = 0;
+    const clearTimers = () => {
+      window.clearTimeout(listenTimer);
+      window.clearTimeout(thinkTimer);
+      window.clearTimeout(respondTimer);
+    };
+    const convergeToIdle = () => {
+      clearTimers();
+      bar.setAttribute('state', 'responding');
+      respondTimer = window.setTimeout(() => {
+        if (bar.getAttribute('state') === 'responding') bar.setAttribute('state', 'idle');
+      }, 650);
+    };
+    const triggerListeningOnce = () => {
+      if (bar.getAttribute('state') === 'thinking') return;
+      clearTimers();
+      if (bar.getAttribute('state') === 'listening') {
+        bar.setAttribute('state', 'idle');
+        void bar.offsetWidth;
+      }
+      bar.setAttribute('state', 'listening');
+      // フォーカスしたまま放置された待機状態では 1.8s のワンショット退潮完了後に idle へ戻す
+      listenTimer = window.setTimeout(() => {
+        if (bar.getAttribute('state') === 'listening') bar.setAttribute('state', 'idle');
+      }, 1800);
+    };
+    inputs.forEach((el) => {
+      el.addEventListener('focus', triggerListeningOnce);
+      el.addEventListener('blur', () => {
+        window.clearTimeout(listenTimer);
+        if (bar.getAttribute('state') === 'listening') bar.setAttribute('state', 'idle');
+      });
+    });
+    form.addEventListener('submit', () => {
+      clearTimers();
+      bar.setAttribute('state', 'thinking');
+      if (bar.getAttribute('data-googlize-manual-complete') !== 'true') {
+        thinkTimer = window.setTimeout(() => {
+          if (bar.getAttribute('state') === 'thinking') convergeToIdle();
+        }, 2400);
+      }
+    });
+    bar.addEventListener('googlize:complete', convergeToIdle);
+    bar.addEventListener('googlize:error', convergeToIdle);
+    bar.addEventListener('googlize:cancel', () => {
+      clearTimers();
+      bar.setAttribute('state', 'idle');
+    });
+  });
+  const managedIndicators = document.querySelectorAll('energy-pulse[data-googlize-managed="true"], energy-orb[data-googlize-managed="true"]');
+  managedIndicators.forEach((el) => {
+    el.addEventListener('googlize:start', () => el.setAttribute('state', 'thinking'));
+    el.addEventListener('googlize:complete', () => {
+      el.setAttribute('state', 'responding');
+      window.setTimeout(() => {
+        if (el.getAttribute('state') === 'responding') el.setAttribute('state', 'idle');
+      }, 900);
+    });
+    el.addEventListener('googlize:cancel', () => el.setAttribute('state', 'idle'));
+  });
+  // ── 普遍的ジオメトリ＆セマンティクス計測エンジン（クラス名非依存・元レイアウト不変性保証） ──
+  // テーマ適用前の純粋な元計算済みスタイルと実測サイズを 1 パスで計測し、ロール属性を付与する
+  const parseRgba = (str) => {
+    const m = String(str || '').match(/rgba?\((\d+(?:\.\d+)?)[,\s]+(\d+(?:\.\d+)?)[,\s]+(\d+(?:\.\d+)?)(?:[,\s/]+(\d+(?:\.\d+)?))?\)/i);
+    if (!m) return { r: 0, g: 0, b: 0, a: 0 };
+    return { r: parseFloat(m[1]), g: parseFloat(m[2]), b: parseFloat(m[3]), a: m[4] === undefined ? 1 : parseFloat(m[4]) };
+  };
+  const isChromatic = (c) => c.a >= 0.25 && (Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b)) >= 28;
+  const isDarkBrandTint = (bg, bd) => bg.a >= 0.5 && (Math.max(bg.r, bg.g, bg.b) - Math.min(bg.r, bg.g, bg.b)) >= 14 && isChromatic(bd);
+  const hasBorder = (cs) => (parseFloat(cs.borderTopWidth) || 0) >= 0.5 && parseRgba(cs.borderTopColor).a >= 0.1;
+  const rootEl = document.documentElement;
+  const wasThemed = rootEl.getAttribute('data-googlize-theme') === 'true';
+  if (wasThemed) rootEl.removeAttribute('data-googlize-theme');
+  try {
+    // 1. ヘッダー密度の適応判定（超薄型 <= 36px -> ultra / 広い同色縦余白 -> true / 色面ヒーロー直結 -> 標準）
+    document.querySelectorAll('header, [role="banner"]').forEach((hdr) => {
+      const hdrRect = hdr.getBoundingClientRect();
+      if (hdrRect.height > 0 && hdrRect.height <= 36) {
+        hdr.setAttribute('data-googlize-compact-nav', 'ultra');
+        return;
+      }
+      const next = hdr.nextElementSibling;
+      if (!next) return;
+      const hdrBg = window.getComputedStyle(hdr).backgroundColor;
+      const nextStyle = window.getComputedStyle(next);
+      const nextBg = nextStyle.backgroundColor;
+      const nextBgImg = nextStyle.backgroundImage || 'none';
+      const isSubtleGrid = /rgba\(0,\s*0,\s*0,\s*0\)\s*1px|transparent\s*1px/i.test(nextBgImg);
+      const hasOpaqueHeroBg = nextBgImg.includes('gradient') && !isSubtleGrid;
+      const sameSurface = !hasOpaqueHeroBg && (nextBg === hdrBg || nextBg === 'rgba(0, 0, 0, 0)' || nextBg === 'transparent');
+      const nextRect = next.getBoundingClientRect();
+      const padTop = parseFloat(nextStyle.paddingTop) || 0;
+      if (sameSurface && nextRect.height >= 220 && padTop >= 24) {
+        hdr.setAttribute('data-googlize-compact-nav', 'true');
+      }
+    });
+    // 2. energy-bar の実測スケール適応（場所を決め打ちせず元フォームの高さ・幅・中央寄せを普遍保存）
+    managedBars.forEach((bar) => {
+      const form = bar.querySelector('form') || bar;
+      const bRect = bar.getBoundingClientRect();
+      const fRect = form.getBoundingClientRect();
+      const fCs = window.getComputedStyle(form);
+      const parent = bar.parentElement;
+      const pCs = parent ? window.getComputedStyle(parent) : null;
+      const isFlexRowParent = Boolean(pCs && pCs.display.includes('flex') && !pCs.flexDirection.startsWith('column'));
+      if (fRect.height > 0 && fRect.height <= 42) {
+        bar.setAttribute('data-googlize-bar-size', 'compact');
+      } else {
+        bar.setAttribute('data-googlize-bar-size', 'standard');
+        if (fRect.height >= 44) bar.style.setProperty('--googlize-bar-min-h', Math.round(fRect.height) + 'px');
+      }
+      // 元の max-width や固定幅（利用可能幅 bRect.width より明確に狭いフォーム）を energy-bar へ忠実に引き継ぐ
+      const fMaxW = parseFloat(fCs.maxWidth);
+      if (Number.isFinite(fMaxW) && fMaxW > 0) {
+        const wPx = Math.round(fMaxW) + 'px';
+        bar.style.maxWidth = wPx;
+        if (isFlexRowParent) bar.style.flex = '0 1 ' + wPx;
+        else bar.style.width = '100%';
+      } else if (bRect.width > 0 && fRect.width >= 120 && fRect.width < bRect.width - 12) {
+        const wPx = Math.round(fRect.width) + 'px';
+        bar.style.maxWidth = wPx;
+        if (isFlexRowParent) bar.style.flex = '0 1 ' + wPx;
+        else bar.style.width = '100%';
+      }
+      // 元フォームが左右均等マージン（margin: 0 auto 等）または center 親で中央寄せされていた場合も配置を維持
+      const ml = parseFloat(fCs.marginLeft) || 0;
+      const mr = parseFloat(fCs.marginRight) || 0;
+      if ((ml >= 8 && Math.abs(ml - mr) <= 2) || (parent && parent.tagName === 'CENTER')) {
+        bar.style.marginInline = 'auto';
+      }
+    });
+    // 3. ボタン類のクラス名非依存ロール分類（実測サイズ・位置・色・枠線・テキスト量から自動判定）
+    const allButtons = document.querySelectorAll('button, a[class*="btn" i], a[class*="cta" i], [role="button"]');
+    allButtons.forEach((el) => {
+      const cs = window.getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) return;
+      // absolute / fixed / sticky の配置は絶対に壊さない（static のみ relative 許可）
+      if (cs.position === 'static') el.setAttribute('data-googlize-pos', 'rel');
+      const txt = (el.textContent || '').trim();
+      const bg = parseRgba(cs.backgroundColor);
+      const bd = parseRgba(cs.borderTopColor);
+      const bordered = hasBorder(cs);
+      const chromaticFill = isChromatic(bg) || isDarkBrandTint(bg, bd);
+      const fontSize = parseFloat(cs.fontSize) || 14;
+      const isSmallBox = rect.width <= 58 && rect.height <= 58;
+      const hasMediaOnly = Boolean(el.querySelector('svg, img')) && txt.length === 0;
+      const isSubmit = el.tagName === 'BUTTON' && el.type === 'submit';
+      const inBar = Boolean(el.closest('energy-bar'));
+      let role = 'secondary';
+      if ((hasMediaOnly && isSmallBox) || (txt.length <= 2 && isSmallBox)) {
+        role = 'icon';
+      } else if (!chromaticFill && !isSubmit && ((bg.a < 0.08 && !bordered) || (rect.height <= 26 && fontSize <= 12.5))) {
+        role = 'ghost';
+      } else if (chromaticFill || (isSubmit && (inBar || bg.a >= 0.4))) {
+        role = 'primary';
+      }
+      el.setAttribute('data-googlize-btn', role);
+      if (role === 'primary' || role === 'secondary') {
+        el.setAttribute('data-googlize-shape', rect.height >= 56 ? 'rounded' : 'pill');
+        const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        if (padX < 16 && !inBar) el.setAttribute('data-googlize-pad', 'auto');
+      }
+    });
+    // 3b. 最優先 CTA（Focal CTA）の普遍選出（ページ全体で最も重要な 1 箇所のみアニメーション許可）
+    // header / nav / footer / aside / 反復カード内のボタンは除外し、ファーストビュー内・h1 近傍・面積から Top 1 を決定
+    const h1El = document.querySelector('h1');
+    const h1Rect = h1El ? h1El.getBoundingClientRect() : null;
+    const foldY = Math.max(window.innerHeight || 900, 760);
+    let bestFocal = null;
+    let bestFocalScore = -Infinity;
+    allButtons.forEach((el) => {
+      if (el.getAttribute('data-googlize-btn') !== 'primary') return;
+      if (el.closest('header, nav, footer, aside, [role="banner"], [role="navigation"], [role="contentinfo"], table')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 48 || rect.height < 28 || rect.top > foldY) return;
+      const card = el.closest('article, .card, [class$="-card" i], [class$="Card"]');
+      if (card && card.parentElement && card.parentElement.children.length >= 2) return;
+      const area = Math.min(rect.width * rect.height, 24000);
+      let score = (area / 100) + Math.max(0, (foldY - rect.top) / 10);
+      if (h1Rect && h1Rect.height > 0) {
+        const dy = Math.abs(rect.top - h1Rect.bottom);
+        score += Math.max(0, 320 - dy) * 0.9;
+      }
+      if (score > bestFocalScore) {
+        bestFocalScore = score;
+        bestFocal = el;
+      }
+    });
+    if (bestFocal) bestFocal.setAttribute('data-googlize-focal', 'true');
+    // 4. データテーブル vs レイアウトテーブルの普遍判別（th / thead を持つ構造的データ表のみ整形）
+    document.querySelectorAll('table').forEach((tbl) => {
+      if (tbl.querySelector('thead') || tbl.querySelectorAll('th').length >= 2) {
+        tbl.setAttribute('data-googlize-table', 'data');
+      }
+    });
+  } finally {
+    if (wasThemed) rootEl.setAttribute('data-googlize-theme', 'true');
+  }
+  // 5. カード内フルブリード画像の幅比判別（親カード幅の 85% 以上を占める全面画像のみ下端水平クリップ）
+  const markCardBleedMedia = () => {
+    document.querySelectorAll('article, .card, [class$="-card" i], [class$="Card"]').forEach((card) => {
+      const cRect = card.getBoundingClientRect();
+      if (cRect.width < 80) return;
+      card.querySelectorAll('img, [class*="thumb" i]').forEach((media) => {
+        const mRect = media.getBoundingClientRect();
+        if (mRect.width >= cRect.width * 0.85) media.setAttribute('data-googlize-media', 'bleed');
+      });
+    });
+  };
+  markCardBleedMedia();
+  window.addEventListener('load', markCardBleedMedia, { once: true });
+  // 押下（pointerdown）時のみ中央上寄りからほのかな明るい差し色がぼんやり広がって即退潮する圧力ブルーム演出（最優先 Focal CTA のみ）
+  // ボタンの実測高さ H を基準に rx=min(1.04H, 0.46W)・ry=0.54H・blur=0.17H を算出し、あらゆる横長/小型ボタンでも同一の相対比を保証
+  const syncFocalBloomScale = (el) => {
+    if (!el) return;
+    const w = el.offsetWidth || el.getBoundingClientRect().width;
+    const h = el.offsetHeight || el.getBoundingClientRect().height;
+    if (w <= 0 || h <= 0) return;
+    const rx = Math.min(h * 1.04, w * 0.46);
+    const ry = h * 0.54;
+    const blur = Math.max(4, h * 0.17);
+    el.style.setProperty('--googlize-bloom-rx', rx.toFixed(1) + 'px');
+    el.style.setProperty('--googlize-bloom-ry', ry.toFixed(1) + 'px');
+    el.style.setProperty('--googlize-bloom-blur', blur.toFixed(1) + 'px');
+  };
+  const initialFocal = document.querySelector('[data-googlize-focal="true"]');
+  if (initialFocal) syncFocalBloomScale(initialFocal);
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const btnSel = '[data-googlize-focal="true"]';
+  const triggerPressureBloom = (el) => {
+    if (reducedMotion || !el) return;
+    syncFocalBloomScale(el);
+    el.classList.remove('googlize-bloom');
+    void el.offsetWidth;
+    el.classList.add('googlize-bloom');
+    window.clearTimeout(el.__googlizeBloomTimer);
+    el.__googlizeBloomTimer = window.setTimeout(() => el.classList.remove('googlize-bloom'), 380);
+    el.classList.add('googlize-press');
+    window.clearTimeout(el.__googlizePressTimer);
+    el.__googlizePressTimer = window.setTimeout(() => el.classList.remove('googlize-press'), 160);
+  };
+  document.addEventListener('pointerdown', (ev) => {
+    const btn = ev.target && ev.target.closest ? ev.target.closest(btnSel) : null;
+    if (btn) triggerPressureBloom(btn);
+    const chip = ev.target && ev.target.closest ? ev.target.closest('[class*="chip" i]') : null;
+    if (chip && chip.parentElement) {
+      chip.parentElement.querySelectorAll('[class*="chip" i]').forEach((c) => c.classList.remove('googlize-selected'));
+      chip.classList.add('googlize-selected');
+    }
+  });
+})();
+</script>
+
+<script>
+(function initDemoBridge() {
+  const style = document.createElement('style');
+  style.textContent = `
+    body.googlize-xray [data-googlize-xray="static"] {
+      outline: 2px solid #34A853 !important;
+      outline-offset: 4px !important;
+      box-shadow: 0 0 0 5px rgba(52, 168, 83, 0.22) !important;
+    }
+    body.googlize-xray [data-googlize-xray="dynamic"] {
+      outline: 2px solid #2B7FFF !important;
+      outline-offset: 4px !important;
+      box-shadow: 0 0 0 5px rgba(43, 127, 255, 0.24) !important;
+    }
+    body.googlize-xray [data-googlize-xray="excluded"] {
+      outline: 2px dashed #FF4D8D !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 5px rgba(255, 77, 141, 0.2) !important;
+    }
+    .gx-pill {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: none;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(12, 15, 22, 0.9);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #f1f3f4;
+      font: 600 10.5px/1.2 Inter, system-ui, sans-serif;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    body.googlize-xray .gx-pill { display: flex; }
+    .gx-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  `;
+  document.head.appendChild(style);
+
+  function tagXrayTargets() {
+    document.querySelectorAll('canvas, svg:has(animate), svg:has(animateTransform)').forEach((el) => {
+      el.setAttribute('data-googlize-xray', 'excluded');
+    });
+    document.querySelectorAll('svg:not([data-googlize-xray="excluded"])').forEach((el) => {
+      el.setAttribute('data-googlize-xray', 'static');
+    });
+    document.querySelectorAll('energy-bar, energy-pulse, energy-orb, form.prompt-bar, form.ai-prompt-bar, .ai-loading, .voice-assistant').forEach((el) => {
+      if (!el.closest('energy-bar')) el.setAttribute('data-googlize-xray', 'dynamic');
+    });
+  }
+  tagXrayTargets();
+
+  const legend = document.createElement('div');
+  legend.className = 'gx-pill';
+  legend.innerHTML =
+    '<span><i class="gx-dot" style="background:#34A853"></i>STATIC</span>' +
+    '<span><i class="gx-dot" style="background:#2B7FFF"></i>DYNAMIC</span>' +
+    '<span><i class="gx-dot" style="background:#FF4D8D"></i>EXCLUDED (PROTECTED)</span>';
+  document.body.appendChild(legend);
+
+  window.addEventListener('message', (ev) => {
+    const data = ev.data || {};
+    if (data.type === 'googlize:xray') {
+      document.body.classList.toggle('googlize-xray', Boolean(data.enabled));
+    } else if (data.type === 'googlize:set-state') {
+      document.querySelectorAll('energy-bar, energy-pulse, energy-orb').forEach((el) => {
+        el.setAttribute('state', data.state || 'idle');
+      });
+    } else if (data.type === 'googlize:demo-cycle') {
+      const els = Array.from(document.querySelectorAll('energy-bar, energy-pulse, energy-orb'));
+      if (els.length === 0) return;
+      els.forEach((el) => el.setAttribute('state', 'listening'));
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'thinking')), 1850);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'responding')), 3650);
+      setTimeout(() => els.forEach((el) => el.setAttribute('state', 'idle')), 4350);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
