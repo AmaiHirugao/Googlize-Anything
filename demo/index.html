@@ -209,25 +209,26 @@
       width: 100%;
       max-width: 1360px;
       margin: 0 auto;
-      padding: 24px 32px 40px;
+      padding: 40px 32px 40px;
       display: flex;
       flex-direction: column;
       gap: 48px;
     }
 
-    /* ── 1. WINDOW FIRST: Comparison Stage ── */
-    .stage-card {
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius-md);
-      background-color: var(--surface-lowest);
-      overflow: hidden;
+    /* ── 1. WINDOW FIRST: Full-Bleed Immersive Comparison Stage ── */
+    .stage-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
     }
 
     .stage-toolbar {
-      padding: 8px 16px;
-      min-height: 52px;
-      border-bottom: 1px solid var(--outline-variant);
-      background-color: var(--surface-low);
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 32px;
+      min-height: 56px;
+      background-color: transparent;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -338,12 +339,14 @@
       color: var(--on-error-container);
     }
 
-    /* Comparison Viewport (Single Unified Scroll Container) */
+    /* Comparison Viewport (Full-Bleed Single Unified Scroll Container) */
     .stage-frame {
       position: relative;
       width: 100%;
-      height: 600px;
+      height: clamp(620px, calc(100vh - 132px), 780px);
       overflow: hidden;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
       background-color: #131314;
       user-select: none;
     }
@@ -354,15 +357,15 @@
       height: 100%;
       overflow-y: auto;
       overflow-x: hidden;
-      overscroll-behavior: contain;
+      overscroll-behavior: auto;
       -webkit-overflow-scrolling: touch;
     }
 
     .stage-canvas {
       position: relative;
       width: 100%;
-      min-height: 600px;
-      height: 600px;
+      min-height: 100%;
+      height: 100%;
     }
 
     .stage-layer {
@@ -976,8 +979,11 @@
       .top-nav-inner {
         padding: 0 16px;
       }
+      .stage-toolbar {
+        padding: 10px 16px;
+      }
       .main-container {
-        padding: 20px 16px 32px;
+        padding: 28px 16px 32px;
       }
       .col-stage1,
       .col-stage2,
@@ -1041,78 +1047,74 @@
       </div>
     </nav>
 
-    <main class="main-container">
-
-      <!-- 1. WINDOW FIRST: Maximized Interactive Comparison Stage -->
-      <section aria-label="Interactive Comparison Stage">
-        <div class="stage-card">
-
-          <!-- Docked Stage Control Bar -->
-          <div class="stage-toolbar">
-            <div id="view-modes" class="view-modes" role="tablist" aria-label="表示モード切替">
-              <button type="button" role="tab" data-view="split" aria-selected="true" class="view-btn is-active">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="2" />
-                  <line x1="12" y1="4" x2="12" y2="20" />
-                </svg>
-                <span>Split</span>
-              </button>
-              <button type="button" role="tab" data-view="before" aria-selected="false" class="view-btn">
-                <span>Before</span>
-              </button>
-              <button type="button" role="tab" data-view="after" aria-selected="false" class="view-btn">
-                <span>After</span>
-              </button>
-            </div>
-
-            <div id="after-controls" class="toolbar-right" hidden>
-              <div class="state-group" role="group" aria-label="AI 状態シミュレーション">
-                <button type="button" data-state="idle" class="state-btn is-active">Idle</button>
-                <button type="button" data-state="listening" class="state-btn">Listening</button>
-                <button type="button" data-state="thinking" class="state-btn">Thinking</button>
-                <button type="button" data-state="responding" class="state-btn">Responding</button>
-              </div>
-
-              <button id="btn-xray" type="button" class="btn-secondary" aria-pressed="false">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                  <polyline points="2 12 12 17 22 12" />
-                  <polyline points="2 17 12 22 22 17" />
-                </svg>
-                <span id="xray-label">X-Ray: OFF</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 600px Comparison Viewport (Single Unified Scroll Container) -->
-          <div id="stage-wrap" class="stage-frame mode-split">
-            <div id="stage-scroll" class="stage-scroll">
-              <div id="stage-canvas" class="stage-canvas">
-                <div class="stage-layer stage-layer-before">
-                  <iframe id="frame-before" scrolling="no" title="Before Original Site"></iframe>
-                </div>
-                <div class="stage-layer stage-layer-after">
-                  <iframe id="frame-after" scrolling="no" title="After Googlized Site"></iframe>
-                </div>
-              </div>
-            </div>
-
-            <div id="split-divider" class="split-divider" title="左右にドラッグして Before / After を比較">
-              <button type="button" class="split-handle" aria-label="Before / After 比較スライダーをドラッグ">
-                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="8 7 3 12 8 17" />
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <polyline points="16 7 21 12 16 17" />
-                </svg>
-              </button>
-            </div>
-
-            <div class="stage-tag stage-tag-before">BEFORE · ORIGINAL</div>
-            <div class="stage-tag stage-tag-after">AFTER · GOOGLIZED</div>
-          </div>
-
+    <!-- 1. WINDOW FIRST: Full-Bleed Immersive Comparison Stage -->
+    <section class="stage-section" aria-label="Interactive Comparison Stage">
+      <!-- Floating Stage Controls (No Box Container) -->
+      <div class="stage-toolbar">
+        <div id="view-modes" class="view-modes" role="tablist" aria-label="表示モード切替">
+          <button type="button" role="tab" data-view="split" aria-selected="true" class="view-btn is-active">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+            </svg>
+            <span>Split</span>
+          </button>
+          <button type="button" role="tab" data-view="before" aria-selected="false" class="view-btn">
+            <span>Before</span>
+          </button>
+          <button type="button" role="tab" data-view="after" aria-selected="false" class="view-btn">
+            <span>After</span>
+          </button>
         </div>
-      </section>
+
+        <div id="after-controls" class="toolbar-right" hidden>
+          <div class="state-group" role="group" aria-label="AI 状態シミュレーション">
+            <button type="button" data-state="idle" class="state-btn is-active">Idle</button>
+            <button type="button" data-state="listening" class="state-btn">Listening</button>
+            <button type="button" data-state="thinking" class="state-btn">Thinking</button>
+            <button type="button" data-state="responding" class="state-btn">Responding</button>
+          </div>
+
+          <button id="btn-xray" type="button" class="btn-secondary" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 12 12 17 22 12" />
+              <polyline points="2 17 12 22 22 17" />
+            </svg>
+            <span id="xray-label">X-Ray: OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Full-Bleed Comparison Viewport (Single Unified Scroll Container) -->
+      <div id="stage-wrap" class="stage-frame mode-split">
+        <div id="stage-scroll" class="stage-scroll">
+          <div id="stage-canvas" class="stage-canvas">
+            <div class="stage-layer stage-layer-before">
+              <iframe id="frame-before" scrolling="no" title="Before Original Site"></iframe>
+            </div>
+            <div class="stage-layer stage-layer-after">
+              <iframe id="frame-after" scrolling="no" title="After Googlized Site"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div id="split-divider" class="split-divider" title="左右にドラッグして Before / After を比較">
+          <button type="button" class="split-handle" aria-label="Before / After 比較スライダーをドラッグ">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="8 7 3 12 8 17" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <polyline points="16 7 21 12 16 17" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="stage-tag stage-tag-before">BEFORE · ORIGINAL</div>
+        <div class="stage-tag stage-tag-after">AFTER · GOOGLIZED</div>
+      </div>
+    </section>
+
+    <main class="main-container">
 
       <!-- 2. Centered Website Hero Statement & Verification Strip -->
       <section class="hero-statement">
@@ -1326,8 +1328,33 @@
         }
       }
 
+      // 左右外側ゾーン（各 13%）のホイール量をピクセル換算して親ページをスクロール
+      const OUTER_MARGIN_RATIO = 0.13;
+      function scrollParentByWheel(deltaX, deltaY, deltaMode) {
+        const scale = deltaMode === 1 ? 32 : deltaMode === 2 ? window.innerHeight : 1;
+        window.scrollBy({
+          top: (Number(deltaY) || 0) * scale,
+          left: (Number(deltaX) || 0) * scale,
+          behavior: 'instant'
+        });
+      }
+
+      // ステージ上のオーバーレイ要素（仕切り線等）でのホイールも同一ルールで振り分け
+      stageWrap.addEventListener('wheel', (ev) => {
+        const rect = stageWrap.getBoundingClientRect();
+        const ratio = (ev.clientX - rect.left) / (rect.width || 1);
+        if (ratio < OUTER_MARGIN_RATIO || ratio > 1 - OUTER_MARGIN_RATIO) {
+          ev.preventDefault();
+          scrollParentByWheel(ev.deltaX, ev.deltaY, ev.deltaMode);
+        }
+      }, { passive: false });
+
       window.addEventListener('message', (ev) => {
         const data = ev.data || {};
+        if (data.type === 'googlize:wheel-parent') {
+          scrollParentByWheel(data.deltaX, data.deltaY, data.deltaMode);
+          return;
+        }
         if (data.type !== 'googlize:height') return;
         const h = Number(data.height);
         if (!Number.isFinite(h) || h < 200) return;
@@ -1416,8 +1443,9 @@
 
       function selectSite(idx) {
         clearCycleTimers();
-        frameHeights = { before: 600, after: 600 };
-        stageCanvas.style.height = '600px';
+        const baseH = stageScroll.clientHeight || 620;
+        frameHeights = { before: baseH, after: baseH };
+        stageCanvas.style.height = `${baseH}px`;
         stageScroll.scrollTop = 0;
         currentIndex = idx;
         const site = sites[idx];

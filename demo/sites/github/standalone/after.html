@@ -1872,6 +1872,22 @@ registerEnergyUI();
     document.body.style.overflowY = "clip";
   }
 
+  // 左右外側ゾーン（各 13%）でのホイールは埋め込みを動かさず親ページをスクロールさせる
+  const OUTER_MARGIN_RATIO = 0.13;
+  window.addEventListener("wheel", (ev) => {
+    const w = window.innerWidth || document.documentElement.clientWidth || 1;
+    const ratio = ev.clientX / w;
+    if (ratio < OUTER_MARGIN_RATIO || ratio > 1 - OUTER_MARGIN_RATIO) {
+      ev.preventDefault();
+      window.parent.postMessage({
+        type: "googlize:wheel-parent",
+        deltaX: ev.deltaX,
+        deltaY: ev.deltaY,
+        deltaMode: ev.deltaMode
+      }, "*");
+    }
+  }, { passive: false });
+
   let lastSentHeight = 0;
   function measureContentHeight() {
     const body = document.body;
