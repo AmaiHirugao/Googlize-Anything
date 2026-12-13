@@ -12,7 +12,7 @@ window.GOOGLIZE_DEMO_DATA = [
       "NASA レッド #F64137 をアンカーに、最優先ヒーロー CTA のみ押下時 Z 軸膨張＋中央上寄り差し色ブルームを付与",
       "Featured News 4 列実写カードの下端水平境界を保持し、ヘッダー検索バーを連続スイープ付きピルへ変換"
     ],
-    "beforeSrc": "./sites/nasa/before-preview.html",
+    "beforeSrc": "./sites/nasa/before.html",
     "afterSrc": "./sites/nasa/after.html",
     "rawBeforeSrc": "./sites/nasa/before.html",
     "planId": "plan_30834b81376c17ec",
@@ -110,7 +110,7 @@ window.GOOGLIZE_DEMO_DATA = [
       "プロンプトバーの元幅（560px）と料金カードのパープル配色チップを壊さず 16px トーナルカード＋ピル CTA へ刷新",
       "背景の斜めリボン <canvas> と engine.js は除外保護（変更 0 件）"
     ],
-    "beforeSrc": "./sites/stripe/before-preview.html",
+    "beforeSrc": "./sites/stripe/before.html",
     "afterSrc": "./sites/stripe/after.html",
     "rawBeforeSrc": "./sites/stripe/before.html",
     "planId": "plan_e5477653382ef88d",
@@ -227,7 +227,7 @@ window.GOOGLIZE_DEMO_DATA = [
       "ヒーロー入力バーと隣接ボタンの高さを 0px 誤差で揃え、最優先 CTA 1 箇所のみ押下時圧力ブルームへ集約",
       "背景ネットワーク <canvas>（engine.js）は除外保護（変更 0 件）、入力バーは待機時無発光＆フォーカス時連続スイープ"
     ],
-    "beforeSrc": "./sites/github/before-preview.html",
+    "beforeSrc": "./sites/github/before.html",
     "afterSrc": "./sites/github/after.html",
     "rawBeforeSrc": "./sites/github/before.html",
     "planId": "plan_477bf2e5f215d61b",
