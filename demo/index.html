@@ -1328,31 +1328,79 @@
         }
       }
 
-      // 左右外側ゾーン（各 13%）のホイール量をピクセル換算して親ページをスクロール
+      // 継ぎ目のない連続スクロールルーター
+      // - 左右外側（各 13%）: 常に親ページ（window）をスクロール
+      // - 中央内側（74%）: 下方向は「埋め込み → 余剰分を即座に親ページ」、上方向は「親ページ → 余剰分を即座に埋め込み」へ 0ms で連結
       const OUTER_MARGIN_RATIO = 0.13;
-      function scrollParentByWheel(deltaX, deltaY, deltaMode) {
+      function handleStageWheel(deltaX, deltaY, deltaMode, isOuter) {
         const scale = deltaMode === 1 ? 32 : deltaMode === 2 ? window.innerHeight : 1;
-        window.scrollBy({
-          top: (Number(deltaY) || 0) * scale,
-          left: (Number(deltaX) || 0) * scale,
-          behavior: 'instant'
-        });
-      }
+        const dy = (Number(deltaY) || 0) * scale;
+        const dx = (Number(deltaX) || 0) * scale;
+        if (dy === 0 && dx === 0) return;
 
-      // ステージ上のオーバーレイ要素（仕切り線等）でのホイールも同一ルールで振り分け
+        if (isOuter) {
+          window.scrollBy({ top: dy, left: dx, behavior: 'instant' });
+          return;
+        }
+
+        const maxStageScroll = Math.max(0, stageScroll.scrollHeight - stageScroll.clientHeight);
+        if (maxStageScroll <= 0.5) {
+          window.scrollBy({ top: dy, left: dx, behavior: 'instant' });
+          return;
+        }
+
+        const pageY = window.scrollY || document.documentElement.scrollTop || 0;
+        const curStageTop = stageScroll.scrollTop;
+
+        if (dy > 0) {
+          if (pageY <= 0.5 && curStageTop < maxStageScroll - 0.5) {
+            const room = maxStageScroll - curStageTop;
+            const consume = Math.min(dy, room);
+            stageScroll.scrollTop = curStageTop + consume;
+            const overflow = dy - consume;
+            if (overflow > 0.01) {
+              window.scrollBy({ top: overflow, left: dx, behavior: 'instant' });
+            }
+          } else {
+            window.scrollBy({ top: dy, left: dx, behavior: 'instant' });
+          }
+        } else if (dy < 0) {
+          const absDy = -dy;
+          if (pageY > 0.5) {
+            const consume = Math.min(absDy, pageY);
+            window.scrollBy({ top: -consume, left: dx, behavior: 'instant' });
+            const overflow = absDy - consume;
+            if (overflow > 0.01 && curStageTop > 0.5) {
+              stageScroll.scrollTop = Math.max(0, curStageTop - overflow);
+            }
+          } else if (curStageTop > 0.5) {
+            const consume = Math.min(absDy, curStageTop);
+            stageScroll.scrollTop = curStageTop - consume;
+            const overflow = absDy - consume;
+            if (overflow > 0.01) {
+              window.scrollBy({ top: -overflow, left: dx, behavior: 'instant' });
+            }
+          } else {
+            window.scrollBy({ top: dy, left: dx, behavior: 'instant' });
+          }
+        }
+      }
+      window.__googlizeHandleStageWheel = handleStageWheel;
+
+      // ステージ上のオーバーレイ要素（仕切り線・ハンドル等）でのホイールも同一ルーターへ通す
       stageWrap.addEventListener('wheel', (ev) => {
+        if (ev.ctrlKey || ev.deltaY === 0) return;
+        ev.preventDefault();
         const rect = stageWrap.getBoundingClientRect();
         const ratio = (ev.clientX - rect.left) / (rect.width || 1);
-        if (ratio < OUTER_MARGIN_RATIO || ratio > 1 - OUTER_MARGIN_RATIO) {
-          ev.preventDefault();
-          scrollParentByWheel(ev.deltaX, ev.deltaY, ev.deltaMode);
-        }
+        const isOuter = ratio < OUTER_MARGIN_RATIO || ratio > 1 - OUTER_MARGIN_RATIO;
+        handleStageWheel(ev.deltaX, ev.deltaY, ev.deltaMode, isOuter);
       }, { passive: false });
 
       window.addEventListener('message', (ev) => {
         const data = ev.data || {};
-        if (data.type === 'googlize:wheel-parent') {
-          scrollParentByWheel(data.deltaX, data.deltaY, data.deltaMode);
+        if (data.type === 'googlize:wheel') {
+          handleStageWheel(data.deltaX, data.deltaY, data.deltaMode, Boolean(data.isOuter));
           return;
         }
         if (data.type !== 'googlize:height') return;
