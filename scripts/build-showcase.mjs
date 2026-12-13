@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -32,6 +33,8 @@ const ENERGY_UI_SRC = fs.readFileSync(
 // ブラウザの file:// 直開きでもモジュール CORS 制限を受けず動作させるため、
 // 実コードの export 宣言のみ外したインライン Web Components 登録スクリプトを構築
 const INLINE_ENERGY_UI = `(function(){${ENERGY_UI_SRC.replace(/\bexport\s+/g, '')}})();`;
+// インライン化した Web Components スクリプトに構文エラーが無いことをビルド冒頭で厳格検証
+new vm.Script(INLINE_ENERGY_UI, { filename: 'google-energy-ui.inline.js' });
 
 // 親ショーケース画面からの X-Ray オーバーレイ切替 & ライブ状態トリガー（Listening/Thinking/Responding）を受信するヘルパー
 const SHOWCASE_BRIDGE_SCRIPT = `
@@ -235,6 +238,11 @@ for (const site of SITES) {
       `<script data-googlize-managed="true">\n${INLINE_ENERGY_UI}`,
     );
     afterHtml = afterHtml.replace(/<\/body>/i, `${SHOWCASE_BRIDGE_SCRIPT}\n</body>`);
+
+    // 出力直前の全インライン <script> の JS 構文を検証（SyntaxError による UI 消失を完全防止）
+    for (const m of afterHtml.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
+      new vm.Script(m[1], { filename: `${site.id}/after.html::<script>` });
+    }
 
     // before.html にも X-Ray オーバーレイ受信用の軽量ブリッジ版（before-preview.html）を出力（元の before.html は純粋なまま維持）
     const beforePreviewHtml = beforeHtml.replace(/<\/body>/i, `${SHOWCASE_BRIDGE_SCRIPT}\n</body>`);
