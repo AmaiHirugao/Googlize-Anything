@@ -391,7 +391,7 @@
 
     .stage-layer-after {
       z-index: 2;
-      clip-path: inset(0 0 0 var(--split-px, 50%));
+      clip-path: inset(0 0 0 var(--split-px, 40.5%));
     }
 
     .stage-frame.mode-before .stage-layer-after,
@@ -419,7 +419,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: var(--split-px, 50%);
+      left: var(--split-px, 40.5%);
       width: 2px;
       margin-left: -1px;
       background-color: var(--primary);
@@ -1249,7 +1249,7 @@
       let currentView = 'split';
       let currentState = 'idle';
       let xrayEnabled = false;
-      let splitPercent = 50;
+      let splitPercent = 40.5;
       let cycleTimers = [];
       let frameHeights = { before: 600, after: 600 };
 
