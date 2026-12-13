@@ -225,6 +225,7 @@
 
     .stage-toolbar {
       padding: 8px 16px;
+      min-height: 52px;
       border-bottom: 1px solid var(--outline-variant);
       background-color: var(--surface-low);
       display: flex;
@@ -271,6 +272,10 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+    }
+
+    .toolbar-right[hidden] {
+      display: none;
     }
 
     .state-group {
@@ -1060,7 +1065,7 @@
               </button>
             </div>
 
-            <div class="toolbar-right">
+            <div id="after-controls" class="toolbar-right" hidden>
               <div class="state-group" role="group" aria-label="AI 状態シミュレーション">
                 <button type="button" data-state="idle" class="state-btn is-active">Idle</button>
                 <button type="button" data-state="listening" class="state-btn">Listening</button>
@@ -1252,6 +1257,7 @@
       const frameBefore = document.getElementById('frame-before');
       const frameAfter = document.getElementById('frame-after');
       const splitDivider = document.getElementById('split-divider');
+      const afterControls = document.getElementById('after-controls');
       const btnXray = document.getElementById('btn-xray');
       const xrayLabel = document.getElementById('xray-label');
       const btnDemo = document.getElementById('btn-demo-cycle');
@@ -1373,6 +1379,7 @@
 
       function setViewMode(mode) {
         currentView = mode;
+        const isAfter = mode === 'after';
         stageWrap.classList.remove('mode-split', 'mode-before', 'mode-after');
         stageWrap.classList.add(`mode-${mode}`);
         document.querySelectorAll('#view-modes .view-btn').forEach((btn) => {
@@ -1380,6 +1387,8 @@
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-selected', String(active));
         });
+        if (afterControls) afterControls.hidden = !isAfter;
+        postToFrames({ type: 'googlize:xray', enabled: isAfter && xrayEnabled });
         syncSplitGeometry();
       }
 
@@ -1424,11 +1433,11 @@
 
         frameBefore.onload = () => {
           measureFrameDirect(frameBefore, 'before');
-          postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
+          postToFrames({ type: 'googlize:xray', enabled: currentView === 'after' && xrayEnabled });
         };
         frameAfter.onload = () => {
           measureFrameDirect(frameAfter, 'after');
-          postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
+          postToFrames({ type: 'googlize:xray', enabled: currentView === 'after' && xrayEnabled });
         };
 
         // 2. Hero メトリクスストリップ更新
@@ -1570,10 +1579,10 @@
         postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
       });
 
-      // AI 会話サイクル再生（iframe の実タイミングに同期してボタン表示も追従）
+      // AI 会話サイクル再生（After ビューへ切り替えて iframe の実タイミングに同期）
       btnDemo.addEventListener('click', () => {
-        if (currentView === 'before') {
-          setViewMode('split');
+        if (currentView !== 'after') {
+          setViewMode('after');
         }
         clearCycleTimers();
         postToFrames({ type: 'googlize:demo-cycle' });
