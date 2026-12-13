@@ -124,8 +124,14 @@ cp -R Googlize-Anything/plugins/googlize ~/.gemini/config/plugins/googlize
 
 ## Before / After デモを見る
 
-リポジトリ内の [`demo/index.html`](./demo/index.html) をブラウザで開くと、3 種類のサイトに対する Before / After 比較と実際のインタラクションを体験できます。
+GitHub Pages 有効化後、以下のリンクをクリックするとブラウザでそのまま比較デモや各サイトの実機画面が開きます：
 
-- **NASA** — 86px 黒ヘッダー＆宇宙実写ヒーロー（ダーク UI）
-- **Stripe** — 決済・金融インフラ（ライト UI・背景 `<canvas>` 保護デモ）
-- **GitHub** — 開発者プラットフォーム（ライト UI・背景 `<canvas>` 保護デモ）
+- **▶ [3 サイト Before / After 比較デモを開く](https://amaihirugao.github.io/Googlize-Anything/demo/)**
+
+| サイト | Before（変換前） | After（Googlized） |
+| :--- | :--- | :--- |
+| **NASA**（ダーク UI・宇宙実写ヒーロー） | [Before を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/before.html) | [After を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/after.html) |
+| **Stripe**（ライト UI・`<canvas>` 保護） | [Before を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/before.html) | [After を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/after.html) |
+| **GitHub**（ライト UI・`<canvas>` 保護） | [Before を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/before.html) | [After を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/after.html) |
+
+> ローカルで開く場合は、クローンしたフォルダ内の [`demo/index.html`](./demo/index.html)（または各サイトの `standalone/` 内の HTML）をブラウザで直接開いてください。
