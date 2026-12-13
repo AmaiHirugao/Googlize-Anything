@@ -1,11 +1,11 @@
 # Interactive Demo (NASA / Stripe / GitHub)
 
-GitHub 上の `.html` ファイルをクリックするとソースコードが表示されます。ブラウザで実際の画面を開くには、以下のライブデモリンク（GitHub Pages）をクリックしてください：
-
 - **▶ [Before / After 比較デモを開く](https://amaihirugao.github.io/Googlize-Anything/demo/)**
 
-| サイト | Before | After（Googlized） |
+各サイトの **`standalone/`** はブラウザで実機画面を開く用、サイト直下の `before.html` / `after.html` はコード閲覧用です。
+
+| サイト | 画面を開く（`standalone/`） | コードを見る |
 | :--- | :--- | :--- |
-| **NASA** | [Before を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/before.html) | [After を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/after.html) |
-| **Stripe** | [Before を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/before.html) | [After を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/after.html) |
-| **GitHub** | [Before を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/before.html) | [After を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/after.html) |
+| **NASA** | [Before](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/standalone/before.html) / [After](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/standalone/after.html) | [before.html](./sites/nasa/before.html) / [after.html](./sites/nasa/after.html) |
+| **Stripe** | [Before](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/standalone/before.html) / [After](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/standalone/after.html) | [before.html](./sites/stripe/before.html) / [after.html](./sites/stripe/after.html) |
+| **GitHub** | [Before](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/standalone/before.html) / [After](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/standalone/after.html) | [before.html](./sites/github/before.html) / [after.html](./sites/github/after.html) |

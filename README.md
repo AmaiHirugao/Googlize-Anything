@@ -128,10 +128,10 @@ GitHub Pages 有効化後、以下のリンクをクリックするとブラウ�
 
 - **▶ [3 サイト Before / After 比較デモを開く](https://amaihirugao.github.io/Googlize-Anything/demo/)**
 
-| サイト | Before（変換前） | After（Googlized） |
+| サイト | 画面を開く（`standalone/`） | コードを見る |
 | :--- | :--- | :--- |
-| **NASA**（ダーク UI・宇宙実写ヒーロー） | [Before を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/before.html) | [After を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/after.html) |
-| **Stripe**（ライト UI・`<canvas>` 保護） | [Before を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/before.html) | [After を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/after.html) |
-| **GitHub**（ライト UI・`<canvas>` 保護） | [Before を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/before.html) | [After を開く](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/after.html) |
+| **NASA**（ダーク UI・宇宙実写ヒーロー） | [Before](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/standalone/before.html) / [After](https://amaihirugao.github.io/Googlize-Anything/demo/sites/nasa/standalone/after.html) | [before.html](./demo/sites/nasa/before.html) / [after.html](./demo/sites/nasa/after.html) |
+| **Stripe**（ライト UI・`<canvas>` 保護） | [Before](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/standalone/before.html) / [After](https://amaihirugao.github.io/Googlize-Anything/demo/sites/stripe/standalone/after.html) | [before.html](./demo/sites/stripe/before.html) / [after.html](./demo/sites/stripe/after.html) |
+| **GitHub**（ライト UI・`<canvas>` 保護） | [Before](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/standalone/before.html) / [After](https://amaihirugao.github.io/Googlize-Anything/demo/sites/github/standalone/after.html) | [before.html](./demo/sites/github/before.html) / [after.html](./demo/sites/github/after.html) |
 
 > ローカルで開く場合は、クローンしたフォルダ内の [`demo/index.html`](./demo/index.html)（または各サイトの `standalone/` 内の HTML）をブラウザで直接開いてください。
