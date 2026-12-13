@@ -1,184 +1,194 @@
 <!DOCTYPE html>
-<html lang="en" data-googlize-theme="true">
+<html lang="ja" data-googlize-theme="true">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FF6600" />
-  <title>Hacker News</title>
+  <meta name="theme-color" content="#635BFF" />
+  <title>Stripe | 収益向上のための金融インフラ（Demo）</title>
   <style>
+    :root {
+      --brand-color: #635BFF;
+      --ink: #0a2540;
+      --ink-sub: #425466;
+      --line: #e3e8ee;
+      --bg: #ffffff;
+    }
     * { box-sizing: border-box; }
     body {
-      margin: 8px 0 18px;
-      background: #ffffff;
-      color: #000000;
-      font-family: Verdana, Geneva, sans-serif;
-      font-size: 13.33px;
-      line-height: 1.35;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      background-image: linear-gradient(to right, rgba(227, 232, 238, 0.45) 1px, transparent 1px);
+      background-size: 25% 100%;
     }
-    a { color: #000000; text-decoration: none; }
-    a:visited { color: #828282; }
-    a:hover { text-decoration: underline; }
-
-    .hn-frame {
-      width: 85%;
-      min-width: 796px;
-      max-width: 1080px;
+    header {
+      max-width: 1120px;
       margin: 0 auto;
-      background: #f6f6ef;
-    }
-
-    /* 24px classic orange top bar */
-    header.hn-header {
-      background: #ff6600;
-      min-height: 24px;
-      padding: 2px 6px;
+      padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      color: #222222;
-      font-size: 13.33px;
-      line-height: 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
     }
-    .hn-header-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .hn-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: #000000;
-      font-weight: 700;
-      margin-right: 4px;
-    }
-    .hn-brand:visited { color: #000000; }
-    nav.hn-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    nav.hn-nav a {
-      color: #000000;
+    .hdr-left { display: flex; align-items: center; gap: 28px; }
+    nav { display: flex; gap: 6px; font-size: 14px; font-weight: 600; }
+    nav a { text-decoration: none; color: var(--ink); padding: 6px 10px; }
+    .hdr-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-secondary {
+      padding: 8px 14px;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #635bff;
+      border: 1px solid var(--line);
       font-size: 13px;
-    }
-    nav.hn-nav a:visited { color: #000000; }
-    .hn-sep { color: #222222; font-size: 12px; }
-    .hn-login {
-      color: #000000;
-      font-size: 13px;
-      padding-right: 4px;
-    }
-    .hn-login:visited { color: #000000; }
-
-    /* Classic HN numbered story list */
-    main.hn-list {
-      padding: 10px 8px 14px;
-    }
-    table.itemlist {
-      width: 100%;
-      border-collapse: collapse;
-      border-spacing: 0;
-    }
-    tr.athing td {
-      padding: 2px 2px 0;
-      vertical-align: top;
-    }
-    td.rank {
-      width: 28px;
-      text-align: right;
-      color: #828282;
-      font-size: 13.33px;
-      padding-right: 4px;
-      white-space: nowrap;
-    }
-    td.votelinks {
-      width: 14px;
-      text-align: center;
-      padding-top: 3px;
-    }
-    .votearrow {
-      display: inline-block;
-      width: 0;
-      height: 0;
-      border-left: 4.5px solid transparent;
-      border-right: 4.5px solid transparent;
-      border-bottom: 8px solid #828282;
+      font-weight: 600;
       cursor: pointer;
     }
-    td.title {
-      font-size: 13.33px;
-      color: #000000;
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 4px;
+      background: #635bff;
+      color: #ffffff;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .sitebit {
-      font-size: 10.7px;
-      color: #828282;
-      margin-left: 4px;
+    .hero-wrap {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 28px;
+      overflow: hidden;
     }
-    .sitebit a { color: #828282; }
-    tr.subrow td.subtext {
-      font-size: 9.33px;
-      color: #828282;
-      padding: 1px 2px 7px;
+    #stripe-ribbon-canvas {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 560px;
+      height: 290px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
     }
-    tr.subrow td.subtext a { color: #828282; }
-    .morelink {
-      display: inline-block;
-      margin: 8px 0 4px 44px;
-      color: #000000;
-      font-size: 13.33px;
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
     }
-
-    /* Classic 2px orange footer divider + Algolia Search bar */
-    footer.hn-footer {
-      border-top: 2px solid #ff6600;
-      padding: 14px 12px 18px;
+    .gdp-ticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: #f6f9fc;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-bottom: 16px;
+    }
+    .gdp-ticker strong { color: #635bff; font-family: ui-monospace, monospace; }
+    h1 {
+      margin: 0 0 18px;
+      font-size: 34px;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: #031323;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .prompt-bar {
+      display: flex;
+      gap: 8px;
+      max-width: 560px;
+      padding: 7px 10px;
+      background: #ffffff;
+      border: 1px solid #cfd7df;
+      border-radius: 4px;
+    }
+    .prompt-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: var(--ink);
+      background: transparent;
+    }
+    .logo-strip {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: #5b6b7c;
       text-align: center;
     }
-    .yclinks {
-      font-size: 10.7px;
-      color: #828282;
-      margin-bottom: 12px;
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 24px 36px;
     }
-    .yclinks a { color: #000000; margin: 0 2px; }
-    .search-wrap {
-      max-width: 420px;
-      margin: 0 auto 10px;
-    }
-    form.prompt-bar {
+    .sec-head {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: #828282;
-      font-size: 13px;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
     }
-    form.prompt-bar input {
-      width: 190px;
-      height: 22px;
-      border: 1px solid #828282;
-      border-radius: 2px;
+    .sec-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .pricing-card {
       background: #ffffff;
-      color: #000000;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      padding: 2px 6px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .hn-disclaimer {
-      font-size: 10px;
-      color: #828282;
+    .pricing-title { font-size: 14px; font-weight: 700; margin: 0; }
+    .pricing-rate { font-size: 28px; font-weight: 800; color: #0a2540; letter-spacing: -0.02em; }
+    .pricing-note { font-size: 12px; color: var(--ink-sub); line-height: 1.55; margin: 0; }
+    .badge-chip {
+      align-self: flex-start;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 4px;
+      background: #f5f7ff;
+      color: #635bff;
+      border: 1px solid #e0e4ff;
+    }
+    @media (max-width: 820px) {
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .logo-strip { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 <style data-googlize-managed="true">
 /* Googlize AI-Era Design System Layer (managed — Neutral Minimalism) */
 :root {
-  --googlize-primary: #FF6600;
-  --googlize-shift: #FD493F;
-  --googlize-glow: #FC7DA6;
-  --googlize-spark: #FF3392;
-  --googlize-on-primary: #111318;
+  --googlize-primary: #635BFF;
+  --googlize-shift: #925DFD;
+  --googlize-glow: #DDA5FD;
+  --googlize-spark: #D352FF;
+  --googlize-on-primary: #FFFFFF;
   --googlize-bg: #FFFFFF;
   --googlize-surface: #F7F7F8;
   --googlize-surface-muted: #EFEFF1;
@@ -470,156 +480,109 @@ html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"][data-g
 </style>
 </head>
 <body>
-  <div class="hn-frame hn-card">
-    <header class="hn-header" role="banner">
-      <div class="hn-header-left">
-        <a class="hn-brand" href="#top">
-          <img src="./assets/y18.svg" width="18" height="18" alt="Y" style="border:1px solid #ffffff;display:block;" />
-          <span>Hacker News</span>
-        </a>
-        <nav class="hn-nav" role="navigation">
-          <a href="#new">new</a><span class="hn-sep">|</span>
-          <a href="#past">past</a><span class="hn-sep">|</span>
-          <a href="#comments">comments</a><span class="hn-sep">|</span>
-          <a href="#ask">ask</a><span class="hn-sep">|</span>
-          <a href="#show">show</a><span class="hn-sep">|</span>
-          <a href="#jobs">jobs</a><span class="hn-sep">|</span>
-          <a href="#submit">submit</a>
-        </nav>
+  <header>
+    <div class="hdr-left">
+      <svg id="stripe-brand-logo" xmlns="http://www.w3.org/2000/svg" width="60" height="25" fill="url(#googlize-svg-1-grad)" viewBox="0 0 60 25" aria-label="Stripe ロゴ" data-googlize-managed="true" data-googlize-key-color="#635BFF">
+<defs data-googlize-managed="true">
+  <linearGradient id="googlize-svg-1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#635BFF" />
+    <stop offset="68%" stop-color="#635BFF" />
+    <stop offset="86%" stop-color="#925DFD" />
+    <stop offset="100%" stop-color="#DDA5FD" />
+  </linearGradient>
+  <radialGradient id="googlize-svg-1-bloom" cx="78%" cy="22%" r="60%">
+    <stop offset="0%" stop-color="#D352FF" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#DDA5FD" stop-opacity="0" />
+  </radialGradient>
+</defs>
+        <path fill="url(#googlize-svg-1-grad)" fill-rule="evenodd" clip-rule="evenodd" d="M59.6444 14.2813h-8.062c.1843 1.9296 1.5983 2.5476 3.2032 2.5476 1.6352 0 2.9534-.3656 4.0453-.9506v3.3179c-1.1186.7115-2.5964 1.1068-4.5645 1.1068-4.011 0-6.8218-2.5122-6.8218-7.4783 0-4.19441 2.3837-7.52509 6.3017-7.52509 3.912 0 5.9537 3.28038 5.9537 7.49819 0 .3982-.0372 1.261-.0556 1.4835Zm-5.9241-5.62407c-1.0294 0-2.1739.72812-2.1739 2.58387h4.2573c0-1.85362-1.0721-2.58387-2.0834-2.58387ZM40.9547 20.303c-1.4411 0-2.322-.6087-2.9133-1.0417l-.0088 4.6271-4.1181.8755-.0014-19.19053h3.7543l.0864 1.01784c.6035-.52914 1.6114-1.29157 3.2256-1.29162 2.8925 0 5.6162 2.6052 5.6162 7.39971 0 5.2327-2.6948 7.6037-5.6409 7.6037Zm-.959-11.35573c-.9453 0-1.5376.34559-1.9669.81586l.0245 6.11967c.3997.433.9763.7813 1.9424.7813 1.5231 0 2.5437-1.6575 2.5437-3.8745 0-2.1544-1.037-3.84233-2.5437-3.84233Zm-11.7602-3.3739h4.1341V20.0088h-4.1341V5.57337Zm0-4.694699L32.3696 0v3.35821l-4.1341.87868V.878671ZM23.9198 10.2223v9.7861h-4.1156V5.57296h3.6867l.1317 1.21751c1.0035-1.7722 3.0722-1.41321 3.6209-1.21594v3.78524c-.5242-.16908-2.2894-.42779-3.3237.86253Zm-8.5525 4.7221c0 2.4275 2.5988 1.6719 3.1263 1.4609v3.3522c-.5492.3013-1.5437.5458-2.8901.5458-2.4441 0-4.2773-1.7999-4.2773-4.2379l.0173-13.17658 4.0206-.85464.0032 3.5395h3.1278V9.0857h-3.1278v5.8588-.0001Zm-4.9069.7026c0 2.9645-2.31051 4.6562-5.73464 4.6562-1.41958 0-2.92289-.2761-4.453935-.9347v-3.9319c1.382085.7516 3.093705 1.315 4.457755 1.315.91864 0 1.53106-.2459 1.53106-1.0069C6.26064 13.7786 0 14.5192 0 9.95995 0 7.04457 2.27622 5.2998 5.61655 5.2998c1.36404 0 2.72806.20934 4.09208.75351V9.9317c-1.25265-.67618-2.84332-1.05979-4.09588-1.05979-.86296 0-1.44753.24965-1.44753.8924.0001 1.85329 6.29518.97249 6.29518 5.88279v-.0001Z" />
+      </svg>
+      <nav>
+        <a href="#platform" aria-current="page">サービス</a>
+        <a href="#solutions">ソリューション</a>
+        <a href="#developers">開発者</a>
+        <a href="#resources">リソース</a>
+        <a href="#pricing">料金体系</a>
+      </nav>
+    </div>
+    <div class="hdr-actions">
+      <button type="button" class="btn-secondary">サインイン</button>
+      <button type="button" class="btn-primary">営業にお問い合わせ ›</button>
+    </div>
+  </header>
+
+  <section class="hero-wrap">
+    <canvas id="stripe-ribbon-canvas" width="560" height="290"></canvas>
+    <div class="hero-inner">
+      <div class="gdp-ticker">
+        <span>Stripe 上の決済額が全世界の GDP に占める割合:</span>
+        <strong id="gdp-val">1.76418266%</strong>
       </div>
-      <a class="hn-login" href="#login">login</a>
-    </header>
-
-    <main class="hn-list">
-      <table class="itemlist">
-        <tbody>
-          <tr class="athing">
-            <td class="rank">1.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s1">Show HN: Zero-dependency toolkit that modernizes web UIs while preserving canvas loops</a><span class="sitebit">(<a href="#d1">github.com/amaihirugao</a>)</span></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">412 points by <a href="#u1">design_eng</a> <a href="#t1">2 hours ago</a> | <a href="#h1">hide</a> | <a href="#c1">184 comments</a></td>
-          </tr>
-
-          <tr class="athing">
-            <td class="rank">2.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s2">SQLite 3.51: Faster query planner and incremental vacuum benchmarks</a><span class="sitebit">(<a href="#d2">sqlite.org</a>)</span></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">328 points by <a href="#u2">drh_fan</a> <a href="#t2">3 hours ago</a> | <a href="#h2">hide</a> | <a href="#c2">119 comments</a></td>
-          </tr>
-
-          <tr class="athing">
-            <td class="rank">3.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s3">Why neutral surfaces make single brand accents twice as legible</a><span class="sitebit">(<a href="#d3">web.dev</a>)</span></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">274 points by <a href="#u3">typographer</a> <a href="#t3">4 hours ago</a> | <a href="#h3">hide</a> | <a href="#c3">92 comments</a></td>
-          </tr>
-
-          <tr class="athing">
-            <td class="rank">4.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s4">Writing a pure-JS Lanczos 4x supersampling PNG encoder in 200 lines</a><span class="sitebit">(<a href="#d4">notes.dev</a>)</span></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">219 points by <a href="#u4">pixel_smith</a> <a href="#t4">5 hours ago</a> | <a href="#h4">hide</a> | <a href="#c4">67 comments</a></td>
-          </tr>
-
-          <tr class="athing">
-            <td class="rank">5.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s5">Ask HN: How do you design action-reactive micro-interactions without idle noise?</a></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">195 points by <a href="#u5">motion_craft</a> <a href="#t5">5 hours ago</a> | <a href="#h5">hide</a> | <a href="#c5">142 comments</a></td>
-          </tr>
-
-          <tr class="athing">
-            <td class="rank">6.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s6">Linux 6.14 scheduler improvements for mixed interactive and batch workloads</a><span class="sitebit">(<a href="#d6">lwn.net</a>)</span></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">168 points by <a href="#u6">kernel_dev</a> <a href="#t6">6 hours ago</a> | <a href="#h6">hide</a> | <a href="#c6">81 comments</a></td>
-          </tr>
-
-          <tr class="athing">
-            <td class="rank">7.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s7">A visual guide to C2-continuous easing curves in CSS keyframe animations</a><span class="sitebit">(<a href="#d7">ciechanow.ski</a>)</span></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">154 points by <a href="#u7">bezier_lab</a> <a href="#t7">7 hours ago</a> | <a href="#h7">hide</a> | <a href="#c7">43 comments</a></td>
-          </tr>
-
-          <tr class="athing">
-            <td class="rank">8.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s8">Node.js native test runner vs external frameworks: memory and startup profile</a><span class="sitebit">(<a href="#d8">nodejs.org</a>)</span></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">132 points by <a href="#u8">runtime_ops</a> <a href="#t8">8 hours ago</a> | <a href="#h8">hide</a> | <a href="#c8">58 comments</a></td>
-          </tr>
-
-          <tr class="athing">
-            <td class="rank">9.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s9">PostgreSQL 18 asynchronous I/O subsystem architecture deep dive</a><span class="sitebit">(<a href="#d9">postgresql.org</a>)</span></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">118 points by <a href="#u9">pg_hacker</a> <a href="#t9">9 hours ago</a> | <a href="#h9">hide</a> | <a href="#c9">37 comments</a></td>
-          </tr>
-
-          <tr class="athing">
-            <td class="rank">10.</td>
-            <td class="votelinks"><span class="votearrow" title="upvote"></span></td>
-            <td class="title"><a href="#s10">Show HN: Deterministic static/dynamic asset classifier for safe UI codemods</a><span class="sitebit">(<a href="#d10">news.dev</a>)</span></td>
-          </tr>
-          <tr class="subrow">
-            <td colspan="2"></td>
-            <td class="subtext">94 points by <a href="#u10">ast_builder</a> <a href="#t10">10 hours ago</a> | <a href="#h10">hide</a> | <a href="#c10">29 comments</a></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <a class="morelink" href="#more">More</a>
-    </main>
-
-    <footer class="hn-footer">
-      <div class="yclinks">
-        <a href="#g">Guidelines</a> |
-        <a href="#faq">FAQ</a> |
-        <a href="#lists">Lists</a> |
-        <a href="#api">API</a> |
-        <a href="#sec">Security</a> |
-        <a href="#legal">Legal</a> |
-        <a href="#apply">Apply to YC</a> |
-        <a href="#contact">Contact</a>
+      <h1>事業成長を支える金融インフラ。決済から組込み型金融、エージェンティックコマースまで、企業の収益最大化を支援。</h1>
+      <div class="hero-ctas">
+        <button type="button" class="btn-primary">始める ›</button>
+        <button type="button" class="btn-secondary">Google で登録</button>
       </div>
-      <div class="search-wrap">
-        <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#FF6600" data-googlize-converge="responding">
-<form class="prompt-bar" onsubmit="return false;" aria-label="Search Hacker News">
-          <label for="hn-q">Search:</label>
-          <input id="hn-q" type="text" name="q" placeholder="Search stories..." />
-        </form>
+      <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#635BFF" data-googlize-converge="responding">
+<form id="stripe-ai-search" class="prompt-bar">
+        <input type="search" name="query" placeholder="API・料金・導入事例について質問（例: PayPay とカードの手数料の違い）..." />
+        <button type="submit" class="btn-primary">質問する</button>
+      </form>
 </energy-bar>
-      </div>
-      <div class="hn-disclaimer">Unofficial UI Redesign Demo (Googlize-Anything Showcase) — Not affiliated with Y Combinator.</div>
-    </footer>
+    </div>
+  </section>
+
+  <div class="logo-strip">
+    <span>amazon</span><span>Google</span><span>TOYOTA</span><span>Slack</span><span>OpenAI</span><span>Shopify</span>
   </div>
+
+  <section class="section" id="pricing">
+    <div class="sec-head">
+      <h2>シンプルな料金体系</h2>
+    </div>
+    <div class="pricing-grid">
+      <article class="pricing-card">
+        <span class="badge-chip">最も利用されている手段</span>
+        <h3 class="pricing-title">カードとデジタルウォレット</h3>
+        <div class="pricing-rate">3.6%</div>
+        <p class="pricing-note">国内カードでの決済成功ごと。通貨換算が必要な場合は +2%。</p>
+      </article>
+      <article class="pricing-card">
+        <span class="badge-chip">日本国内向け</span>
+        <h3 class="pricing-title">PayPay</h3>
+        <div class="pricing-rate">3.98%</div>
+        <p class="pricing-note">決済成功ごと（デジタルコンテンツ事業向けは 9.48%）。</p>
+      </article>
+      <article class="pricing-card">
+        <span class="badge-chip">現金決済</span>
+        <h3 class="pricing-title">コンビニ決済</h3>
+        <div class="pricing-rate">3.6%</div>
+        <p class="pricing-note">最低手数料 ¥120。返金は ¥250 + 消費税 10%。</p>
+      </article>
+      <article class="pricing-card">
+        <span class="badge-chip">B2B・高額決済</span>
+        <h3 class="pricing-title">銀行振込・その他</h3>
+        <div class="pricing-rate">1.5%</div>
+        <p class="pricing-note">決済成功ごと。返金は ¥250 + 消費税 10%。</p>
+      </article>
+    </div>
+  </section>
+
+  <script src="./engine.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('stripe-ai-search');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const bar = form.closest('energy-bar');
+          setTimeout(() => {
+            if (bar) bar.dispatchEvent(new CustomEvent('googlize:complete'));
+          }, 1300);
+        });
+      }
+    })();
+  </script>
 <script data-googlize-managed="true">
 (function(){/**
  * Google AI-Era Energy UI Module (google-energy-ui.js)
@@ -1771,7 +1734,7 @@ registerEnergyUI();
 </script>
 
 <script>
-(function initShowcaseBridge() {
+(function initDemoBridge() {
   const style = document.createElement('style');
   style.textContent = `
     body.googlize-xray [data-googlize-xray="static"] {
@@ -1812,7 +1775,6 @@ registerEnergyUI();
   `;
   document.head.appendChild(style);
 
-  // X-Ray 用の視覚タグ付け
   function tagXrayTargets() {
     document.querySelectorAll('canvas, svg:has(animate), svg:has(animateTransform)').forEach((el) => {
       el.setAttribute('data-googlize-xray', 'excluded');

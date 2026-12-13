@@ -124,9 +124,8 @@ cp -R Googlize-Anything/plugins/googlize ~/.gemini/config/plugins/googlize
 
 ## Before / After デモを見る
 
-リポジトリ内の [`showcase/index.html`](./showcase/index.html) をブラウザで開くと、4 種類のサイトに対する Before / After 比較と実際のインタラクションを体験できます。
+リポジトリ内の [`demo/index.html`](./demo/index.html) をブラウザで開くと、3 種類のサイトに対する Before / After 比較と実際のインタラクションを体験できます。
 
-- **Wikipedia** — 3 カラム百科事典レイアウト
-- **Hacker News** — 超高密度ニュースリスト
-- **NASA** — ダークヘッダー＆宇宙実写ヒーロー
-- **Node.js** — ダーク 2 カラム＆コードエディタ（背景 `<canvas>` 保護デモ）
+- **NASA** — 86px 黒ヘッダー＆宇宙実写ヒーロー（ダーク UI）
+- **Stripe** — 決済・金融インフラ（ライト UI・背景 `<canvas>` 保護デモ）
+- **GitHub** — 開発者プラットフォーム（ライト UI・背景 `<canvas>` 保護デモ）

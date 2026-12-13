@@ -19,7 +19,7 @@
     "test:cli": "node --test tests/cli.test.mjs",
     "test:plugin": "node --test tests/harness-plugin.test.mjs",
     "test:pipeline": "node --test tests/pipeline.test.mjs",
-    "build:showcase": "node scripts/build-showcase.mjs"
+    "build:demo": "node scripts/build-demo.mjs"
   },
   "license": "MIT"
 }

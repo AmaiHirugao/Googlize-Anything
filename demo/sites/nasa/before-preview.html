@@ -442,7 +442,7 @@
   </footer>
 
 <script>
-(function initShowcaseBridge() {
+(function initDemoBridge() {
   const style = document.createElement('style');
   style.textContent = `
     body.googlize-xray [data-googlize-xray="static"] {
@@ -483,7 +483,6 @@
   `;
   document.head.appendChild(style);
 
-  // X-Ray 用の視覚タグ付け
   function tagXrayTargets() {
     document.querySelectorAll('canvas, svg:has(animate), svg:has(animateTransform)').forEach((el) => {
       el.setAttribute('data-googlize-xray', 'excluded');

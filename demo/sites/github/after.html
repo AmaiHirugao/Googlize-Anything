@@ -1,355 +1,202 @@
 <!DOCTYPE html>
-<html lang="en" data-googlize-theme="true">
+<html lang="ja" data-googlize-theme="true">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#F64137" />
-  <title>NASA</title>
+  <meta name="theme-color" content="#1F883D" />
+  <title>GitHub · 常に進化し続けます。（Demo）</title>
   <style>
+    :root {
+      --brand-color: #1F883D;
+      --ink: #1f2328;
+      --muted: #59636e;
+      --surface: #f6f8fa;
+      --line: #d1d9e0;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #0a0c10;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', sans-serif;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .announce {
+      background: #1f2328;
       color: #ffffff;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.5;
+      font-size: 12px;
+      padding: 8px 20px;
+      text-align: center;
     }
-    a { color: inherit; text-decoration: none; }
-
-    /* ── NASA HDS 86px Black Header ── */
-    header.nasa-header {
-      width: 100%;
-      height: 86px;
-      padding: 0 24px;
-      background: #000000;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px;
-      position: relative;
-      z-index: 10;
-    }
-    .header-left {
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
-      gap: 18px;
-    }
-    .explore-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 6px 4px;
-    }
-    .circle-caret {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1.5px solid #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      line-height: 1;
-    }
-    .header-search-wrap {
-      width: 220px;
-    }
-    form.prompt-bar {
-      display: flex;
-      align-items: center;
-      width: 100%;
-      height: 34px;
-      background: #000000;
-      border: 1px solid #565c65;
-      border-radius: 2px;
-      padding: 0 10px;
-    }
-    form.prompt-bar input {
-      width: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: #ffffff;
-      font-size: 14px;
-    }
-    form.prompt-bar input::placeholder { color: #b9b9bb; }
-
-    .header-center {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    nav.header-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 24px;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    nav.header-right a {
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-    .live-badge {
-      display: inline-block;
-      padding: 1px 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #ffffff;
-      border: 1px solid #f64137;
-      border-radius: 2px;
-    }
-
-    /* ── Full-Bleed 620px Hero Slideshow (Direct Contact Below Black Header) ── */
-    section.nasa-hero {
-      position: relative;
-      width: 100%;
-      min-height: 620px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      padding: 64px 32px 34px;
-      background: linear-gradient(125deg, #070d1a 0%, #101e36 55%, #1d1424 100%);
+      border-bottom: 1px solid var(--line);
     }
-    .hero-photo {
+    .hdr-left { display: flex; align-items: center; gap: 18px; }
+    nav { display: flex; gap: 4px; font-size: 13px; font-weight: 600; }
+    nav a { text-decoration: none; color: var(--ink); padding: 6px 10px; }
+    .hdr-right { display: flex; align-items: center; gap: 8px; }
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(31, 35, 40, 0.15);
+      background: #1f883d;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #f6f8fa;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 28px;
+      text-align: center;
+      background-image:
+        linear-gradient(to right, rgba(209, 217, 224, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(209, 217, 224, 0.35) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    #github-activity-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
+      pointer-events: none;
       z-index: 0;
     }
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.48) 52%, rgba(0, 0, 0, 0.12) 100%),
-                  linear-gradient(0deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 45%);
-      z-index: 1;
-      pointer-events: none;
+    .hero-content { position: relative; z-index: 2; }
+    .badge-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #f6f8fa;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
-    .hero-copy {
-      position: relative;
-      z-index: 2;
-      max-width: 640px;
-    }
-    .hero-copy h1 {
-      margin: 0 0 18px;
-      font-size: 64px;
-      font-weight: 800;
-      line-height: 1.04;
-      letter-spacing: -0.025em;
-      color: #ffffff;
-    }
-    .hero-copy p {
-      margin: 0 0 26px;
-      font-size: 16.5px;
-      line-height: 1.55;
-      color: #e8ecf2;
-      max-width: 560px;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #f64137;
-      color: #ffffff;
-      border: none;
-      border-radius: 3px;
-      padding: 13px 22px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: #d83933; }
-
-    /* Bottom 3-column NASA'S IMPACT strip + slide controls */
-    .hero-bottom {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-top: 44px;
-    }
-    .impact-cols {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 290px));
-      gap: 24px;
-      flex: 1;
-    }
-    .impact-item {
-      border-top: 1px solid rgba(255, 255, 255, 0.3);
-      padding-top: 14px;
-    }
-    .impact-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #b9b9bb;
-      margin-bottom: 6px;
-    }
-    .impact-link {
-      display: inline;
-      font-size: 15.5px;
-      font-weight: 700;
-      line-height: 1.45;
-      color: #ffffff;
-    }
-    .red-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #f64137;
-      color: #ffffff;
-      font-size: 11px;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-    .slide-controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-    .slide-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      background: rgba(0, 0, 0, 0.45);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ── Featured News Section (4-Column Grid) ── */
-    main.featured-section {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 40px 32px 44px;
-    }
-    .featured-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 22px;
-    }
-    .featured-header h2 {
-      margin: 0;
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 740px;
       font-size: 36px;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
       font-weight: 800;
-      letter-spacing: -0.02em;
     }
-    .more-news {
-      font-size: 16px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
+    .hero-form-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto 18px;
+      flex-wrap: wrap;
+    }
+    .prompt-bar {
+      flex: 1;
+      min-width: 300px;
+      display: flex;
       gap: 8px;
+      padding: 6px 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
     }
-    .news-grid {
+    .prompt-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: var(--ink);
+      background: transparent;
+    }
+    .tab-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .workflow-chip {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 24px 36px;
+    }
+    .spotlight-card {
+      background: #f6f8fa;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .spotlight-card h2 { margin: 0 0 6px; font-size: 20px; }
+    .spotlight-card p { margin: 0; font-size: 13px; color: var(--muted); max-width: 580px; }
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
-    article.news-card {
-      background: #17171b;
-      border: 1px solid #2e2e32;
+    .bento-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
+      gap: 10px;
     }
-    .news-thumb-img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      display: block;
-    }
-    .slide-thumb-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      padding: 0;
-      overflow: hidden;
-      cursor: pointer;
-      background: #000000;
-    }
-    .slide-thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .news-body {
-      padding: 14px 16px 18px;
-    }
-    .news-meta {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-      color: #b9b9bb;
-      margin-bottom: 6px;
-    }
-    .news-title {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: #ffffff;
-    }
-
-    footer.nasa-footer {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 16px 32px 28px;
-      border-top: 1px solid #2e2e32;
-      font-size: 11.5px;
-      color: #959599;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+    .bento-card h3 { margin: 0; font-size: 18px; }
+    .bento-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .card-actions { display: flex; gap: 8px; margin-top: 6px; }
+    @media (max-width: 780px) {
+      .bento-grid { grid-template-columns: 1fr; }
     }
   </style>
 <style data-googlize-managed="true">
 /* Googlize AI-Era Design System Layer (managed — Neutral Minimalism) */
 :root {
-  --googlize-primary: #F64137;
-  --googlize-shift: #FD5E7F;
-  --googlize-glow: #FDA5D0;
-  --googlize-spark: #FF9A52;
+  --googlize-primary: #1F883D;
+  --googlize-shift: #33EBAB;
+  --googlize-glow: #6CE8EF;
+  --googlize-spark: #25D0EF;
   --googlize-on-primary: #FFFFFF;
-  --googlize-bg: #131314;
-  --googlize-surface: #1C1C1E;
-  --googlize-surface-muted: #262629;
-  --googlize-surface-elevated: #1C1C1E;
-  --googlize-border: #323236;
-  --googlize-text-primary: #F4F4F5;
-  --googlize-text-secondary: #A1A1AA;
+  --googlize-bg: #FFFFFF;
+  --googlize-surface: #F7F7F8;
+  --googlize-surface-muted: #EFEFF1;
+  --googlize-surface-elevated: #FFFFFF;
+  --googlize-border: #E2E2E6;
+  --googlize-text-primary: #18181B;
+  --googlize-text-secondary: #52525B;
   --googlize-radius-xs: 8px;
   --googlize-radius-sm: 10px;
   --googlize-radius-md: 16px;
@@ -358,15 +205,15 @@
   --googlize-font-sans: 'Google Sans Flex', 'Google Sans', 'Plus Jakarta Sans', 'Hiragino Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
   --googlize-mode: utility;
   --googlize-palette-wave: hue-shift;
-  --googlize-hairline: rgba(255, 255, 255, 0.1);
-  --googlize-control-border: rgba(255, 255, 255, 0.14);
-  --googlize-secondary-bg: #262629;
-  --googlize-secondary-hover: #323236;
-  --googlize-neutral-active: #2A2A2E;
-  --googlize-nav-hover: rgba(255, 255, 255, 0.12);
-  --googlize-selected-bg: #F4F4F5;
-  --googlize-selected-text: #131314;
-  --googlize-elevation: 0 1px 4px rgba(0, 0, 0, 0.24);
+  --googlize-hairline: rgba(24, 24, 27, 0.1);
+  --googlize-control-border: rgba(24, 24, 27, 0.14);
+  --googlize-secondary-bg: #FFFFFF;
+  --googlize-secondary-hover: #F2F2F4;
+  --googlize-neutral-active: #EFEFF1;
+  --googlize-nav-hover: rgba(0, 0, 0, 0.06);
+  --googlize-selected-bg: #18181B;
+  --googlize-selected-text: #FFFFFF;
+  --googlize-elevation: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 /* 1. Typography & Muted Grayscale Canvas (Radical Simplicity — Preserve Size Hierarchy) */
@@ -580,10 +427,10 @@ energy-bar[data-googlize-managed="true"] {
   flex: 1 1 auto;
   min-width: 0;
   overflow: visible;
-  --e-surface: #202124;
+  --e-surface: #FFFFFF;
   --e-border: var(--googlize-control-border);
   --e-radius: var(--googlize-radius-pill);
-  --e-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --e-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"] :is(form, .prompt-bar, .ai-prompt-bar) {
   width: 100% !important;
@@ -634,111 +481,109 @@ html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"][data-g
 </style>
 </head>
 <body>
-  <header class="nasa-header" role="banner">
-    <div class="header-left">
-      <button type="button" class="explore-btn">
-        <span>Explore</span>
-        <span class="circle-caret">⌄</span>
-      </button>
-      <div class="header-search-wrap">
-        <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#F64137" data-googlize-converge="responding">
-<form class="prompt-bar" onsubmit="return false;" aria-label="Search NASA">
-          <input type="text" placeholder="Search" />
-        </form>
-</energy-bar>
-      </div>
-    </div>
+  <div class="announce">Join GitHub Copilot Day, live on December 15 — 開発者と AI エージェントの次世代ワークフロー</div>
 
-    <div class="header-center">
-      <img src="./assets/nasa-logo.svg" width="60" height="54" alt="NASA" style="display:block;" />
+  <header>
+    <div class="hdr-left">
+      <svg id="github-octocat-logo" viewBox="0 0 24 24" width="32" height="32" fill="url(#googlize-svg-1-grad)" aria-label="GitHub Logo" data-googlize-managed="true" data-googlize-key-color="#1F883D">
+<defs data-googlize-managed="true">
+  <linearGradient id="googlize-svg-1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#1F883D" />
+    <stop offset="68%" stop-color="#1F883D" />
+    <stop offset="86%" stop-color="#33EBAB" />
+    <stop offset="100%" stop-color="#6CE8EF" />
+  </linearGradient>
+  <radialGradient id="googlize-svg-1-bloom" cx="78%" cy="22%" r="60%">
+    <stop offset="0%" stop-color="#25D0EF" stop-opacity="0.42" />
+    <stop offset="100%" stop-color="#6CE8EF" stop-opacity="0" />
+  </radialGradient>
+</defs>
+        <path fill="url(#googlize-svg-1-grad)" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" />
+      </svg>
+      <nav>
+        <a href="#products" aria-current="page">製品</a>
+        <a href="#developers">開発者</a>
+        <a href="#enterprise">ビジネス</a>
+        <a href="#resources">リソース</a>
+        <a href="#pricing">料金</a>
+      </nav>
     </div>
-
-    <nav class="header-right" role="navigation">
-      <a href="#news">News &amp; Events ⌄</a>
-      <a href="#multimedia">Multimedia ⌄</a>
-      <a href="#plus">NASA+ <span class="live-badge">LIVE</span></a>
-    </nav>
+    <div class="hdr-right">
+      <button type="button" class="btn-secondary">Sign in</button>
+      <button type="button" class="btn-primary">Sign up</button>
+    </div>
   </header>
 
-  <section class="nasa-hero">
-    <img class="hero-photo" src="./assets/hero.jpg" alt="NASA astronaut conducting spacewalk on the International Space Station" />
-    <div class="hero-scrim"></div>
-
-    <div class="hero-copy">
-      <h1>Working for<br />America</h1>
-      <p>
-        From launching deep-space missions to advancing earth observation and open scientific research, public space exploration drives innovation and discovery across every state.
-      </p>
-      <button type="button" class="btn-primary">Read NASA's Economic Impact Report</button>
-    </div>
-
-    <div class="hero-bottom">
-      <div class="impact-cols">
-        <div class="impact-item">
-          <div class="impact-label">NASA'S IMPACT</div>
-          <a class="impact-link" href="#moon">Moon to Mars <span class="red-arrow">↗</span></a>
-        </div>
-        <div class="impact-item">
-          <div class="impact-label">NASA'S IMPACT</div>
-          <a class="impact-link" href="#spinoff">Technology Transfer and Spinoff <span class="red-arrow">↗</span></a>
-        </div>
-        <div class="impact-item">
-          <div class="impact-label">NASA'S IMPACT</div>
-          <a class="impact-link" href="#state">Impact by State <span class="red-arrow">↗</span></a>
-        </div>
+  <section class="hero">
+    <canvas id="github-activity-canvas" width="1120" height="280"></canvas>
+    <div class="hero-content">
+      <span class="badge-chip">GitHub Universe ‘26 まとめ →</span>
+      <h1>ソフトウェア開発は 今も変わらず 人から始まります</h1>
+      <div class="hero-form-wrap">
+        <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#1F883D" data-googlize-converge="responding">
+<form id="github-prompt" class="prompt-bar">
+          <input type="search" name="query" placeholder="you@domain.com または Copilot に質問..." />
+          <button type="submit" class="btn-primary">GitHub に登録</button>
+        </form>
+</energy-bar>
+        <button type="button" class="btn-secondary">Copilot アプリを入手</button>
       </div>
-
-      <div class="slide-controls">
-        <button type="button" class="slide-thumb-btn" aria-label="Next highlight">
-          <img src="./assets/news-1.jpg" alt="Orion and Moon" />
-        </button>
-        <button type="button" class="slide-btn" aria-label="Pause slideshow">||</button>
+      <div class="tab-row">
+        <span class="workflow-chip">変更をレビューする</span>
+        <span class="workflow-chip">修正を導く</span>
+        <span class="workflow-chip">結果を確認する</span>
+        <span class="workflow-chip">承認してマージする</span>
+        <span class="workflow-chip">リリースまで見届ける</span>
       </div>
     </div>
   </section>
 
-  <main class="featured-section" id="news">
-    <div class="featured-header">
-      <h2>Featured News</h2>
-      <a class="more-news" href="#all-news">Recently Published <span class="red-arrow">↗</span></a>
-    </div>
+  <section class="section">
+    <article class="spotlight-card">
+      <div>
+        <h2>モデルの管理は GitHub Copilot に任せましょう</h2>
+        <p>Copilot Fusion がタスクに合わせて、品質、スピード、費用を同時に実現するモデルを選択または組み合わせます。</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="btn-primary">無料で始める</button>
+      </div>
+    </article>
 
-    <div class="news-grid">
-      <article class="news-card">
-        <img class="news-thumb-img" src="./assets/news-1.jpg" alt="Orion spacecraft near the Moon and Earth" />
-        <div class="news-body">
-          <div class="news-meta">ARTEMIS · 4 MIN READ</div>
-          <h3 class="news-title">Orion Spacecraft Captures Crescent Moon and Distant Earth on Lunar Flyby</h3>
+    <div class="bento-grid">
+      <article class="bento-card">
+        <h3>GitHub</h3>
+        <p>リポジトリのホスト、コードレビュー、コラボレーション。0.9 億人以上の開発者が構築するプラットフォーム。</p>
+        <div class="card-actions">
+          <button type="button" class="btn-primary">詳しくはこちら</button>
+          <button type="button" class="btn-secondary">プランと価格を確認する</button>
         </div>
       </article>
-      <article class="news-card">
-        <img class="news-thumb-img" src="./assets/news-2.jpg" alt="Curiosity rover panorama on Mars" />
-        <div class="news-body">
-          <div class="news-meta">MARS · 3 MIN READ</div>
-          <h3 class="news-title">Curiosity Rover Captures Wide Panorama of Mishe Mokwa Butte on Mars</h3>
-        </div>
-      </article>
-      <article class="news-card">
-        <img class="news-thumb-img" src="./assets/news-3.jpg" alt="Crab Nebula timelapse" />
-        <div class="news-body">
-          <div class="news-meta">ASTROPHYSICS · 5 MIN READ</div>
-          <h3 class="news-title">Chandra and Hubble Reveal Dynamic Shockwaves Inside the Crab Nebula</h3>
-        </div>
-      </article>
-      <article class="news-card">
-        <img class="news-thumb-img" src="./assets/news-4.jpg" alt="Europa Clipper E-THEMIS thermal Earth calibration" />
-        <div class="news-body">
-          <div class="news-meta">PLANETARY SCIENCE · 4 MIN READ</div>
-          <h3 class="news-title">Europa Clipper Thermal Instrument Calibrates Observations During Earth Flyby</h3>
+      <article class="bento-card">
+        <h3>GitHub Copilot</h3>
+        <p>リポジトリのコンテキストを踏まえて動作する AI コーディングエージェント。Actions・Code Quality・コードセキュリティと連携。</p>
+        <div class="card-actions">
+          <button type="button" class="btn-primary">詳しくはこちら</button>
+          <button type="button" class="btn-secondary">プランと価格を確認する</button>
         </div>
       </article>
     </div>
-  </main>
+  </section>
 
-  <footer class="nasa-footer">
-    <span>Public-domain NASA imagery (17 U.S.C. § 105) used for non-commercial UI transformation showcase.</span>
-    <span>Unofficial UI Redesign Demo (Googlize-Anything Showcase) — Not affiliated with NASA.</span>
-  </footer>
+  <script src="./engine.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('github-prompt');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const bar = form.closest('energy-bar');
+          setTimeout(() => {
+            if (bar) bar.dispatchEvent(new CustomEvent('googlize:complete'));
+          }, 1250);
+        });
+      }
+    })();
+  </script>
 <script data-googlize-managed="true">
 (function(){/**
  * Google AI-Era Energy UI Module (google-energy-ui.js)
@@ -1890,7 +1735,7 @@ registerEnergyUI();
 </script>
 
 <script>
-(function initShowcaseBridge() {
+(function initDemoBridge() {
   const style = document.createElement('style');
   style.textContent = `
     body.googlize-xray [data-googlize-xray="static"] {
@@ -1931,7 +1776,6 @@ registerEnergyUI();
   `;
   document.head.appendChild(style);
 
-  // X-Ray 用の視覚タグ付け
   function tagXrayTargets() {
     document.querySelectorAll('canvas, svg:has(animate), svg:has(animateTransform)').forEach((el) => {
       el.setAttribute('data-googlize-xray', 'excluded');

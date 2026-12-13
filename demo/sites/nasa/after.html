@@ -1,379 +1,347 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-googlize-theme="true">
+<html lang="en" data-googlize-theme="true">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#417E38" />
-  <title>Node.js — Run JavaScript Everywhere</title>
+  <meta name="theme-color" content="#F64137" />
+  <title>NASA</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #0d121c;
-      color: #f6f7f9;
-      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0c10;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.5;
     }
     a { color: inherit; text-decoration: none; }
 
-    /* ── Top Amber Security Release Banner (40px) ── */
-    .security-banner {
+    /* ── NASA HDS 86px Black Header ── */
+    header.nasa-header {
       width: 100%;
-      height: 40px;
-      background: #9c621d;
-      color: #ffffff;
+      height: 86px;
+      padding: 0 24px;
+      background: #000000;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 10;
+    }
+    .header-left {
       display: flex;
       align-items: center;
-      justify-content: center;
-      position: relative;
-      font-size: 13.5px;
-      font-weight: 500;
-      padding: 0 40px;
+      gap: 18px;
     }
-    .security-banner a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .banner-close {
-      position: absolute;
-      right: 16px;
+    .explore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: transparent;
       border: none;
       color: #ffffff;
       font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
+      padding: 6px 4px;
     }
-
-    /* ── 64px Dark Navbar ── */
-    header.node-header {
-      width: 100%;
-      height: 64px;
-      padding: 0 32px;
-      background: #0d121c;
-      border-bottom: 1px solid #2c3437;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    .node-brand {
+    .circle-caret {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: -0.03em;
-      color: #ffffff;
+      justify-content: center;
+      font-size: 10px;
+      line-height: 1;
     }
-    nav.node-nav {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 14px;
-      color: #d9e1e4;
-    }
-    nav.node-nav a {
-      color: #d9e1e4;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .beta-pill {
-      border: 1px solid #2c3437;
-      border-radius: 6px;
-      padding: 5px 10px !important;
-      color: #f6f7f9 !important;
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .search-wrap {
-      width: 248px;
+    .header-search-wrap {
+      width: 220px;
     }
     form.prompt-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
       width: 100%;
-      height: 40px;
-      padding: 0 10px 0 12px;
-      background: #0d121c;
-      border: 1px solid #2c3437;
-      border-radius: 6px;
+      height: 34px;
+      background: #000000;
+      border: 1px solid #565c65;
+      border-radius: 2px;
+      padding: 0 10px;
     }
     form.prompt-bar input {
-      flex: 1;
-      min-width: 0;
+      width: 100%;
       border: none;
       outline: none;
       background: transparent;
-      color: #f6f7f9;
-      font-size: 13.5px;
+      color: #ffffff;
+      font-size: 14px;
     }
-    form.prompt-bar input::placeholder { color: #929fa5; }
-    .kbd-shortcut {
-      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      color: #929fa5;
-      background: #1b2230;
-      border: 1px solid #2c3437;
-      border-radius: 4px;
-      padding: 2px 6px;
-      flex-shrink: 0;
-    }
-    .icon-btn {
-      min-width: 32px;
-      height: 32px;
-      padding: 0 6px;
-      display: inline-flex;
+    form.prompt-bar input::placeholder { color: #b9b9bb; }
+
+    .header-center {
+      display: flex;
       align-items: center;
       justify-content: center;
+    }
+    nav.header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 24px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    nav.header-right a {
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       white-space: nowrap;
-      background: transparent;
-      border: none;
-      color: #d9e1e4;
-      cursor: pointer;
+    }
+    .live-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      border: 1px solid #f64137;
+      border-radius: 2px;
     }
 
-    /* ── Main Hero 2-Column Layout (1056px: 400px | 112px gap | 544px) ── */
-    section.node-hero {
+    /* ── Full-Bleed 620px Hero Slideshow (Direct Contact Below Black Header) ── */
+    section.nasa-hero {
       position: relative;
-      padding: 58px 32px 48px;
+      width: 100%;
+      min-height: 620px;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 32px 34px;
+      background: linear-gradient(125deg, #070d1a 0%, #101e36 55%, #1d1424 100%);
     }
-    #node-hex-canvas {
+    .hero-photo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
+      object-fit: cover;
+      object-position: center 22%;
       z-index: 0;
     }
-    .hero-inner {
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.48) 52%, rgba(0, 0, 0, 0.12) 100%),
+                  linear-gradient(0deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 45%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-copy {
       position: relative;
       z-index: 2;
-      max-width: 1056px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 400px minmax(0, 544px);
-      justify-content: space-between;
-      align-items: center;
-      gap: 48px;
+      max-width: 640px;
     }
-    .hero-left h1 {
-      margin: 0 0 20px;
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 1.24;
+    .hero-copy h1 {
+      margin: 0 0 18px;
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.04;
       letter-spacing: -0.025em;
-      background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.8) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #ffffff;
     }
-    .hero-left p.lead {
+    .hero-copy p {
       margin: 0 0 26px;
-      font-size: 16px;
-      line-height: 1.65;
-      color: #d9e1e4;
-    }
-    .cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: #e8ecf2;
+      max-width: 560px;
     }
     .btn-primary {
-      width: 100%;
-      height: 46px;
-      background: #14261a;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f64137;
       color: #ffffff;
-      border: 1px solid #417e38;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: 600;
+      border: none;
+      border-radius: 3px;
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .btn-secondary {
-      width: 100%;
-      min-height: 68px;
-      padding: 12px 16px;
-      background: rgba(17, 24, 39, 0.65);
-      color: #f6f7f9;
-      border: 1px solid #2c3437;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: 600;
+    .btn-primary:hover { background: #d83933; }
+
+    /* Bottom 3-column NASA'S IMPACT strip + slide controls */
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-top: 44px;
+    }
+    .impact-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 290px));
+      gap: 24px;
+      flex: 1;
+    }
+    .impact-item {
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      padding-top: 14px;
+    }
+    .impact-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #b9b9bb;
+      margin-bottom: 6px;
+    }
+    .impact-link {
+      display: inline;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #ffffff;
+    }
+    .red-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f64137;
+      color: #ffffff;
+      font-size: 11px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .slide-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Featured News Section (4-Column Grid) ── */
+    main.featured-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 32px 44px;
+    }
+    .featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 22px;
+    }
+    .featured-header h2 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .more-news {
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    article.news-card {
+      background: #17171b;
+      border: 1px solid #2e2e32;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
     }
-    .btn-sub {
-      font-size: 12px;
-      font-weight: 400;
-      color: #929fa5;
+    .news-thumb-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
     }
-
-    /* Partner tile grid (6 + 2 centered) */
-    .partner-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .partner-tile {
-      width: 58px;
-      height: 36px;
-      border-radius: 6px;
-      background: #111827;
-      border: 1px solid #2c3437;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #929fa5;
-    }
-    .partner-caption {
-      text-align: center;
-      font-size: 12px;
-      color: #929fa5;
-      margin: 0;
-    }
-    .partner-caption a,
-    .learn-link a {
-      color: #84ba64;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    /* Right Column: Tabbed Code Box Widget (544px) */
-    .code-widget {
-      background: #0d121c;
-      border: 1px solid #2c3437;
-      border-radius: 8px;
+    .slide-thumb-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      padding: 0;
       overflow: hidden;
-    }
-    .code-tabs {
-      display: flex;
-      align-items: center;
-      height: 40px;
-      padding: 0 12px;
-      gap: 16px;
-      border-bottom: 1px solid #2c3437;
-      font-size: 13px;
-      color: #929fa5;
-      overflow: hidden;
-    }
-    .code-tab {
-      display: inline-flex;
-      align-items: center;
-      height: 100%;
-      white-space: nowrap;
-      border-bottom: 2px solid transparent;
-    }
-    .code-tab.active {
-      color: #84ba64;
-      border-bottom-color: #84ba64;
-      font-weight: 600;
-    }
-    pre.code-body {
-      margin: 0;
-      padding: 18px 20px;
-      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      line-height: 1.65;
-      color: #e2e8f0;
-      overflow-x: auto;
-    }
-    .ln { color: #556171; display: inline-block; width: 22px; text-align: right; margin-right: 14px; user-select: none; }
-    .c-cm { color: #6e7f91; }
-    .c-kw { color: #c792ea; }
-    .c-fn { color: #82aaff; }
-    .c-st { color: #c3e88d; }
-    .c-nu { color: #f78c6c; }
-
-    .code-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      border-top: 1px solid #2c3437;
-      font-size: 12.5px;
-      color: #d9e1e4;
-    }
-    .copy-btn {
-      background: #111827;
-      color: #d9e1e4;
-      border: 1px solid #2c3437;
-      border-radius: 5px;
-      padding: 5px 10px;
-      font-size: 12px;
       cursor: pointer;
+      background: #000000;
     }
-    .learn-link {
-      text-align: center;
-      font-size: 13px;
-      color: #d9e1e4;
-      margin: 16px 0 0;
+    .slide-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .news-body {
+      padding: 14px 16px 18px;
+    }
+    .news-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: #b9b9bb;
+      margin-bottom: 6px;
+    }
+    .news-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
     }
 
-    /* Footer Release Pills */
-    footer.node-footer {
-      max-width: 1056px;
-      margin: 8px auto 0;
-      padding: 16px 0 28px;
-      border-top: 1px solid #1e2633;
+    footer.nasa-footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 32px 28px;
+      border-top: 1px solid #2e2e32;
+      font-size: 11.5px;
+      color: #959599;
       display: flex;
       justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12px;
-      color: #929fa5;
-    }
-    .release-pills {
-      display: flex;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-    .rel-lts {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #93c5fd;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-    }
-    .rel-alpha {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fcd34d;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
     }
   </style>
 <style data-googlize-managed="true">
 /* Googlize AI-Era Design System Layer (managed — Neutral Minimalism) */
 :root {
-  --googlize-primary: #417E38;
-  --googlize-shift: #33EB5F;
-  --googlize-glow: #6CEFBF;
-  --googlize-spark: #25EFBA;
+  --googlize-primary: #F64137;
+  --googlize-shift: #FD5E7F;
+  --googlize-glow: #FDA5D0;
+  --googlize-spark: #FF9A52;
   --googlize-on-primary: #FFFFFF;
   --googlize-bg: #131314;
   --googlize-surface: #1C1C1E;
@@ -666,133 +634,111 @@ html[data-googlize-theme="true"] energy-bar[data-googlize-managed="true"][data-g
 </style>
 </head>
 <body>
-  <div class="security-banner">
-    <a href="#security">December Security Release is available ↗</a>
-    <button type="button" class="banner-close" aria-label="Close">×</button>
-  </div>
-
-  <header class="node-header" role="banner">
-    <div class="nav-left">
-      <a class="node-brand" href="#top">
-        <img src="./assets/nodejs-logo.svg" height="30" alt="Node.js" style="display:block;width:auto;" />
-      </a>
-      <nav class="node-nav" role="navigation">
-        <a href="#learn">Learn</a>
-        <a href="#about">About</a>
-        <a href="#download">Download</a>
-        <a href="#blog">Blog</a>
-        <a href="#docs">Docs</a>
-        <a class="beta-pill" href="#beta">Beta Docs ↗</a>
-        <a href="#contribute">Contribute ↗</a>
-      </nav>
-    </div>
-
-    <div class="nav-right">
-      <div class="search-wrap">
-        <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#417E38" data-googlize-converge="responding">
-<form class="prompt-bar" onsubmit="return false;" aria-label="Search Node.js docs">
-          <svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true" style="flex-shrink:0;" data-googlize-managed="true" data-googlize-key-color="#417E38">
-<defs data-googlize-managed="true">
-  <linearGradient id="googlize-svg-1-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#417E38" />
-    <stop offset="68%" stop-color="#417E38" />
-    <stop offset="86%" stop-color="#33EB5F" />
-    <stop offset="100%" stop-color="#6CEFBF" />
-  </linearGradient>
-  <radialGradient id="googlize-svg-1-bloom" cx="78%" cy="22%" r="60%">
-    <stop offset="0%" stop-color="#25EFBA" stop-opacity="0.42" />
-    <stop offset="100%" stop-color="#6CEFBF" stop-opacity="0" />
-  </radialGradient>
-</defs>
-            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="#929fa5" stroke-width="1.8" />
-            <line x1="12.8" y1="12.8" x2="17.5" y2="17.5" stroke="#929fa5" stroke-width="1.8" stroke-linecap="round" />
-          </svg>
-          <input type="text" placeholder="Start typing..." />
-          <span class="kbd-shortcut">⌘ K</span>
+  <header class="nasa-header" role="banner">
+    <div class="header-left">
+      <button type="button" class="explore-btn">
+        <span>Explore</span>
+        <span class="circle-caret">⌄</span>
+      </button>
+      <div class="header-search-wrap">
+        <energy-bar data-googlize-managed="true" state="idle" mode="utility" key-color="#F64137" data-googlize-converge="responding">
+<form class="prompt-bar" onsubmit="return false;" aria-label="Search NASA">
+          <input type="text" placeholder="Search" />
         </form>
 </energy-bar>
       </div>
-      <button type="button" class="icon-btn" aria-label="Theme">◐</button>
-      <button type="button" class="icon-btn" aria-label="Language">文A</button>
     </div>
+
+    <div class="header-center">
+      <img src="./assets/nasa-logo.svg" width="60" height="54" alt="NASA" style="display:block;" />
+    </div>
+
+    <nav class="header-right" role="navigation">
+      <a href="#news">News &amp; Events ⌄</a>
+      <a href="#multimedia">Multimedia ⌄</a>
+      <a href="#plus">NASA+ <span class="live-badge">LIVE</span></a>
+    </nav>
   </header>
 
-  <section class="node-hero">
-    <canvas id="node-hex-canvas" width="1280" height="600"></canvas>
+  <section class="nasa-hero">
+    <img class="hero-photo" src="./assets/hero.jpg" alt="NASA astronaut conducting spacewalk on the International Space Station" />
+    <div class="hero-scrim"></div>
 
-    <div class="hero-inner">
-      <div class="hero-left">
-        <h1>Run JavaScript<br />Everywhere</h1>
-        <p class="lead">
-          Node.js® is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts.
-        </p>
-
-        <div class="cta-stack">
-          <button type="button" class="btn-primary">Get Node.js®</button>
-          <button type="button" class="btn-secondary">
-            <span>Get security support</span>
-            <span class="btn-sub">for EOL Node.js versions</span>
-          </button>
-        </div>
-
-        <div class="partner-grid" aria-label="Ecosystem supporters">
-          <span class="partner-tile">■</span>
-          <span class="partner-tile">◆</span>
-          <span class="partner-tile">◎</span>
-          <span class="partner-tile">⬡</span>
-          <span class="partner-tile">☁</span>
-          <span class="partner-tile">▲</span>
-          <span class="partner-tile">●</span>
-          <span class="partner-tile">✦</span>
-        </div>
-        <p class="partner-caption">
-          Node.js is proudly supported by<br />the partners above <a href="#partners">and more</a>.
-        </p>
-      </div>
-
-      <div class="hero-right">
-        <div class="code-widget">
-          <div class="code-tabs">
-            <span class="code-tab active">Create an HTTP Server</span>
-            <span class="code-tab">Write Tests</span>
-            <span class="code-tab">Read and Hash a File</span>
-            <span class="code-tab">Streams Pipeline</span>
-          </div>
-          <pre class="code-body"><code><span class="ln">1</span><span class="c-cm">// server.mjs</span>
-<span class="ln">2</span><span class="c-kw">import</span> { createServer } <span class="c-kw">from</span> <span class="c-st">'node:http'</span>;
-<span class="ln">3</span>
-<span class="ln">4</span><span class="c-kw">const</span> server = <span class="c-fn">createServer</span>((req, res) =&gt; {
-<span class="ln">5</span>  res.<span class="c-fn">writeHead</span>(<span class="c-nu">200</span>, { <span class="c-st">'Content-Type'</span>: <span class="c-st">'text/plain'</span> });
-<span class="ln">6</span>  res.<span class="c-fn">end</span>(<span class="c-st">'Hello World!\n'</span>);
-<span class="ln">7</span>});
-<span class="ln">8</span>
-<span class="ln">9</span><span class="c-cm">// starts a simple http server locally on port 3000</span>
-<span class="ln">10</span>server.<span class="c-fn">listen</span>(<span class="c-nu">3000</span>, <span class="c-st">'127.0.0.1'</span>, () =&gt; {
-<span class="ln">11</span>  console.<span class="c-fn">log</span>(<span class="c-st">'Listening on 127.0.0.1:3000'</span>);
-<span class="ln">12</span>});
-<span class="ln">13</span>
-<span class="ln">14</span><span class="c-cm">// run with `node server.mjs`</span></code></pre>
-          <div class="code-footer">
-            <span>JavaScript</span>
-            <button type="button" class="copy-btn">&lt;/&gt; Copy to clipboard</button>
-          </div>
-        </div>
-        <p class="learn-link">
-          Learn more what Node.js is able to offer with our <a href="#materials">Learning materials</a>.
-        </p>
-      </div>
+    <div class="hero-copy">
+      <h1>Working for<br />America</h1>
+      <p>
+        From launching deep-space missions to advancing earth observation and open scientific research, public space exploration drives innovation and discovery across every state.
+      </p>
+      <button type="button" class="btn-primary">Read NASA's Economic Impact Report</button>
     </div>
 
-    <footer class="node-footer">
-      <div class="release-pills">
-        <span class="rel-lts">v26.15.0 Latest LTS</span>
-        <span class="rel-alpha">v27.0.0-alpha Latest Alpha</span>
+    <div class="hero-bottom">
+      <div class="impact-cols">
+        <div class="impact-item">
+          <div class="impact-label">NASA'S IMPACT</div>
+          <a class="impact-link" href="#moon">Moon to Mars <span class="red-arrow">↗</span></a>
+        </div>
+        <div class="impact-item">
+          <div class="impact-label">NASA'S IMPACT</div>
+          <a class="impact-link" href="#spinoff">Technology Transfer and Spinoff <span class="red-arrow">↗</span></a>
+        </div>
+        <div class="impact-item">
+          <div class="impact-label">NASA'S IMPACT</div>
+          <a class="impact-link" href="#state">Impact by State <span class="red-arrow">↗</span></a>
+        </div>
       </div>
-      <span>Unofficial UI Redesign Demo (Googlize-Anything Showcase) — Not affiliated with OpenJS Foundation.</span>
-    </footer>
+
+      <div class="slide-controls">
+        <button type="button" class="slide-thumb-btn" aria-label="Next highlight">
+          <img src="./assets/news-1.jpg" alt="Orion and Moon" />
+        </button>
+        <button type="button" class="slide-btn" aria-label="Pause slideshow">||</button>
+      </div>
+    </div>
   </section>
 
-  <script src="./engine.js"></script>
+  <main class="featured-section" id="news">
+    <div class="featured-header">
+      <h2>Featured News</h2>
+      <a class="more-news" href="#all-news">Recently Published <span class="red-arrow">↗</span></a>
+    </div>
+
+    <div class="news-grid">
+      <article class="news-card">
+        <img class="news-thumb-img" src="./assets/news-1.jpg" alt="Orion spacecraft near the Moon and Earth" />
+        <div class="news-body">
+          <div class="news-meta">ARTEMIS · 4 MIN READ</div>
+          <h3 class="news-title">Orion Spacecraft Captures Crescent Moon and Distant Earth on Lunar Flyby</h3>
+        </div>
+      </article>
+      <article class="news-card">
+        <img class="news-thumb-img" src="./assets/news-2.jpg" alt="Curiosity rover panorama on Mars" />
+        <div class="news-body">
+          <div class="news-meta">MARS · 3 MIN READ</div>
+          <h3 class="news-title">Curiosity Rover Captures Wide Panorama of Mishe Mokwa Butte on Mars</h3>
+        </div>
+      </article>
+      <article class="news-card">
+        <img class="news-thumb-img" src="./assets/news-3.jpg" alt="Crab Nebula timelapse" />
+        <div class="news-body">
+          <div class="news-meta">ASTROPHYSICS · 5 MIN READ</div>
+          <h3 class="news-title">Chandra and Hubble Reveal Dynamic Shockwaves Inside the Crab Nebula</h3>
+        </div>
+      </article>
+      <article class="news-card">
+        <img class="news-thumb-img" src="./assets/news-4.jpg" alt="Europa Clipper E-THEMIS thermal Earth calibration" />
+        <div class="news-body">
+          <div class="news-meta">PLANETARY SCIENCE · 4 MIN READ</div>
+          <h3 class="news-title">Europa Clipper Thermal Instrument Calibrates Observations During Earth Flyby</h3>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="nasa-footer">
+    <span>Public-domain NASA imagery (17 U.S.C. § 105) used for non-commercial UI transformation showcase.</span>
+    <span>Unofficial UI Redesign Demo (Googlize-Anything Showcase) — Not affiliated with NASA.</span>
+  </footer>
 <script data-googlize-managed="true">
 (function(){/**
  * Google AI-Era Energy UI Module (google-energy-ui.js)
@@ -1944,7 +1890,7 @@ registerEnergyUI();
 </script>
 
 <script>
-(function initShowcaseBridge() {
+(function initDemoBridge() {
   const style = document.createElement('style');
   style.textContent = `
     body.googlize-xray [data-googlize-xray="static"] {
@@ -1985,7 +1931,6 @@ registerEnergyUI();
   `;
   document.head.appendChild(style);
 
-  // X-Ray 用の視覚タグ付け
   function tagXrayTargets() {
     document.querySelectorAll('canvas, svg:has(animate), svg:has(animateTransform)').forEach((el) => {
       el.setAttribute('data-googlize-xray', 'excluded');

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Googlize Anything — Interactive Promotion Showcase (Before / After)</title>
+  <title>Googlize Anything — Interactive Demo (NASA / Stripe / GitHub)</title>
   <style>
     :root {
       --bg: #0a0c10;
@@ -99,7 +99,7 @@
     }
     .site-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -504,17 +504,17 @@
     <div>
       <div class="brand-eyebrow">
         <span class="brand-dot"></span>
-        <span>GOOGLIZE ANYTHING // LIVE INTERACTIVE SHOWCASE</span>
+        <span>GOOGLIZE ANYTHING // LIVE INTERACTIVE DEMO</span>
       </div>
       <h1>どんなサイトも、壊さずに <span class="grad-text">Google AI-Era UI</span> へ。</h1>
       <p class="hero-sub">
-        誰もが知るオープンプロジェクト・パブリックドメイン系の 4 サイト（<strong>Wikipedia・Hacker News・NASA Portal・Node.js</strong>）のレイアウトを、本物の <code>@googlize/core</code> パイプラインで自動変換。<strong>無彩色ミニマリズム・適応型 compactNav・&lt;canvas&gt; 変更 0 件保護</strong>、そして<strong>普段は無発光でアクション時だけ上辺左から右下へ連続スイープする動的 UI</strong>をリアルタイムに比較体験できます。
+        3 種類のサイト（<strong>NASA・Stripe・GitHub</strong>）のレイアウトを、本物の <code>@googlize/core</code> パイプラインで自動変換。<strong>無彩色ミニマリズム・適応型 compactNav・&lt;canvas&gt; 変更 0 件保護</strong>、そして<strong>押下時のみ反応する Z 軸圧力ブルーム＆アクション時連続スイープ入力バー</strong>をリアルタイムに比較体験できます。
       </p>
     </div>
     <div class="hero-badges">
+      <span class="badge">NASA / Stripe / GitHub</span>
       <span class="badge">Real @googlize/core Output</span>
-      <span class="badge">Open / Public-Domain Safe Demos</span>
-      <span class="badge">Milestone Design v1</span>
+      <span class="badge">Before / After Interactive</span>
     </div>
   </header>
 
@@ -598,14 +598,14 @@
 
     <footer style="margin-top:24px;padding:14px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:11.5px;color:var(--muted);line-height:1.6;">
       <strong style="color:var(--text);">Disclaimer（免責表示）:</strong>
-      本ショーケースの各デモ画面（Wikipedia / Hacker News / NASA / Node.js）は、<code>Googlize-Anything</code> の UI 変換アルゴリズムを検証・紹介するための非商用・非公式デモンストレーションです。各サイトの公開アセット・パブリックドメイン写真（NASA 17 U.S.C. § 105、Wikipedia CC BY-SA 4.0 等）を参照していますが、Wikimedia Foundation・Y Combinator・NASA・OpenJS Foundation とは一切提携・後援関係にありません。各名称・ロゴ・商標はそれぞれの権利者に帰属します。
+      本デモの各画面（NASA / Stripe / GitHub）は、<code>Googlize-Anything</code> の UI 変換アルゴリズムを検証・紹介するための非商用・非公式デモンストレーションです。NASA・Stripe, Inc.・GitHub, Inc. とは一切提携・後援関係にありません。各名称・ロゴ・商標はそれぞれの権利者に帰属します。
     </footer>
   </main>
 
-  <script src="./showcase-data.js"></script>
+  <script src="./demo-data.js"></script>
   <script>
-    (function initShowcaseApp() {
-      const sites = window.GOOGLIZE_SHOWCASE_DATA || [];
+    (function initDemoApp() {
+      const sites = window.GOOGLIZE_DEMO_DATA || [];
       if (sites.length === 0) return;
 
       let currentIndex = 0;
