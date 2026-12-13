@@ -190,7 +190,7 @@ window.GOOGLIZE_DEMO_DATA = [
     ],
     "excludedItems": [
       {
-        "id": "engine.js",
+        "id": "assets/engine.js",
         "label": "ゲームループ・常時フレーム描画",
         "reason": "毎フレーム更新されるため、エネルギーUIが常時発動し続けるバグの原因になる"
       },
@@ -307,7 +307,7 @@ window.GOOGLIZE_DEMO_DATA = [
     ],
     "excludedItems": [
       {
-        "id": "engine.js",
+        "id": "assets/engine.js",
         "label": "ゲームループ・常時フレーム描画",
         "reason": "毎フレーム更新されるため、エネルギーUIが常時発動し続けるバグの原因になる"
       },
