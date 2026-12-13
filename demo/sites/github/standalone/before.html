@@ -317,5 +317,44 @@
       }
     })();
   </script>
+<script data-googlize-scroll-sync="true">
+(function initGooglizeScrollSyncBridge() {
+  if (window.parent === window) return;
+  let suppressUntil = 0;
+  let lastAppliedTop = -1;
+  let lastAppliedLeft = -1;
+  const claimUserScroll = () => {
+    suppressUntil = 0;
+    if (!window.__googlizeParentScrollSync) {
+      window.parent.postMessage({ type: "googlize:scroll-claim" }, "*");
+    }
+  };
+  window.addEventListener("wheel", claimUserScroll, { passive: true });
+  window.addEventListener("touchstart", claimUserScroll, { passive: true });
+  window.addEventListener("pointerdown", claimUserScroll, { passive: true });
+  window.addEventListener("scroll", () => {
+    if (window.__googlizeParentScrollSync) return;
+    const top = window.scrollY || document.documentElement.scrollTop || 0;
+    const left = window.scrollX || document.documentElement.scrollLeft || 0;
+    if (performance.now() < suppressUntil && Math.abs(top - lastAppliedTop) <= 1 && Math.abs(left - lastAppliedLeft) <= 1) {
+      return;
+    }
+    window.parent.postMessage({ type: "googlize:scroll", top, left }, "*");
+  }, { passive: true });
+  window.addEventListener("message", (ev) => {
+    const data = ev.data || {};
+    if (data.type !== "googlize:sync-scroll") return;
+    const targetTop = Number(data.top) || 0;
+    const targetLeft = Number(data.left) || 0;
+    const curTop = window.scrollY || document.documentElement.scrollTop || 0;
+    const curLeft = window.scrollX || document.documentElement.scrollLeft || 0;
+    if (Math.abs(curTop - targetTop) < 0.5 && Math.abs(curLeft - targetLeft) < 0.5) return;
+    suppressUntil = performance.now() + 120;
+    window.scrollTo({ top: targetTop, left: targetLeft, behavior: "instant" });
+    lastAppliedTop = window.scrollY || document.documentElement.scrollTop || 0;
+    lastAppliedLeft = window.scrollX || document.documentElement.scrollLeft || 0;
+  });
+})();
+</script>
 </body>
 </html>

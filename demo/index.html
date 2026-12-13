@@ -1222,6 +1222,10 @@
       let xrayEnabled = false;
       let splitPercent = 50;
       let cycleTimers = [];
+      let lastScroll = { top: 0, left: 0 };
+      let activeScrollSource = null;
+      let activeScrollUntil = 0;
+      let directSyncCleanup = [];
 
       const tabsEl = document.getElementById('site-tabs');
       const stageWrap = document.getElementById('stage-wrap');
@@ -1243,10 +1247,110 @@
         cycleTimers = [];
       }
 
+      function clearDirectScrollSync() {
+        directSyncCleanup.forEach((fn) => {
+          try { fn(); } catch (_) {}
+        });
+        directSyncCleanup = [];
+      }
+
       function postToFrames(msg) {
         if (frameBefore.contentWindow) frameBefore.contentWindow.postMessage(msg, '*');
         if (frameAfter.contentWindow) frameAfter.contentWindow.postMessage(msg, '*');
       }
+
+      // 指定フレームへスクロール位置を同期（同オリジンは遅延ゼロ直呼び、file:// 等は postMessage）
+      function applyScrollToFrame(frame, top, left) {
+        if (!frame || !frame.contentWindow) return;
+        try {
+          const win = frame.contentWindow;
+          const docEl = win.document && win.document.documentElement;
+          const curTop = win.scrollY || (docEl ? docEl.scrollTop : 0) || 0;
+          const curLeft = win.scrollX || (docEl ? docEl.scrollLeft : 0) || 0;
+          if (Math.abs(curTop - top) >= 0.5 || Math.abs(curLeft - left) >= 0.5) {
+            win.scrollTo({ top, left, behavior: 'instant' });
+          }
+          return;
+        } catch (_) {
+          // クロスオリジン（file:// 直開き等）では postMessage ブリッジを使用
+        }
+        frame.contentWindow.postMessage({ type: 'googlize:sync-scroll', top, left }, '*');
+      }
+
+      // 同オリジン iframe に対して遅延ゼロの双方向スクロール同期をバインド
+      function bindDirectScrollSync(sourceFrame, targetFrame, sourceName) {
+        try {
+          const srcWin = sourceFrame.contentWindow;
+          if (!srcWin || !srcWin.document) return;
+          srcWin.__googlizeParentScrollSync = true;
+
+          const claimSource = () => {
+            activeScrollSource = sourceName;
+            activeScrollUntil = performance.now() + 240;
+          };
+
+          const onScroll = () => {
+            const now = performance.now();
+            if (activeScrollSource && activeScrollSource !== sourceName && now < activeScrollUntil) {
+              return;
+            }
+            activeScrollSource = sourceName;
+            activeScrollUntil = now + 120;
+            const docEl = srcWin.document.documentElement;
+            const top = srcWin.scrollY || (docEl ? docEl.scrollTop : 0) || 0;
+            const left = srcWin.scrollX || (docEl ? docEl.scrollLeft : 0) || 0;
+            lastScroll = { top, left };
+            applyScrollToFrame(targetFrame, top, left);
+          };
+
+          srcWin.addEventListener('wheel', claimSource, { passive: true });
+          srcWin.addEventListener('touchstart', claimSource, { passive: true });
+          srcWin.addEventListener('pointerdown', claimSource, { passive: true });
+          srcWin.addEventListener('scroll', onScroll, { passive: true });
+
+          directSyncCleanup.push(() => {
+            srcWin.removeEventListener('wheel', claimSource);
+            srcWin.removeEventListener('touchstart', claimSource);
+            srcWin.removeEventListener('pointerdown', claimSource);
+            srcWin.removeEventListener('scroll', onScroll);
+          });
+        } catch (_) {
+          // クロスオリジン時は子側の postMessage ブリッジで自動同期される
+        }
+      }
+
+      // クロスオリジン（file:// 直開き等）からのスクロール通知を反対側フレームへ転送
+      window.addEventListener('message', (ev) => {
+        const data = ev.data || {};
+        if (data.type !== 'googlize:scroll' && data.type !== 'googlize:scroll-claim') return;
+        let sourceName = null;
+        let targetFrame = null;
+        if (ev.source === frameBefore.contentWindow) {
+          sourceName = 'before';
+          targetFrame = frameAfter;
+        } else if (ev.source === frameAfter.contentWindow) {
+          sourceName = 'after';
+          targetFrame = frameBefore;
+        }
+        if (!sourceName || !targetFrame) return;
+
+        if (data.type === 'googlize:scroll-claim') {
+          activeScrollSource = sourceName;
+          activeScrollUntil = performance.now() + 240;
+          return;
+        }
+
+        const now = performance.now();
+        if (activeScrollSource && activeScrollSource !== sourceName && now < activeScrollUntil) {
+          return;
+        }
+        activeScrollSource = sourceName;
+        activeScrollUntil = now + 140;
+        const top = Number(data.top) || 0;
+        const left = Number(data.left) || 0;
+        lastScroll = { top, left };
+        applyScrollToFrame(targetFrame, top, left);
+      });
 
       function escapeHtml(str) {
         return String(str)
@@ -1286,6 +1390,11 @@
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-selected', String(active));
         });
+        // ビューモード切替時も直前のスクロール位置を両フレームへ揃える
+        window.requestAnimationFrame(() => {
+          applyScrollToFrame(frameBefore, lastScroll.top, lastScroll.left);
+          applyScrollToFrame(frameAfter, lastScroll.top, lastScroll.left);
+        });
       }
 
       function renderTabs() {
@@ -1312,6 +1421,10 @@
 
       function selectSite(idx) {
         clearCycleTimers();
+        clearDirectScrollSync();
+        lastScroll = { top: 0, left: 0 };
+        activeScrollSource = null;
+        activeScrollUntil = 0;
         currentIndex = idx;
         const site = sites[idx];
         const pt = site.paletteTokens;
@@ -1324,9 +1437,13 @@
         frameAfter.src = site.afterSrc;
 
         frameBefore.onload = () => {
+          bindDirectScrollSync(frameBefore, frameAfter, 'before');
+          applyScrollToFrame(frameBefore, lastScroll.top, lastScroll.left);
           postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
         };
         frameAfter.onload = () => {
+          bindDirectScrollSync(frameAfter, frameBefore, 'after');
+          applyScrollToFrame(frameAfter, lastScroll.top, lastScroll.left);
           postToFrames({ type: 'googlize:xray', enabled: xrayEnabled });
         };
 
