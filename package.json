@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Kit that makes your Websites / Games UI design with Google AI-Era (2025-2026) Design System.",
+  "description": "Apply the Google AI-Era Design System to websites and browser games via CLI or /googlize plugin.",
   "bin": {
     "googlize": "./packages/cli/bin/googlize.mjs"
   },
@@ -12,14 +12,6 @@
   ],
   "engines": {
     "node": ">=18.0.0"
-  },
-  "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "test:core": "node --test tests/core.test.mjs",
-    "test:cli": "node --test tests/cli.test.mjs",
-    "test:plugin": "node --test tests/harness-plugin.test.mjs",
-    "test:pipeline": "node --test tests/pipeline.test.mjs",
-    "build:demo": "node scripts/build-demo.mjs"
   },
   "license": "MIT"
 }

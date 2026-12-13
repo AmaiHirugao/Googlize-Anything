@@ -1,4 +1,0 @@
-{
-  "mode": "utility",
-  "excludeGlobs": ["legacy/**"]
-}
