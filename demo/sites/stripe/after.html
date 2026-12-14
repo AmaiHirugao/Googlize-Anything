@@ -21,9 +21,8 @@
       color: var(--ink);
     }
     header {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px 24px;
+      width: 100%;
+      padding: 16px clamp(24px, 3.5vw, 56px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -56,17 +55,17 @@
     }
     .hero-wrap {
       position: relative;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 36px 24px 28px;
+      width: 100%;
+      padding: 40px clamp(24px, 3.5vw, 56px) 32px;
       overflow: hidden;
     }
     #stripe-ribbon-canvas {
       position: absolute;
       top: 0;
       right: 0;
-      width: 560px;
-      height: 290px;
+      width: 56%;
+      min-width: 620px;
+      height: 340px;
       pointer-events: none;
       z-index: 0;
       opacity: 0.72;
@@ -74,7 +73,7 @@
     .hero-inner {
       position: relative;
       z-index: 2;
-      max-width: 680px;
+      max-width: 720px;
     }
     .gdp-ticker {
       display: inline-flex;
@@ -122,9 +121,8 @@
       background: transparent;
     }
     .logo-strip {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px 24px;
+      width: 100%;
+      padding: 18px clamp(24px, 3.5vw, 56px);
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 12px;
@@ -136,9 +134,8 @@
       text-align: center;
     }
     .section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 26px 24px 36px;
+      width: 100%;
+      padding: 28px clamp(24px, 3.5vw, 56px) 40px;
     }
     .sec-head {
       display: flex;

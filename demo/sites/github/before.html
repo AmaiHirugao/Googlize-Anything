@@ -28,9 +28,8 @@
       text-align: center;
     }
     header {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 24px;
+      width: 100%;
+      padding: 14px clamp(24px, 3.5vw, 56px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -62,9 +61,8 @@
     }
     .hero {
       position: relative;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 36px 24px 28px;
+      width: 100%;
+      padding: 40px clamp(24px, 3.5vw, 56px) 32px;
       text-align: center;
       background-image:
         linear-gradient(to right, rgba(209, 217, 224, 0.35) 1px, transparent 1px),
@@ -143,9 +141,8 @@
       color: var(--muted);
     }
     .section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 24px 36px;
+      width: 100%;
+      padding: 26px clamp(24px, 3.5vw, 56px) 40px;
     }
     .spotlight-card {
       background: #f6f8fa;
