@@ -1,8 +1,12 @@
+<div align="center">
+
 # Googlize Anything
 
 既存の Web サイトやブラウザゲームの UI を、ワンコマンドで **Google AI 時代のデザイン言語**へ洗練させるツールです。
 
 ターミナルから使える **CLI（`googlize`）** と、Antigravity チャットからそのまま呼び出せる **Plugin（`/googlize`）** の 2 つを用意しています。
+
+</div>
 
 ---
 
